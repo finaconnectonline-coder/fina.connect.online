@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinaConnect - Fiskalizacija bez muke</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb; /* Moderna plava */
+            --secondary-color: #1e40af;
+            --accent-color: #10b981; /* Zelena za uspjeh/trust */
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 120px 0 100px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .hero-title {
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            color: #0f172a;
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #475569;
+            max-width: 600px;
+        }
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 12px 32px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary-custom:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(37, 99, 235, 0.5);
+        }
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            height: 100%;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: var(--primary-color);
+        }
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #dbeafe;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .code-window {
+            background: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .code-header {
+            background: #0f172a;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+        }
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .bg-red { background-color: #ef4444; }
+        .bg-yellow { background-color: #f59e0b; }
+        .bg-green { background-color: #10b981; }
+        .code-body {
+            padding: 20px;
+            color: #e2e8f0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
+        .token-keyword { color: #c678dd; }
+        .token-string { color: #98c379; }
+        .token-function { color: #61afef; }
+
+        .trust-badge {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top bg-white border-bottom py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary d-flex align-items-center" href="/">
+                <i class="fas fa-bolt me-2"></i> FinaConnect
+            </a>
+            <div class="d-flex">
+                <a href="/client/login" class="btn btn-outline-secondary me-2">Prijava</a>
+                <a href="/register" class="btn btn-primary-custom">Počni Besplatno</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="trust-badge mb-4">
+                        <i class="fas fa-check-circle me-2"></i> Službeno usklađeno s FINA-om
+                    </div>
+                    <h1 class="display-4 hero-title mb-4">Fiskalizacija ne mora biti noćna mora.</h1>
+                    <p class="lead hero-subtitle mb-5">
+                        Zaboravite na XML, certifikate i SOAP protokole. 
+                        FinaConnect je moderan API koji pretvara vašu fiskalizaciju u jednu jednostavnu web naredbu.
+                    </p>
+                    <div class="d-flex gap-3 flex-column flex-sm-row">
+                        <a href="/register" class="btn btn-primary-custom btn-lg">
+                            Kreiraj Besplatni Račun <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                        <a href="#how-it-works" class="btn btn-outline-secondary btn-lg px-4">
+                            Kako radi?
+                        </a>
+                    </div>
+                    <p class="mt-3 text-muted small">
+                        <i class="fas fa-bolt text-warning me-1"></i> Integracija za manje od 30 minuta.
+                    </p>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <div class="code-dot bg-red"></div>
+                            <div class="code-dot bg-yellow"></div>
+                            <div class="code-dot bg-green"></div>
+                            <span class="ms-3 text-muted small">send_invoice.py</span>
+                        </div>
+                        <div class="code-body">
+<pre class="m-0">
+<span class="text-muted"># Ovako jednostavno šaljete račun:</span>
+
+import <span class="token-keyword">requests</span>
+
+response = requests.<span class="token-function">post</span>(
+  <span class="token-string">"https://api.finaconnect.com/fiskaliziraj"</span>,
+  headers={<span class="token-string">"Authorization"</span>: <span class="token-string">"Bearer VAŠ_API_KLJUČ"</span>},
+  json={
+    <span class="token-string">"iznos"</span>: 125.50,
+    <span class="token-string">"oib_operatera"</span>: <span class="token-string">"12345678901"</span>,
+    <span class="token-string">"broj_racuna"</span>: <span class="token-string">"123/P1/1"</span>
+  }
+)
+
+print(response.json()[<span class="token-string">'jir'</span>])
+<span class="text-muted"># Rezultat: a1b2c3d4-e5f6... (Vaš JIR je spreman!)</span>
+</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white" id="how-it-works">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Zašto odabrati FinaConnect?</h2>
+                <p class="text-muted lead">Gradili smo ovo za developere, ali s pouzdanošću koju traže direktori.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h4>Brzina Munje</h4>
+                        <p class="text-muted">Vaši računi se fiskaliziraju u prosjeku za manje od 300ms. Ne dopustite da vaši kupci čekaju na blagajni.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Vojna Sigurnost</h4>
+                        <p class="text-muted">Svi podaci su kriptirani. Mi upravljamo FINA certifikatima umjesto vas, tako da nikada ne isteknu bez upozorenja.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>Jednostavan API</h4>
+                        <p class="text-muted">Bilo da koristite Python, PHP, Node.js ili C#, naša dokumentacija i primjeri će vas pokrenuti u rekordnom roku.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light text-center">
+        <div class="container py-5">
+            <h2 class="display-6 fw-bold mb-4">Spremni za modernu fiskalizaciju?</h2>
+            <p class="lead text-muted mb-5">Kreirajte besplatni testni račun danas. Nije potrebna kreditna kartica.</p>
+            <a href="/register" class="btn btn-primary-custom btn-lg px-5">
+                Započni Sada <i class="fas fa-chevron-right ms-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer class="py-4 bg-white border-top text-center text-muted">
+        <div class="container">
+            <small>&copy; 2025 FinaConnect. Sva prava pridržana.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

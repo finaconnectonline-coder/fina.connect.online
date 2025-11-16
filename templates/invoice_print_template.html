@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Račun {{ racun.broj_racuna }}</title>
+    <style>
+        @page {
+            /* Povećane margine da se izbjegne preklapanje */
+            margin: 5cm 2cm 4cm 2cm; 
+            size: A4;
+            @top-center { content: element(header); }
+            @bottom-center { content: element(footer); }
+        }
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-size: 10pt; color: #333; line-height: 1.3; margin: 0; padding: 0;
+        }
+        .header {
+            position: running(header); top: -4cm; left: 0; right: 0; height: 4cm;
+            border-bottom: 2px solid #333; margin-bottom: 30px;
+        }
+        .footer {
+            position: running(footer); bottom: -3.5cm; left: 0; right: 0; height: 3cm;
+            border-top: 1px solid #ccc; padding-top: 10px; font-size: 8pt; color: #777;
+        }
+        .header-left { float: left; width: 55%; }
+        .header-right { float: right; width: 40%; text-align: right; font-size: 9pt; }
+        .company-name { font-size: 16pt; font-weight: bold; color: #000; text-transform: uppercase; }
+        
+        .client-info-box {
+            float: right; width: 45%; padding: 15px; background-color: #f9f9f9; 
+            border: 1px solid #eee; border-radius: 5px; margin-bottom: 30px;
+        }
+        .invoice-title { clear: both; font-size: 24pt; font-weight: bold; color: #000; margin-bottom: 20px; padding-top: 20px; }
+        
+        .meta-table { width: 100%; margin-bottom: 30px; }
+        .meta-table th { text-align: left; color: #666; font-weight: normal; padding: 3px 10px 3px 0; }
+        .meta-table td { font-weight: bold; }
+
+        .items-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .items-table th { background: #333; color: #fff; padding: 8px 5px; text-align: left; font-size: 9pt; }
+        .items-table td { padding: 8px 5px; border-bottom: 1px solid #eee; vertical-align: top; }
+        .text-right { text-align: right; } .text-center { text-align: center; }
+
+        .totals-section { float: right; width: 50%; margin-top: 10px; }
+        .totals-table { width: 100%; border-collapse: collapse; }
+        .totals-table td { padding: 5px 0; }
+        .grand-total { font-size: 14pt; font-weight: bold; border-top: 2px solid #333; padding-top: 10px !important; }
+
+        .tax-recap { float: left; width: 40%; margin-top: 10px; font-size: 9pt; }
+        .tax-recap table { width: 100%; border-collapse: collapse; }
+        .tax-recap th { border-bottom: 1px solid #ccc; text-align: left; }
+        .tax-recap td { border-bottom: 1px solid #eee; }
+
+        .qr-code { float: left; margin-top: 20px; margin-right: 20px; border: 1px solid #eee; padding: 5px; }
+        .payment-info { float: left; margin-top: 20px; font-size: 10pt; }
+        .clearfix { clear: both; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            {% if racun.client.settings.logo_image %}
+            <img src="data:{{ racun.client.settings.logo_mime_type }};base64,{{ racun.client.settings.logo_image | b64encode }}" style="max-height: 70px; margin-bottom: 10px;"><br>
+            {% endif %}
+            <div class="company-name">{{ racun.client.settings.company_name }}</div>
+            {{ racun.client.settings.company_address }}<br>
+            {{ racun.client.settings.company_city }}<br>
+            OIB: {{ racun.client.settings.company_oib }}
+        </div>
+        <div class="header-right">
+            <div style="margin-top: 30px;">
+                IBAN: <strong>{{ racun.client.settings.company_iban or '-' }}</strong><br>
+                SWIFT: {{ racun.client.settings.company_swift or '-' }}<br>
+                Banka: {{ racun.client.settings.bank_name or '' }}
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div style="float:left; width:70%;">
+            <strong>Fiskalizacija:</strong> ZKI: {{ racun.zki or 'N/A' }} | JIR: {{ racun.jir or 'N/A' }}<br>
+            Operater: <strong>{{ racun.operater }}</strong> | Prostor: <strong>{{ racun.poslovni_prostor }} / {{ racun.naplatni_uredaj }}</strong><br>
+            {{ racun.client.settings.court_info or '' }}
+        </div>
+        <div style="float:right; text-align:right;">
+            Stranica <span style="content: counter(page)"></span> / <span style="content: counter(pages)"></span>
+        </div>
+        <div style="clear:both; text-align:center; margin-top:10px; font-style:italic;">Dokument je kreiran elektronički i važeći je bez pečata i potpisa.</div>
+    </div>
+
+    <div class="client-info-box">
+        <small style="color:#999; text-transform:uppercase;">Kupac:</small><br>
+        <strong style="font-size:13pt;">{{ racun.partner.naziv }}</strong><br>
+        {{ racun.partner.adresa }}<br>
+        {{ racun.partner.postanski_broj }} {{ racun.partner.grad }}<br>
+        OIB: <strong>{{ racun.partner.oib }}</strong>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="invoice-title">RAČUN br. {{ racun.broj_racuna }}</div>
+    <table class="meta-table">
+        <tr>
+            <th>Datum i vrijeme izdavanja:</th><td>{{ racun.datum_izdavanja.strftime('%d.%m.%Y.') }} u {{ racun.vrijeme_izdavanja }}</td>
+            <th>Mjesto izdavanja:</th><td>{{ racun.client.settings.company_city }}</td>
+        </tr>
+        <tr>
+            <th>Datum dospijeća:</th><td>{{ racun.datum_dospijeca.strftime('%d.%m.%Y.') }}</td>
+            <th>Način plaćanja:</th><td>{{ 'Transakcijski račun' if racun.nacin_placanja == 'T' else ('Gotovina' if racun.nacin_placanja == 'G' else 'Kartica') }}</td>
+        </tr>
+        <tr>
+            <th>Datum isporuke:</th><td>{{ racun.datum_isporuke.strftime('%d.%m.%Y.') if racun.datum_isporuke else racun.datum_izdavanja.strftime('%d.%m.%Y.') }}</td>
+            <th>Poziv na broj:</th><td>{{ racun.poziv_na_broj or racun.broj_racuna | replace('-', ' ') }}</td>
+        </tr>
+    </table>
+
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th class="text-center" style="width:5%;">#</th>
+                <th style="width:45%;">Opis</th>
+                <th class="text-center" style="width:8%;">JM</th>
+                <th class="text-center" style="width:10%;">Kol.</th>
+                <th class="text-right" style="width:12%;">Cijena</th>
+                <th class="text-center" style="width:8%;">PDV</th>
+                <th class="text-right" style="width:12%;">Iznos</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in racun.stavke %}
+            <tr>
+                <td class="text-center">{{ loop.index }}</td>
+                <td>{{ s.opis }}{% if s.kpd_sifra %}<br><small style="color:#777;">(KPD: {{ s.kpd_sifra }})</small>{% endif %}</td>
+                <td class="text-center">{{ s.jedinica_mjere }}</td>
+                <td class="text-center">{{ "%.2f"|format(s.kolicina)|replace('.',',') }}</td>
+                <td class="text-right">{{ "%.2f"|format(s.cijena_bez_pdv)|replace('.',',') }}</td>
+                <td class="text-center">{{ "%.0f"|format(s.stopa_pdv) }}%</td>
+                <td class="text-right">{{ "%.2f"|format(s.ukupno_stavka_sa_pdv)|replace('.',',') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="tax-recap">
+        <strong>Rekapitulacija poreza:</strong>
+        <table>
+            <tr><th>Stopa PDV</th><th class="text-right">Osnovica</th><th class="text-right">Iznos PDV</th></tr>
+            <tr>
+                <td>{{ "%.0f"|format(racun.stavke[0].stopa_pdv) if racun.stavke else 0 }}%</td>
+                <td class="text-right">{{ "%.2f"|format(racun.ukupno_bez_pdv)|replace('.',',') }}</td>
+                <td class="text-right">{{ "%.2f"|format(racun.iznos_pdv)|replace('.',',') }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="totals-section">
+        <table class="totals-table">
+            <tr><td>Ukupno neto:</td><td class="text-right">{{ "%.2f"|format(racun.ukupno_bez_pdv)|replace('.',',') }} {{ racun.valuta }}</td></tr>
+            <tr><td>PDV:</td><td class="text-right">{{ "%.2f"|format(racun.iznos_pdv)|replace('.',',') }} {{ racun.valuta }}</td></tr>
+            <tr class="grand-total"><td>ZA PLATITI:</td><td class="text-right">{{ "%.2f"|format(racun.ukupno_sa_pdv)|replace('.',',') }} {{ racun.valuta }}</td></tr>
+        </table>
+    </div>
+    <div class="clearfix"></div>
+
+    <div style="margin-top: 30px;">
+        {% if qr_code %}
+        <img src="data:image/png;base64,{{ qr_code }}" class="qr-code" style="width: 120px; height: 120px;">
+        {% endif %}
+        <div class="payment-info">
+            <strong>Podaci za plaćanje:</strong><br>
+            Primatelj: {{ racun.client.settings.company_name }}<br>
+            IBAN: {{ racun.client.settings.company_iban }}<br>
+            Poziv na broj: {{ racun.poziv_na_broj or racun.broj_racuna | replace('-', ' ') }}<br>
+            Iznos: {{ "%.2f"|format(racun.ukupno_sa_pdv)|replace('.',',') }} {{ racun.valuta }}
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    {% if racun.napomena %}
+    <div class="notes-section" style="margin-top: 30px; padding: 15px; background:#f9f9f9; border-left:4px solid #ccc;">
+        <strong>Napomena:</strong><br>{{ racun.napomena | replace('\n', '<br>') | safe }}
+    </div>
+    {% endif %}
+</body>
+</html>

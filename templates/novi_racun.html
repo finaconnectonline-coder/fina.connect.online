@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ _('Novi eRačun') }} - ERP-SYSTEM</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --success-bg: #e6ffed;
+            --success-color: #008749;
+            --error-bg: #ffe6e6;
+            --error-color: #cc0000;
+            --border-color: #ddd;
+            --bg-light: #f9f9f9;
+        }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; background-color: var(--bg-light); }
+        .header { background-color: var(--primary-color); color: white; padding: 20px; font-size: 1.5em; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 6px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 0.9em; color: #555; font-weight: 500;}
+        .form-group input, .form-group select, .form-group button { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; box-sizing: border-box; }
+        .btn { padding: 10px 15px; border: none; border-radius: 4px; color: white; cursor: pointer; font-size: 0.9em;}
+        .btn-primary { background-color: var(--primary-color); }
+        .btn-success { background-color: var(--success-color); }
+        .btn-danger { background-color: var(--error-color); }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid var(--border-color); padding: 10px; text-align: left; }
+        th { background-color: var(--bg-light); }
+        .total-row { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span>{{ _('Kreiranje Novog eRačuna') }}</span>
+    </div>
+
+    <div class="container">
+        
+        <div id="status-message" class="alert" style="display: none;"></div>
+
+        <form id="invoice-form" method="POST" action="/portal/racuni/spremi">
+            <div class="card">
+                <h3>1. {{ _('Podaci o Računu') }}</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="client_id">{{ _('Klijent (Kupac)') }}</label>
+                        <select id="client_id" name="client_id" required>
+                            <option value="">--- {{ _('Odaberite klijenta') }} ---</option>
+                            {% for client in clients %}
+                                <option value="{{ client.id }}" data-oib="{{ client.oib }}">{{ client.name }} (OIB: {{ client.oib }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoice_number">{{ _('Broj Računa') }}</label>
+                        <input type="text" id="invoice_number" name="invoice_number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoice_date">{{ _('Datum Izdavanja') }}</label>
+                        <input type="date" id="invoice_date" name="invoice_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="due_date">{{ _('Datum Dospijeća') }}</label>
+                        <input type="date" id="due_date" name="due_date" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>2. {{ _('Stavke Računa') }}</h3>
+                
+                <table id="invoice-items-table">
+                    <thead>
+                        <tr>
+                            <th>{{ _('Opis') }}</th>
+                            <th style="width: 100px;">{{ _('Količina') }}</th>
+                            <th style="width: 100px;">{{ _('Jed. Cijena (€)') }}</th>
+                            <th style="width: 80px;">{{ _('PDV (%)') }}</th>
+                            <th style="width: 120px;">{{ _('Ukupno (s PDV)') }}</th>
+                            <th style="width: 50px;">{{ _('Akcije') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-items-body">
+                        </tbody>
+                    <tfoot>
+                        <tr><td colspan="4" style="text-align: right; font-weight: bold;">{{ _('Ukupno Bez PDV:') }}</td><td id="total-subtotal">0.00</td><td></td></tr>
+                        <tr><td colspan="4" style="text-align: right; font-weight: bold;">{{ _('Ukupno PDV:') }}</td><td id="total-tax">0.00</td><td></td></tr>
+                        <tr class="total-row"><td colspan="4" style="text-align: right; font-size: 1.2em;">{{ _('SVEUKUPNO:') }}</td><td id="total-amount" style="font-size: 1.2em;">0.00</td><td></td></tr>
+                    </tfoot>
+                </table>
+                <button type="button" class="btn btn-primary" id="add-item-btn" style="margin-top: 15px;">+ {{ _('Dodaj novu stavku') }}</button>
+            </div>
+
+            <div class="card" style="text-align: right;">
+                <button type="submit" class="btn btn-success" style="font-size: 1.2em;">{{ _('Spremi i Fiskaliziraj Račun') }}</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Ovdje će doći samo osnovna logika za ručno dodavanje/brisanje redaka
+        // i izračun totala, ako bude potrebno.
+    </script>
+</body>
+</html>

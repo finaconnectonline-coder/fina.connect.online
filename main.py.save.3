@@ -1,0 +1,528 @@
+from fastapi import FastAPI, HTTPException, Depends, Form, File, UploadFile, status
+from fastapi.security import APIKeyHeader
+from datetime import datetime
+import logging
+import os
+import shutil
+import subprocess
+
+# Imports za DB, HTML
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.orm import Session
+from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
+from starlette.requests import Request
+from starlette.responses import RedirectResponse, JSONResponse, StreamingResponse
+from pathlib import Path
+from typing import Optional, List
+from pydantic import BaseModel
+import io 
+import pandas as pd # Za CSV export
+from sqlalchemy import or_, func 
+
+# --- IMPORTI ZA SOAP, SSL I HTTP POZIVE ---
+import zeep
+from zeep.transports import Transport
+from zeep.exceptions import Fault
+import requests 
+from requests import Session as RequestsSession
+import urllib3
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+# --- KRAJ IMPORTA ---
+
+
+# --- AŽURIRANI UVOZ MODELA ---
+from models import EInvoiceRequest, EInvoiceResponse
+from database import (
+    SessionLocal, Client, BrokerConfig, SentInvoice, ReceivedInvoice,
+    generate_api_key, create_db_and_tables,
+    Base, create_engine
+    # MySQL modeli nam više ne trebaju ovdje
+)
+# --- KRAJ AŽURIRANOG UVOZA ---
+
+# --- KRITIČNE KONSTANTE ---
+APP_DIR = Path("/home/dzokic/broker_app")
+CERT_DIR = APP_DIR / "certs"
+CERT_FILE_PATH = CERT_DIR / "fina_client.crt"
+KEY_FILE_PATH = CERT_DIR / "fina_client.key"
+
+FINA_WSDL_URL = 'https://prez.fina.hr/B2GFinaInvoiceWebService/services/B2GFinaInvoiceWebService?wsdl'
+# --- NOVA API ADRESA (CILJA JEDNU DATOTEKU) ---
+GROSMARKT_API_URL = "https://www.grosmarkt-online.eu/api_sati.php"
+
+
+# --- AŽURIRANA KLASA ZA .ENV ---
+class Settings(BaseSettings):
+    GROSMARKT_SECRET_KEY: str 
+    model_config = SettingsConfigDict(env_file='.env', extra='ignore') 
+
+settings = Settings()
+
+# --- KONFIGURACIJA LOGERA ---
+LOG_FILE = "app.log"
+logging.basicConfig(level=logging.INFO, format='%(asctime)s | %(levelname)s | %(message)s', datefmt='%Y-%m-%d %H:%M:%S',
+    handlers=[logging.FileHandler(LOG_FILE), logging.StreamHandler()])
+logger = logging.getLogger(__name__)
+
+# --- KREIRANJE BAZE PODATAKA ---
+try:
+    engine = create_engine("sqlite:///./broker.db", connect_args={"check_same_thread": False})
+    create_db_and_tables()
+    logger.info("Baza podataka i SVE tablice su kreirani ili vec postoje.")
+
+    db_init = SessionLocal()
+    config = db_init.query(BrokerConfig).filter(BrokerConfig.id == 1).first()
+    if not config:
+        logger.info("Kreiranje početne konfiguracije posrednika (broker_config)...")
+        default_config = BrokerConfig(id=1, broker_name="Moja Tvrtka Posrednik", broker_oib="12345678901")
+        db_init.add(default_config)
+        db_init.commit()
+    db_init.close()
+    logger.info("Konfiguracija posrednika učitana.")
+except Exception as e:
+    logger.error(f"FATALNA GRESKA pri inicijalizaciji baze: {e}")
+
+# --- FASTAPI APLIKACIJA ---
+app = FastAPI(
+    title="FINA Connect Broker API",
+    description="Posrednik za slanje eRačuna (PEPPOL).",
+    version="1.0.0"
+)
+
+templates = Jinja2Templates(directory="templates")
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# --- FUNKCIJA ZA DEPENDENCY INJECTION BAZE ---
+def get_db(): # Naša SQLite baza
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+# --- FUNKCIJA ZA PROVJERU KLIJENTSKog API KLJUČA ---
+api_key_header_client = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+async def verify_client_api_key(
+    api_key: str = Depends(api_key_header_client),
+    db: Session = Depends(get_db)
+):
+    if not api_key:
+        logger.warning("Neautoriziran pristup: Nedostaje X-API-Key header.")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Nedostaje X-API-Key header.")
+    client = db.query(Client).filter(Client.api_key == api_key).first()
+    if not client:
+        logger.warning(f"Neautoriziran pristup. Klijentski ključ: {api_key[:8]}... nije pronađen.")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Neispravan Klijentski API ključ.")
+    if not client.is_active:
+        logger.warning(f"Pristup odbijen. Klijent '{client.name}' (ID: {client.id}) je deaktiviran.")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Klijent je deaktiviran. Kontaktirajte administratora.")
+    logger.info(f"Autoriziran pristup za klijenta: {client.name} (ID: {client.id})")
+    return client
+
+# --- POMOĆNA FUNKCIJA ZA SOAP (kasnije ćemo je prebaciti na AS4) ---
+def create_soap_client():
+    try:
+        session = RequestsSession()
+        session.verify = False 
+        session.cert = (str(CERT_FILE_PATH), str(KEY_FILE_PATH)) 
+        transport = Transport(session=session)
+        client = zeep.Client(FINA_WSDL_URL, transport=transport)
+        logger.info(f"SOAP klijent uspješno kreiran za {FINA_WSDL_URL}")
+        return client
+    except Exception as e:
+        logger.error(f"Greška pri kreiranju SOAP klijenta: {e}")
+        return None
+
+# --- AŽURIRANA POMOĆNA FUNKCIJA ZA GROSMARKT API POZIVE ---
+def call_grosmarkt_api(params: Optional[dict] = None, json_data: Optional[dict] = None, method: str = 'GET'):
+    """Pomoćna funkcija za sigurno pozivanje api_sati.php skripte."""
+    try:
+        headers = {
+            "X-Gateway-Secret": settings.GROSMARKT_SECRET_KEY,
+            "Accept": "application/json",
+            "User-Agent": "Fina-Connect-Broker/1.0 (Python-Requests)"
+        }
+
+        if method == 'POST':
+            response = requests.post(GROSMARKT_API_URL, headers=headers, json=json_data, timeout=10, verify=False)
+        else:
+            response = requests.get(GROSMARKT_API_URL, headers=headers, params=params, timeout=10, verify=False)
+
+        response.raise_for_status() 
+        data = response.json()
+
+        if data.get('status') == 'success':
+            return data.get('data', [])
+        else:
+            raise HTTPException(status_code=500, detail=f"Grosmarkt API vratio grešku: {data.get('message', 'Nepoznata greška')}")
+
+    except requests.exceptions.HTTPError as e:
+        logger.error(f"HTTP Greška pri spajanju na {GROSMARKT_API_URL}: {e.response.status_code} - {e.response.text}")
+        raise HTTPException(status_code=e.response.status_code, detail=f"Grosmarkt API greška: {e.response.text}")
+    except requests.exceptions.RequestException as e:
+        logger.error(f"Greška pri spajanju na {GROSMARKT_API_URL}: {e}")
+        raise HTTPException(status_code=500, detail=f"Nije moguće spojiti se na Grosmarkt API: {e}")
+    except Exception as e:
+        logger.error(f"Opća greška pri pozivu Grosmarkt API-ja ({GROSMARKT_API_URL}): {e}")
+        raise HTTPException(status_code=500, detail="Interna greška servera pri API pozivu.")
+
+# ===================================================================
+# --- API RUTE ZA KLIJENTE (ERP SUSTAVE) ---
+# ===================================================================
+
+@app.get("/")
+def read_root():
+    return {"status": "ok", "message": "API je spreman za rad na /api/v1/submit"}
+
+@app.post("/api/v1/submit", response_model=EInvoiceResponse)
+async def submit_einvoice(
+    data: EInvoiceRequest, 
+    client: Client = Depends(verify_client_api_key), 
+    db: Session = Depends(get_db)
+):
+    # ... (Ovaj kod ostaje isti kao prije) ...
+    logger.info(f"Primljen novi eRačun ID: {data.client_invoice_id} od klijenta: {client.name}")
+    config = db.query(BrokerConfig).filter(BrokerConfig.id == 1).first()
+    if not config or not config.broker_oib:
+        logger.error("KRITIČNA GREŠKA: OIB Posrednika nije postavljen u admin panelu!")
+        raise HTTPException(status_code=500, detail="Interna greška servera: Konfiguracija posrednika nedostaje.")
+    soap_client = create_soap_client() 
+    if not soap_client:
+        raise HTTPException(status_code=500, detail="Interna greška servera: Nije moguće spojiti se na FINA servis.")
+    new_invoice = SentInvoice(client_id = client.id, client_invoice_id = data.client_invoice_id, xml_content = data.xml_content, status = "PRIPREMA")
+    db.add(new_invoice)
+    try:
+        fina_msg_id = f"test-id-{datetime.now().timestamp()}"
+        new_invoice.fina_message_id = fina_msg_id
+        new_invoice.status = "POSLANO_TEST"
+        db.commit()
+        logger.info(f"Testno slanje uspješno. FINA ID: {fina_msg_id}")
+        return EInvoiceResponse(status="POSLANO_TEST", fina_message_id=fina_msg_id, server_timestamp=datetime.now(), message="Račun je testno zaprimljen i arhiviran. Nije poslan FINA-i.")
+    except Exception as e:
+        logger.error(f"Opća greška pri slanju {data.client_invoice_id}: {e}")
+        new_invoice.status = "GREŠKA"
+        new_invoice.error_message = str(e)
+        db.commit()
+        raise HTTPException(status_code=500, detail=f"Interna greška servera: {e}")
+
+
+# ===================================================================
+# --- "MODUL RAČUNI" RUTE (Sve nove) ---
+# ===================================================================
+
+@app.get("/portal/racuni/novi")
+def show_new_invoice_form(request: Request, db: Session = Depends(get_db)):
+    """Stara forma za unos. Preusmjeravamo na novi, bolji dashboard."""
+    return RedirectResponse(url="/portal/sati", status_code=status.HTTP_302_FOUND)
+
+# --- RUTA ZA PROMJENU JEZIKA ---
+@app.get("/portal/lang/{lang_code}")
+async def set_language(request: Request, lang_code: str):
+    """Postavlja cookie za jezik i preusmjerava natrag."""
+    response = RedirectResponse(url=request.headers.get("referer", "/portal/sati"))
+    # babel.set_locale(lang_code) # Uklonjeno Babel
+    response.set_cookie("lang", lang_code) # Postavljamo jednostavan cookie
+    logger.info(f"Promijenjen jezik na: {lang_code}")
+    return response
+
+# --- Rute za dohvat podataka (za JavaScript) ---
+
+@app.get("/api/v1/get-grosmarkt-managers")
+async def get_grosmarkt_managers():
+    """Proxy: Dohvaća managere iz api_sati.php."""
+    logger.info("Dohvaćam managere...")
+    params = {'action': 'get_managers'}
+    data = call_grosmarkt_api(params=params)
+    return {"status": "success", "data": data}
+
+@app.get("/api/v1/get-grosmarkt-workers")
+async def get_grosmarkt_workers(manager_id: int):
+    """Proxy: Dohvaća radnike za managera iz api_sati.php."""
+    logger.info(f"Dohvaćam radnike za managera ID: {manager_id}")
+    params = {'action': 'get_workers', 'manager_id': manager_id}
+    data = call_grosmarkt_api(params=params)
+    return {"status": "success", "data": data}
+
+class WorkTimeFilter(BaseModel):
+    """Pydantic model za filtere koje šalje JavaScript"""
+    start_date: Optional[str] = None
+    end_date: Optional[str] = None
+    keyword: Optional[str] = None
+    manager_id: Optional[int] = None
+    user_ids: List[int] = []
+
+def get_work_time_entries_api_call(filters: WorkTimeFilter):
+    """Pomoćna funkcija koja poziva API za dohvat sati"""
+    logger.info(f"Dohvaćam sate s filterima: {filters.dict()}")
+
+    json_data = filters.dict()
+    json_data['action'] = 'get_hours'
+
+    data = call_grosmarkt_api(json_data=json_data, method='POST')
+    return data
+
+# --- NOVI GLAVNI PORTAL ZA SATE (zamjena za dashboard.php) ---
+@app.get("/portal/sati")
+async def show_sati_dashboard(request: Request):
+    """Glavna stranica 'Modula Računi' koja izgleda kao vaš stari dashboard.php"""
+    try:
+        managers = call_grosmarkt_api(params={'action': 'get_managers'})
+        return templates.TemplateResponse("sati_dashboard.html", {
+            "request": request, 
+            "managers": managers,
+        })
+    except Exception as e:
+        logger.error(f"KRITIČNO: Ne mogu se spojiti na Grosmarkt API: {e}")
+        return templates.TemplateResponse("error_page.html", {
+            "request": request,
+            "title": "Greška kod spajanja na API sati",
+            "message": f"Nije moguće spojiti se na Grosmarkt API (/api_sati.php). Provjerite da li je datoteka postavljena i da li je server radi. Greška: {e}"
+        }, status_code=500)
+
+@app.post("/api/v1/get-work-time-entries")
+async def api_get_work_time_entries(filters: WorkTimeFilter):
+    """API koji JavaScript poziva da dohvati filtrirane sate."""
+    data = get_work_time_entries_api_call(filters)
+    return {"status": "success", "data": data}
+
+# --- NOVE RUTE ZA ISPIS (Vaš zahtjev) ---
+
+@app.post("/portal/sati/print")
+async def export_sati_print(request: Request):
+    """Generira HTML stranicu za ispis (kao print.php)"""
+    form_data = await request.form()
+    filters = WorkTimeFilter(
+        start_date=form_data.get('start_date'),
+        end_date=form_data.get('end_date'),
+        keyword=form_data.get('keyword'),
+        manager_id=form_data.get('manager_id'),
+        user_ids=[int(uid) for uid in form_data.getlist('user_ids[]')] 
+    )
+
+    entries = get_work_time_entries_api_call(filters)
+
+    total_hours = sum(float(e.get('total_hours', 0)) for e in entries)
+    total_earnings = sum(float(e.get('earnings', 0)) for e in entries)
+
+    return templates.TemplateResponse("print_report.html", {
+        "request": request, 
+        "entries": entries,
+        "total_hours": total_hours,
+        "total_earnings": total_earnings,
+        "start_date": filters.start_date,
+        "end_date": filters.end_date,
+        "keyword": filters.keyword,
+        "now": datetime.now() 
+    })
+
+@app.post("/portal/sati/export-csv")
+async def export_sati_csv(request: Request):
+    """Generira i skida CSV datoteku (kao export.php)"""
+    form_data = await request.form()
+    filters = WorkTimeFilter(
+        start_date=form_data.get('start_date'),
+        end_date=form_data.get('end_date'),
+        keyword=form_data.get('keyword'),
+        manager_id=form_data.get('manager_id'),
+        user_ids=[int(uid) for uid in form_data.getlist('user_ids[]')]
+    )
+
+    entries = get_work_time_entries_api_call(filters)
+
+    data = []
+    for e in entries:
+        data.append({
+            "Datum": datetime.fromisoformat(e['date']).strftime("%d.%m.%Y"),
+            "Radnik": f"{e['first_name']} {e['last_name']}",
+            "Početak": e['start_time'][0:5],
+            "Kraj": e['end_time'][0:5],
+            "Pauza (min)": e['break_minutes'],
+            "Ukupno Sati": e['total_hours'],
+            "Satnica": e['hourly_rate'],
+            "Koef.": e['coefficient'],
+            "Zarada (€)": e['earnings'],
+            "Opis": e['description'],
+            "Napomene": e['notes'],
+        })
+
+    if not data:
+        return templates.TemplateResponse("error_page.html", {
+            "request": request,
+            "title": "Nema podataka",
+            "message": "Nema podataka za izvoz za zadane filtere."
+        })
+
+    df = pd.DataFrame(data)
+    stream = io.StringIO()
+    df.to_csv(stream, index=False, sep=';', encoding='utf-8-sig') 
+
+    response = StreamingResponse(iter([stream.getvalue()]), media_type="text/csv")
+    response.headers["Content-Disposition"] = "attachment; filename=izvjestaj_sati.csv"
+    return response
+
+
+# ===================================================================
+# --- ADMIN PANEL RUTE ---
+# ===================================================================
+
+@app.get("/admin")
+def admin_dashboard_get(
+    request: Request, 
+    db: Session = Depends(get_db), 
+    status_message: str = None, 
+    status_message_class: str = ""
+):
+    clients = db.query(Client).all()
+    broker_config = db.query(BrokerConfig).filter(BrokerConfig.id == 1).first()
+    cert_status = os.path.exists(CERT_FILE_PATH) and os.path.exists(KEY_FILE_PATH)
+
+    return templates.TemplateResponse(
+        "dashboard.html",
+        {
+            "request": request,
+            "clients": clients,
+            "cert_status": cert_status,
+            "status_message": status_message or "Sustav je aktivan i pokrenut.",
+            "status_message_class": status_message_class,
+            "broker_config": broker_config
+        }
+    )
+
+@app.get("/admin/edit/{client_id}")
+def edit_client_get(...):
+        client = db.query(...)
+        if not client:
+            raise HTTPException(...) # <-- Sada je uvučeno 2x (ISPRAVNO)
+        return templates.TemplateResponse(...) # <-- Ova linija ostaje uvučena 1x
+
+
+
+def edit_client_get(request: Request, client_id: int, db: Session = Depends(get_db)):    client = db.query(Client).filter(Client.id == client_id).first()
+    if not client:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Klijent nije pronađen")
+    return templates.TemplateResponse(
+        "edit_client.html", { "request": request, "client": client }
+    )
+
+@app.post("/admin")
+def admin_dashboard_post(
+    request: Request, db: Session = Depends(get_db), action: str = Form(...),
+    name: str = Form(None), app_id: str = Form(None), oib: str = Form(None),
+    email: str = Form(None), client_id: int = Form(None), update_id: int = Form(None),
+    new_name: str = Form(None), new_email: str = Form(None), new_is_active: str = Form(None)
+):
+    status_message = "Sustav je aktivan i pokrenut."
+    status_class = ""
+    redirect_url = f"/admin" 
+
+    try:
+        if action == "register_client":
+            if not (oib and len(oib) == 11 and oib.isdigit()):
+                raise ValueError("OIB mora sadržavati točno 11 znamenki.")
+            if db.query(Client).filter(Client.app_id == app_id).first():
+                raise ValueError(f"Greška: Lokacija ID '{app_id}' već postoji.")
+            new_key = generate_api_key()
+            new_client = Client(name=name, app_id=app_id, oib=oib, api_key=new_key, email=email)
+            db.add(new_client)
+            db.commit()
+            status_message = f"Uspješno registriran klijent '{name}'. Generiran API ključ: {new_key}"
+            status_class = "success"
+            logger.info(status_message)
+
+        elif action == "save_update" and update_id is not None:
+            client = db.query(Client).filter(Client.id == update_id).first()
+            if client:
+                client.name = new_name
+                client.email = new_email
+                client.is_active = (new_is_active == 'on')
+                db.commit()
+                status_message = f"Klijent '{client.name}' uspješno ažuriran."
+                status_class = "success"
+            else:
+                raise ValueError(f"Greška: Klijent ID {update_id} nije pronađen.")
+
+        elif action == "delete_client" and client_id is not None:
+            client_to_delete = db.query(Client).filter(Client.id == client_id).first()
+            if client_to_delete:
+                client_name = client_to_delete.name
+                db.delete(client_to_delete)
+                db.commit()
+                status_message = f"Klijent '{client_name}' uspješno obrisan."
+                status_class = "success"
+                logger.warning(status_message)
+            else:
+                raise ValueError(f"Greška: Klijent ID {client_id} nije pronađen.")
+
+        elif action == "toggle_status" and client_id is not None:
+            client = db.query(Client).filter(Client.id == client_id).first()
+            if client:
+                client.is_active = not client.is_active
+                db.commit()
+                status_message = f"Status za '{client.name}' ažuriran na {'AKTIVAN' if client.is_active else 'DEAKTIVIRAN'}."
+                status_class = "success"
+            else:
+                raise ValueError(f"Greška: Klijent ID {client_id} nije pronađen.")
+
+    except Exception as e:
+        db.rollback()
+        status_message = f"Greška: {e}"
+        status_class = "error"
+        logger.error(status_message)
+
+    redirect_url = f"/admin?status_message={status_message}&status_message_class={status_class}"
+    return RedirectResponse(url=redirect_url, status_code=status.HTTP_303_SEE_OTHER)
+
+@app.post("/admin/update-config")
+def admin_update_config(
+    request: Request, db: Session = Depends(get_db),
+    broker_name: str = Form(...), broker_oib: str = Form(...)
+):
+    status_message = "Greška pri ažuriranju."
+    status_class = "error"
+    try:
+        if not (broker_name and broker_oib and len(broker_oib) == 11 and broker_oib.isdigit()):
+            raise ValueError("Naziv tvrtke je obavezan, a OIB mora imati 11 znamenki.")
+        config = db.query(BrokerConfig).filter(BrokerConfig.id == 1).first()
+        if config:
+            config.broker_name = broker_name
+            config.broker_oib = broker_oib
+            db.commit()
+            status_message = "Podaci o posredniku uspješno ažurirani."
+            status_class = "success"
+            logger.info(status_message)
+        else:
+            raise ValueError("Konfiguracijski redak (ID=1) nije pronađen u bazi.")
+    except Exception as e:
+        db.rollback()
+        status_message = f"Greška prilikom ažuriranja podataka: {e}"
+        logger.error(status_message)
+
+    redirect_url = f"/admin?status_message={status_message}&status_message_class={status_class}"
+    return RedirectResponse(url=redirect_url, status_code=status.HTTP_303_SEE_OTHER)
+
+@app.post("/admin/reset-key")
+def admin_reset_key(
+    request: Request, db: Session = Depends(get_db), client_id: int = Form(...)
+):
+    status_message = "Greška pri resetiranju ključa."
+    status_class = "error"
+    try:
+        client = db.query(Client).filter(Client.id == client_id).first()
+        if client:
+            new_key = generate_api_key()
+            client.api_key = new_key
+            db.commit()
+            status_message = f"Uspješno generiran NOVI API ključ za klijenta '{client.name}'. Novi ključ je: {new_key}"
+            status_class = "success"
+            logger.info(f"Resetiran API ključ za klijenta ID {client_id}.")
+        else:
+            raise ValueError(f"Klijent s ID {client_id} nije pronađen.")
+    except Exception as e:
+        db.rollback()
+        status_message = f"Greška prilikom resetiranja ključa: {e}"
+        logger.error(status_message)
+
+    redirect_url = f"/admin?status_message={status_message}&status_message_class={status_class}"
+    return RedirectResponse(url=redirect_url, status_code=status.HTTP_303_SEE_OTHER)

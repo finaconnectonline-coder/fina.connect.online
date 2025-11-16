@@ -1,0 +1,113 @@
+/*
+ * Glavni stilovi za portal layout
+ */
+
+body {
+    font-size: .875rem;
+}
+
+.feather {
+    width: 16px;
+    height: 16px;
+}
+
+/*
+ * Sidebar
+ */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    /* rtl:raw:
+    right: 0;
+    */
+    bottom: 0;
+    /* rtl:remove */
+    left: 0;
+    z-index: 100; /* Iza navbara */
+    padding: 48px 0 0; /* Visina gornje trake */
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+}
+
+@media (max-width: 767.98px) {
+    .sidebar {
+        top: 5rem;
+    }
+}
+
+.sidebar-sticky {
+    position: relative;
+    top: 0;
+    height: calc(100vh - 48px);
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto; /* Scrollbar ako je sidebar predug */
+}
+
+.sidebar .nav-link {
+    font-weight: 500;
+    color: #333;
+}
+
+.sidebar .nav-link i {
+    margin-right: 8px;
+    color: #555;
+    width: 16px; /* Poravnanje ikona */
+    text-align: center;
+}
+
+.sidebar .nav-link:hover {
+    color: #000;
+    background-color: #f0f0f0;
+}
+
+.sidebar .nav-link.active {
+    color: #0d6efd; /* Bootstrap Primary boja */
+    background-color: #e6f0ff;
+}
+
+.sidebar .nav-link.active i {
+    color: #0d6efd;
+}
+
+.sidebar-heading {
+    font-size: .75rem;
+}
+
+/*
+ * Navbar
+ */
+
+.navbar-brand {
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+    background-color: rgba(0, 0, 0, .25);
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .25);
+}
+
+.navbar .navbar-toggler {
+    top: .25rem;
+    right: 1rem;
+}
+
+.navbar .form-control {
+    padding: .75rem 1rem;
+}
+
+.form-control-dark {
+    color: #fff;
+    background-color: rgba(255, 255, 255, .1);
+    border-color: rgba(255, 255, 255, .1);
+}
+
+.form-control-dark:focus {
+    border-color: transparent;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .25);
+}
+
+/* Naš dodatak - poravnanje ikona */
+.nav-link i {
+    width: 1.5em;
+    text-align: center;
+    margin-right: 4px;
+}

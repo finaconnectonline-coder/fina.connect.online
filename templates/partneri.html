@@ -1,0 +1,97 @@
+{% extends "portal_layout.html" %}
+
+{% block title %}Partneri (Kupci){% endblock %}
+
+{% block head_extra %}
+<style> .form-column { max-width: 500px; } </style>
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Partneri (Kupci)</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="/portal/fakture/nova" class="btn btn-sm btn-success me-2"><i class="bi bi-file-earmark-plus"></i> Kreiraj Novu Fakturu</a>
+    </div>
+</div>
+
+{% if status_message %}
+<div class="alert alert-{{ 'success' if status_message_class == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+    {{ status_message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endif %}
+
+<div class="row g-5">
+    <div class="col-md-8">
+        <h3 class="h4">Postojeći Partneri</h3>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-sm table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Klijent</th>
+                                <th>Naziv</th>
+                                <th>OIB</th>
+                                <th>Email</th> <th>Akcije</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if partners %}
+                                {% for partner in partners %}
+                                <tr>
+                                    <td>{{ partner.client.name if partner.client else 'N/A' }}</td>
+                                    <td><strong>{{ partner.naziv }}</strong></td>
+                                    <td>{{ partner.oib }}</td>
+                                    <td>{{ partner.email or '-' }}</td> <td>
+                                        <form action="/portal/partneri" method="POST" style="display: inline-block;" onsubmit="return confirm('Obriši partnera?');">
+                                            <input type="hidden" name="action" value="delete_partner">
+                                            <input type="hidden" name="partner_id" value="{{ partner.id }}">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="5" class="text-center">Nema partnera.</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 form-column">
+        <h3 class="h4">Dodaj Novog Partnera</h3>
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form action="/portal/partneri" method="POST">
+                    <input type="hidden" name="action" value="create_partner">
+                    <div class="mb-3">
+                        <label class="form-label">Klijent <span class="text-danger">*</span></label>
+                        <select class="form-select" name="client_id" required>
+                            {% for client in clients %}
+                            <option value="{{ client.id }}">{{ client.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Naziv <span class="text-danger">*</span></label><input type="text" class="form-control" name="naziv" required></div>
+                    <div class="mb-3"><label class="form-label">OIB <span class="text-danger">*</span></label><input type="text" class="form-control" name="oib" required minlength="11" maxlength="11"></div>
+                    <div class="mb-3"><label class="form-label">Email za slanje računa</label><input type="email" class="form-control" name="email" placeholder="racuni@partner.hr"></div>
+                    
+                    <div class="mb-3"><label class="form-label">Adresa</label><input type="text" class="form-control" name="adresa"></div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label class="form-label">Poštanski Broj</label><input type="text" class="form-control" name="postanski_broj"></div>
+                        <div class="col-md-6 mb-3"><label class="form-label">Grad</label><input type="text" class="form-control" name="grad"></div>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Država</label><input type="text" class="form-control" name="drzava" value="HR" maxlength="2"></div>
+                    <button type="submit" class="btn btn-primary w-100">Spremi Partnera</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

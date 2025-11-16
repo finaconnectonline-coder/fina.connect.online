@@ -1,0 +1,303 @@
+nano ~/broker_app/main.pynano ~/broker_app/main.pynano ~/broker_app/main.pynano ~/broker_app/main.pynano ~/broker_app/main.pynano ~/broker_app/main.pyfrom fastapi import FastAPI, HTTPException, Depends, Form, File, UploadFile, status
+from fastapi.security import APIKeyHeader
+from datetime import datetime
+import logging
+import os
+import shutil
+import subprocess
+
+# Imports za DB, HTML
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.orm import Session
+from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
+from starlette.requests import Request
+from starlette.responses import RedirectResponse
+
+# Uvozimo nase module
+from models import TransactionRequest, TransactionResponse
+from services.fina_api import process_fina_request
+#
+# --- MODIFICIRANI IMPORT ---
+# Sada uvozimo i BrokerConfig
+from database import (
+    SessionLocal, Client, BrokerConfig, 
+    generate_api_key, create_db_and_tables, 
+    Base, create_engine
+)
+# --- KRAJ MODIFIKACIJE ---
+#
+
+# --- KRITIČNE KONSTANTE ---
+CERT_DIR = "/home/dzokic/broker_app/certs/"
+CERT_FILE_PATH = os.path.join(CERT_DIR, "fina_client.crt")
+KEY_FILE_PATH = os.path.join(CERT_DIR, "fina_client.key")
+
+# --- KLASA ZA CITANJE .ENV DATOTEKE ---
+class Settings(BaseSettings):
+    API_KEY: str
+    FINA_BASE_URL: str
+    model_config = SettingsConfigDict(env_file='.env')
+
+settings = Settings()
+
+# --- KONFIGURACIJA LOGERA ---
+LOG_FILE = "app.log"
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s | %(levelname)s | %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S',
+    handlers=[
+        logging.FileHandler(LOG_FILE),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger(__name__)
+
+# --- KREIRANJE BAZE PODATAKA ---
+try:
+    engine = create_engine("sqlite:///./broker.db", connect_args={"check_same_thread": False})
+    Base.metadata.create_all(bind=engine)
+    logger.info("Baza podataka i tablice su kreirani ili vec postoje.")
+
+    #
+    # --- DODATAK: Inicijalizacija konfiguracije posrednika ---
+    # Ovo osigurava da redak s ID=1 uvijek postoji
+    db_init = SessionLocal()
+    config = db_init.query(BrokerConfig).filter(BrokerConfig.id == 1).first()
+    if not config:
+        logger.info("Kreiranje početne konfiguracije posrednika (broker_config)...")
+        default_config = BrokerConfig(id=1, broker_name="Moja Tvrtka Posrednik", broker_oib="12345678901")
+        db_init.add(default_config)
+        db_init.commit()
+    db_init.close()
+    logger.info("Konfiguracija posrednika učitana.")
+    # --- KRAJ DODATKA ---
+    #
+except Exception as e:
+    logger.error(f"FATALNA GRESKA pri inicijalizaciji baze: {e}")
+
+# --- FASTAPI APLIKACIJA ---
+app = FastAPI(
+    title="FINA Connect Broker API",
+    description="Posrednik za slanje financijskih transakcija.",
+    version="1.0.0"
+)
+
+# --- POSTAVLJANJE TEMPLATE I STATICNIH DATOTEKA ---
+templates = Jinja2Templates(directory="templates")
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# --- FUNKCIJA ZA DEPENDENCY INJECTION BAZE ---
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+# --- FUNKCIJA ZA PROVJERU API KLJUCA ---
+api_key_header = APIKeyHeader(name="X-API-Key", auto_error=True)
+
+async def verify_api_key(api_key: str = Depends(api_key_header)):
+    if api_key != settings.API_KEY:
+        logger.warning(f"Neautoriziran pristup. Kljuc: {api_key[:8]}...")
+        raise HTTPException(status_code=401, detail="Neautoriziran API kljuc.")
+    return api_key
+
+# [Rute za POST /submit, GET / rutu su iste]
+# ...
+
+# 3. RUTA ZA PRIKAZ ADMIN DASHBOARDA (GET)
+@app.get("/admin")
+def admin_dashboard_get(
+    request: Request, 
+    db: Session = Depends(get_db), 
+    status_message: str = None, 
+    status_message_class: str = ""
+):
+    clients = db.query(Client).all()
+    
+    # NOVO: Dohvaćamo konfiguraciju posrednika
+    broker_config = db.query(BrokerConfig).filter(BrokerConfig.id == 1).first()
+    
+    cert_status = os.path.exists(CERT_FILE_PATH) and os.path.exists(KEY_FILE_PATH)
+    
+    return templates.TemplateResponse(
+        "dashboard.html",
+        {
+            "request": request,
+            "api_key": settings.API_KEY,
+            "clients": clients,
+            "cert_status": cert_status,
+            "status_message": status_message or "Sustav je aktivan i pokrenut.",
+            "status_message_class": status_message_class,
+            "broker_config": broker_config
+        }
+    )
+
+# 4. RUTA ZA UREĐIVANJE KLIJENTA (GET) - NOVO
+@app.get("/admin/edit/{client_id}")
+def edit_client_get(request: Request, client_id: int, db: Session = Depends(get_db)):
+    client = db.query(Client).filter(Client.id == client_id).first()
+    if not client:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Klijent nije pronađen")
+
+    return templates.TemplateResponse(
+        "edit_client.html",
+        {
+            "request": request,
+            "client": client,
+            "api_key": settings.API_KEY
+        }
+    )
+
+# 5. RUTA ZA OBRADU FORME (POST - Registracija/Brisanje/Uređivanje)
+@app.post("/admin")
+def admin_dashboard_post(
+    request: Request,
+    db: Session = Depends(get_db),
+    action: str = Form(...),
+    name: str = Form(None),
+    app_id: str = Form(None),
+    oib: str = Form(None),
+    email: str = Form(None),
+    client_id: int = Form(None),
+    # Polja za ažuriranje (POST od edit_client.html)
+    update_id: int = Form(None),
+    new_name: str = Form(None),
+    new_email: str = Form(None),
+    new_is_active: str = Form(None)
+):
+    status_message = "Sustav je aktivan i pokrenut."
+    status_class = ""
+
+    if action == "register_client":
+        # ... (logika za registraciju ostaje ista)
+        try:
+            if not (oib and len(oib) == 11 and oib.isdigit()):
+                raise ValueError("OIB mora sadržavati točno 11 znamenki.")
+
+            if db.query(Client).filter(Client.app_id == app_id).first():
+                raise ValueError(f"Greška: Lokacija ID '{app_id}' već postoji. Koristite drugi ID.")
+
+            new_key = generate_api_key()
+            new_client = Client(name=name, app_id=app_id, oib=oib, api_key=new_key, email=email)
+
+            db.add(new_client)
+            db.commit()
+
+            status_message = f"Uspješno registriran klijent '{name}' (ID: {app_id}). Generiran API ključ: {new_key}"
+            logger.info(status_message)
+
+        except Exception as e:
+            db.rollback()
+            status_message = f"Greška prilikom registracije klijenta: {e}"
+            status_class = "error"
+            logger.error(status_message)
+
+    # LOGIKA ZA UREĐIVANJE (UPDATE) IZ POSEBNE RUTE (NOVO)
+    elif action == "save_update" and update_id is not None:
+        client = db.query(Client).filter(Client.id == update_id).first()
+        if client:
+            client.name = new_name
+            client.email = new_email
+            client.is_active = (new_is_active == 'on')
+            db.commit()
+            status_message = f"Klijent '{client.name}' uspješno ažuriran."
+            return RedirectResponse(f"/admin?status_message={status_message}&status_message_class=success", status_code=status.HTTP_303_SEE_OTHER)
+        else:
+            status_message = f"Greška: Klijent ID {update_id} nije pronađen."
+            status_class = "error"
+
+    # LOGIKA ZA BRISANJE
+    elif action == "delete_client" and client_id is not None:
+        # ... (logika za brisanje ostaje ista)
+        client_to_delete = db.query(Client).filter(Client.id == client_id).first()
+        if client_to_delete:
+            db.delete(client_to_delete)
+            db.commit()
+            status_message = f"Klijent '{client_to_delete.name}' (ID: {client_to_delete.id}) uspješno obrisan."
+            logger.warning(status_message)
+        else:
+            status_message = f"Greška: Klijent ID {client_id} nije pronađen."
+            status_class = "error"
+
+    # Presmjeri na GET rutu s porukama
+    return admin_dashboard_get(request, db=db, status_message=status_message, status_message_class=status_class)
+
+# RUTA ZA AŽURIRANJE KONFIGURACIJE POSREDNIKA
+@app.post("/admin/update-config")
+def admin_update_config(
+    request: Request,
+    db: Session = Depends(get_db),
+    broker_name: str = Form(...),
+    broker_oib: str = Form(...)
+):
+    status_message = "Greška pri ažuriranju."
+    status_class = "error"
+    
+    try:
+        if not (broker_name and broker_oib and len(broker_oib) == 11 and broker_oib.isdigit()):
+            raise ValueError("Naziv tvrtke je obavezan, a OIB mora imati 11 znamenki.")
+
+        config = db.query(BrokerConfig).filter(BrokerConfig.id == 1).first()
+        if config:
+            config.broker_name = broker_name
+            config.broker_oib = broker_oib
+            db.commit()
+            status_message = "Podaci o posredniku uspješno ažurirani."
+            status_class = "success"
+            logger.info(status_message)
+        else:
+            raise ValueError("Konfiguracijski redak (ID=1) nije pronađen u bazi.")
+
+    except Exception as e:
+        db.rollback()
+        status_message = f"Greška prilikom ažuriranja podataka: {e}"
+        logger.error(status_message)
+    
+    redirect_url = f"/admin?status_message={status_message}&status_message_class={status_class}"
+    return RedirectResponse(url=redirect_url, status_code=status.HTTP_303_SEE_OTHER)
+
+#
+# --- ########## NOVI BLOK KODA POČINJE OVDJE ########## ---
+# --- NOVA RUTA ZA RESETIRANJE API KLJUČA ---
+@app.post("/admin/reset-key")
+def admin_reset_key(
+    request: Request,
+    db: Session = Depends(get_db),
+    client_id: int = Form(...)
+):
+    status_message = "Greška pri resetiranju ključa."
+    status_class = "error"
+    
+    try:
+        client = db.query(Client).filter(Client.id == client_id).first()
+        
+        if client:
+            new_key = generate_api_key()
+            client.api_key = new_key
+            db.commit()
+            
+            # VAŽNO: Vraćamo novi ključ u poruci!
+            status_message = f"Uspješno generiran NOVI API ključ za klijenta '{client.name}'. Novi ključ je: {new_key}"
+            status_class = "success"
+            logger.info(f"Resetiran API ključ za klijenta ID {client_id}.")
+        else:
+            raise ValueError(f"Klijent s ID {client_id} nije pronađen.")
+
+    except Exception as e:
+        db.rollback()
+        status_message = f"Greška prilikom resetiranja ključa: {e}"
+        logger.error(status_message)
+    
+    # Preusmjeri natrag na /admin rutu s porukom
+    redirect_url = f"/admin?status_message={status_message}&status_message_class={status_class}"
+    return RedirectResponse(url=redirect_url, status_code=status.HTTP_303_SEE_OTHER)
+# --- ########## NOVI BLOK KODA ZAVRŠAVA OVDJE ########## ---
+#
+
+# [Rute za upload certifikata i resetiranje servera su na dnu]
+# ...
+nano ~/broker_app/main.py

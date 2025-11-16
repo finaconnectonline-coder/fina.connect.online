@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ručni Unos Računa - FinaConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', sans-serif; }
+        .form-card { border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-client bg-white py-3 mb-4 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="/client/dashboard"><i class="fas fa-paper-plane me-2"></i>FinaConnect</a>
+            <a href="/client/dashboard" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                <i class="fas fa-arrow-left me-1"></i> Povratak na Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card form-card">
+                    <div class="card-header bg-primary text-white p-4 rounded-top-3">
+                        <h4 class="mb-0"><i class="fas fa-keyboard me-2"></i> Ručni Unos Računa</h4>
+                        <p class="mb-0 opacity-75">Unesite ključne podatke starog računa i mi ćemo generirati e-Račun.</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="/client/new-invoice" method="POST" enctype="multipart/form-data">
+                            
+                            <div class="mb-4">
+                                <label for="partner_id" class="form-label fw-bold">Kupac (Partner)</label>
+                                <select class="form-select" id="partner_id" name="partner_id" required>
+                                    <option value="">Odaberite kupca s popisa</option>
+                                    {% for p in partners %}
+                                    <option value="{{ p.id }}">{{ p.naziv }} (OIB: {{ p.oib }})</option>
+                                    {% endfor %}
+                                </select>
+                                <div class="form-text">Mora postojati u vašem adresaru partnera.</div>
+                            </div>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label for="ukupno_iznos" class="form-label fw-bold">Ukupan Iznos (s PDV-om)</label>
+                                    <div class="input-group">
+                                        <input type="number" step="0.01" min="0.01" class="form-control" id="ukupno_iznos" name="ukupno_iznos" required>
+                                        <span class="input-group-text">EUR</span>
+                                    </div>
+                                    <div class="form-text">Unesite ukupan iznos računa. PDV će se automatski izračunati (pretp. 25%).</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="datum_izdavanja" class="form-label fw-bold">Datum Izdavanja Računa</label>
+                                    <input type="date" class="form-control" id="datum_izdavanja" name="datum_izdavanja" value="{{ datetime.now().strftime('%Y-%m-%d') }}" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="prilog_pdf" class="form-label fw-bold">Prilog (Stari PDF/Slika Računa) <span class="text-muted">(Opcionalno)</span></label>
+                                <input type="file" class="form-control" id="prilog_pdf" name="prilog_pdf" accept=".pdf, .jpg, .png">
+                                <div class="form-text">Učitajte PDF ili sliku starog računa za vašu arhivu.</div>
+                            </div>
+                            
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-magic me-2"></i> Generiraj i Pripremi e-Račun
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Ovdje bi išla logika za automatsko popunjavanje partnera
+    </script>
+</body>
+</html>

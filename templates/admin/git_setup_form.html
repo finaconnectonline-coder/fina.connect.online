@@ -1,0 +1,95 @@
+{% extends "portal_layout.html" %} 
+
+{% block content %}
+<style>
+    /* Stilovi za izgled */
+    .form-group { margin-bottom: 20px; }
+    .form-control { width: 100%; max-width: 500px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    .btn-primary { padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    .btn-primary:disabled { background-color: #89bdf5; cursor: not-allowed;}
+    .alert { padding: 15px; margin-bottom: 20px; border-radius: 4px; }
+    .alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .alert-warning { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; border-color: #faebcc; }
+    .alert-info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+    .alert-danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    
+    .spinner-border { /* Jednostavan spinner za učitavanje */
+        display: inline-block; width: 1rem; height: 1rem; vertical-align: text-bottom;
+        border: .2em solid currentColor; border-right-color: transparent; border-radius: 50%;
+        animation: spinner-border .75s linear infinite;
+    }
+    @keyframes spinner-border { to { transform: rotate(360deg); } }
+</style>
+
+<h2>🛠️ Git Inicijalizacija i Postavljanje</h2>
+<p>Ovaj modul automatski inicijalizira Git u projektu i radi prvi 'push'.</p>
+<div class="alert alert-success">Status: SSH ključ je uspješno provjeren. Spremni za rad!</div>
+
+<div id="setup-messages"></div>
+
+<form id="gitSetupForm" method="post">
+    <div class="form-group">
+        <label for="remoteUrl">Udaljeni Git URL (SSH adresa):</label>
+        <input type="text" class="form-control" id="remoteUrl" name="remote_url" 
+               placeholder="npr. git@github.com:korisnik/projekt.git" required>
+        <small class="form-text text-muted">Obavezno koristite SSH adresu (koja počinje sa git@).</small>
+    </div>
+    <div class="form-group">
+        <label for="commitMessage">Poruka za prvi Commit:</label>
+        <input type="text" class="form-control" id="commitMessage" name="commit_message" 
+               value="Initial project setup via admin form">
+    </div>
+    
+    <button type="submit" id="setupBtn" class="btn btn-primary">
+        <i class="fa fa-cogs"></i> Pokreni Inicijalizaciju i Prvi Push
+    </button>
+</form>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    $('#gitSetupForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        var $form = $(this);
+        var $btn = $('#setupBtn');
+        var originalText = $btn.html();
+        var $messageDiv = $('#setup-messages');
+
+        // Blokiranje gumba i prikaz statusa
+        $btn.prop('disabled', true).html('<span class="spinner-border"></span> Radim... Ovo može potrajati.');
+        $messageDiv.html('<div class="alert alert-info">Proces postavljanja u tijeku (Git operacije)...</div>');
+
+        $.ajax({
+            url: '/setup/git/run', // ISPRAVNA FastAPI PUTAŠNJA
+            type: 'POST',
+            data: $form.serialize(), 
+            // FastAPI ne koristi Django CSRF token, pa je obično nepotreban.
+            success: function(response) {
+                var alertClass;
+                if (response.status === 'success') {
+                    alertClass = 'alert-success';
+                } else if (response.status === 'warning') {
+                    alertClass = 'alert-warning';
+                } else {
+                    alertClass = 'alert-danger';
+                }
+                
+                $messageDiv.html(
+                    '<div class="alert ' + alertClass + '"><h4>Status Inicijalizacije: ' + response.status.toUpperCase() + '</h4>' +
+                    response.message + 
+                    '</div>'
+                );
+            },
+            error: function(xhr, status, error) {
+                $messageDiv.html('<div class="alert alert-danger">Kritična greška (' + xhr.status + ') u komunikaciji sa serverom. Provjerite logove.</div>');
+            },
+            complete: function() {
+                // Vraćanje gumba
+                $btn.prop('disabled', false).html(originalText);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

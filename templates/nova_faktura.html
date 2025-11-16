@@ -1,0 +1,224 @@
+{% extends "portal_layout.html" %}
+
+{% block title %}{{ racun.broj_racuna ~ ' - Uredi' if is_edit_mode else 'Kreiraj Novu Fakturu' }}{% endblock %}
+
+{% block head_extra %}
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.css" rel="stylesheet">
+<style>
+    .ts-control .item { background: #0d6efd; color: white; }
+    .ts-dropdown .option.active { background: #e6f0ff; color: #000; }
+    .ts-dropdown .option { padding: 6px 12px; }
+    #invoice-items-tbody td { vertical-align: middle; }
+    .total-box { background-color: #f0f8ff; border: 1px solid #cce5ff; }
+    .table-responsive { overflow: visible !important; }
+    .quick-select-wrapper { min-width: 150px; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">{{ 'Uredi Račun: ' ~ racun.broj_racuna if is_edit_mode else 'Kreiraj Novu Fakturu' }}</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="/portal/fakture" class="btn btn-sm btn-outline-primary me-2"><i class="bi bi-files"></i> Pregled Svih Računa</a>
+    </div>
+</div>
+
+<form action="/portal/fakture/nova" method="POST" id="invoice-form">
+    {% if is_edit_mode %}
+    <input type="hidden" name="invoice_id" value="{{ racun.id }}">
+    <input type="hidden" name="broj_racuna_sacuvan" value="{{ racun.broj_racuna }}">
+    <input type="hidden" name="client_id" value="{{ racun.client_id }}">
+    {% endif %}
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header"><i class="bi bi-file-earmark-person"></i> Zaglavlje Računa</div>
+        <div class="card-body">
+             <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label small">Klijent</label>
+                    <select class="form-select form-select-sm" id="client_id_select" name="client_id" required {% if is_edit_mode %}disabled{% endif %}>
+                        <option value="" disabled {% if not is_edit_mode %}selected{% endif %}>Odaberi klijenta...</option>
+                        {% for client in clients %}
+                        <option value="{{ client.id }}" {% if is_edit_mode and racun.client_id == client.id %}selected{% endif %}>{{ client.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label small">Partner</label>
+                    <div class="input-group">
+                        <select id="partner_id" name="partner_id" required placeholder="Traži partnera...">
+                            <option value="">Odaberi partnera...</option>
+                            {% for partner in partners %}
+                            <option value="{{ partner.id }}" {% if is_edit_mode and racun.partner_id == partner.id %}selected{% endif %}>{{ partner.naziv }}</option>
+                            {% endfor %}
+                        </select>
+                        <a href="/portal/partneri" class="btn btn-outline-success"><i class="bi bi-plus-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3"><label class="form-label small">Datum Izdavanja</label><input type="text" class="form-control form-control-sm" value="{{ racun.datum_izdavanja if is_edit_mode else datetime.now().strftime('%Y-%m-%d') }}" disabled></div>
+                <div class="col-md-4 mb-3"><label class="form-label small">Datum Dospijeća</label><input type="date" class="form-control form-control-sm" id="datum_dospijeca" name="datum_dospijeca" required></div>
+                <div class="col-md-4 mb-3"><label class="form-label small">Valuta</label><input type="text" class="form-control form-control-sm" value="EUR" disabled></div>
+            </div>
+            <div class="row bg-light p-2 rounded mb-2 border">
+                <div class="col-md-4"><label class="form-label small">Poslovni Prostor</label><input type="text" class="form-control form-control-sm" name="poslovni_prostor" value="{{ racun.poslovni_prostor if is_edit_mode else 'P1' }}" required></div>
+                <div class="col-md-4"><label class="form-label small">Naplatni Uređaj</label><input type="text" class="form-control form-control-sm" name="naplatni_uredaj" value="{{ racun.naplatni_uredaj if is_edit_mode else '1' }}" required></div>
+                <div class="col-md-4"><label class="form-label small">Operater</label><input type="text" class="form-control form-control-sm" name="operater" value="{{ racun.operater if is_edit_mode else 'Admin' }}" required></div>
+            </div>
+            <div class="mb-2">
+                <textarea class="form-control form-control-sm" id="napomena" name="napomena" rows="2" placeholder="Napomena...">{{ racun.napomena if is_edit_mode and racun.napomena else '' }}</textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4" style="padding-bottom: 150px;">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div><i class="bi bi-list-ul"></i> Stavke Računa</div>
+            <button type="button" class="btn btn-sm btn-success" id="add-item-btn"><i class="bi bi-plus-circle"></i> Dodaj Stavku</button>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 15%;">Brzi odabir</th>
+                            <th style="width: 25%;">Opis</th>
+                            <th style="width: 7%;">Kol.</th>
+                            <th style="width: 7%;">JM</th>
+                            <th style="width: 10%;">Cijena</th>
+                            <th style="width: 8%;">PDV (%)</th>
+                            <th style="width: 15%;">KPD</th>
+                            <th style="width: 12%;">Ukupno</th>
+                            <th style="width: 3%;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-items-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4 offset-md-8">
+            <table class="table table-sm table-bordered total-box">
+                <tbody>
+                    <tr><th class="text-end">Osnovica:</th><td id="total-base" class="text-end">0.00</td></tr>
+                    <tr><th class="text-end">PDV:</th><td id="total-tax" class="text-end">0.00</td></tr>
+                    <tr class="table-primary fs-5"><th class="text-end">Ukupno:</th><td id="total-grand" class="text-end fw-bold">0.00 EUR</td></tr>
+                </tbody>
+            </table>
+            <button type="submit" class="btn btn-primary btn-lg w-100" id="save-button">
+                <i class="bi bi-save"></i> {{ 'Ažuriraj' if is_edit_mode else 'Spremi' }}
+            </button>
+        </div>
+    </div>
+</form>
+
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    let KPD_OPTIONS = [];
+    let PRODUCT_OPTIONS = [];
+    try {
+        KPD_OPTIONS = JSON.parse('{{ kpd_list_data | safe }}'.replace(/&quot;/g,'"')).map(k => ({ code: k.sifra, desc: k.opis }));
+        PRODUCT_OPTIONS = JSON.parse('{{ products_list_data | safe }}'.replace(/&quot;/g,'"'));
+    } catch(e) { console.error("Data error", e); }
+
+    const isEditMode = {{ 'true' if is_edit_mode else 'false' }};
+
+    new TomSelect('#partner_id', { create: false, searchField: 'text' });
+
+    if (!isEditMode) document.getElementById('datum_dospijeca').value = new Date().toISOString().split('T')[0];
+    else document.getElementById('datum_dospijeca').value = "{{ racun.datum_dospijeca if is_edit_mode else '' }}";
+
+    const tbody = document.getElementById('invoice-items-tbody');
+
+    function calculateTotals() {
+        let totalBase = 0, totalTax = 0;
+        tbody.querySelectorAll('.invoice-item-row').forEach(row => {
+            const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+            const price = parseFloat(row.querySelector('.item-price').value) || 0;
+            const taxRate = parseFloat(row.querySelector('.item-tax').value) || 0;
+            const base = qty * price;
+            const tax = base * (taxRate / 100);
+            row.querySelector('.item-total').value = (base + tax).toFixed(2);
+            totalBase += base; totalTax += tax;
+        });
+        document.getElementById('total-base').textContent = totalBase.toFixed(2);
+        document.getElementById('total-tax').textContent = totalTax.toFixed(2);
+        document.getElementById('total-grand').textContent = (totalBase + totalTax).toFixed(2) + ' EUR';
+    }
+
+    function createRow(data = null) {
+        const tr = document.createElement('tr');
+        tr.className = 'invoice-item-row';
+        tr.innerHTML = `
+            <td class="quick-select-wrapper"><select class="quick-product-select" placeholder="Traži..."></select></td>
+            <td><input type="text" name="item_opis[]" class="form-control form-control-sm item-desc" value="${data?.opis||''}" required></td>
+            <td><input type="number" name="item_kolicina[]" class="form-control form-control-sm item-qty" value="${data?.kolicina||1}" step="0.01" required></td>
+            <td><input type="text" name="item_jm[]" class="form-control form-control-sm item-jm" value="${data?.jm||'kom'}" required></td>
+            <td><input type="number" name="item_cijena[]" class="form-control form-control-sm item-price" value="${data?.cijena||0}" step="0.01" required></td>
+            <td>
+                <input type="number" name="item_pdv[]" class="form-control form-control-sm item-tax text-end" value="${data?.pdv !== undefined ? data.pdv : 25}" step="0.1" min="0" required>
+            </td>
+            <td><select name="item_kpd[]" class="item-kpd-select"></select></td>
+            <td><input type="text" class="form-control form-control-sm item-total" disabled></td>
+            <td><button type="button" class="btn btn-sm btn-outline-danger remove-btn"><i class="bi bi-trash"></i></button></td>
+        `;
+        tbody.appendChild(tr);
+
+        const kpdSelect = new TomSelect(tr.querySelector('.item-kpd-select'), {
+            valueField: 'code', labelField: 'code', searchField: ['code', 'desc'],
+            options: KPD_OPTIONS,
+            render: { option: (i,e)=>`<div>${e(i.code)} <small>${e(i.desc)}</small></div>`, item: (i,e)=>`<div>${e(i.code)}</div>` }
+        });
+        if (data?.kpd_sifra) kpdSelect.setValue(data.kpd_sifra);
+
+        new TomSelect(tr.querySelector('.quick-product-select'), {
+            valueField: 'id', labelField: 'naziv', searchField: 'naziv',
+            options: PRODUCT_OPTIONS,
+            placeholder: 'Odaberi...',
+            onChange: function(value) {
+                const product = PRODUCT_OPTIONS.find(p => p.id == value);
+                if (product) {
+                    tr.querySelector('.item-desc').value = product.naziv;
+                    tr.querySelector('.item-jm').value = product.jm;
+                    tr.querySelector('.item-price').value = product.cijena;
+                    tr.querySelector('.item-tax').value = parseFloat(product.pdv);
+                    if (product.kpd) kpdSelect.setValue(product.kpd);
+                    calculateTotals();
+                }
+            }
+        });
+
+        tr.querySelector('.remove-btn').onclick = () => { tr.remove(); calculateTotals(); };
+        tr.querySelectorAll('input, select').forEach(el => el.oninput = calculateTotals);
+        calculateTotals();
+    }
+
+    document.getElementById('add-item-btn').onclick = () => createRow();
+
+    if (isEditMode) {
+        try {
+            JSON.parse('{{ stavke_data | safe }}'.replace(/&quot;/g,'"')).forEach(s => createRow(s));
+        } catch(e) { createRow(); }
+    } else {
+        try {
+            const prefill = JSON.parse(sessionStorage.getItem('prefillInvoiceData'));
+            if (prefill) {
+                createRow({opis: prefill.description, kolicina: 1, jm: 'paušal', cijena: prefill.price, pdv: 0});
+                sessionStorage.removeItem('prefillInvoiceData');
+            } else {
+                createRow();
+            }
+        } catch(e) { createRow(); }
+    }
+});
+</script>
+{% endblock %}

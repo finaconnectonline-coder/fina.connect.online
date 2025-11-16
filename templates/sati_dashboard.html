@@ -1,0 +1,505 @@
+{% extends "portal_layout.html" %}
+
+{% block title %}Evidencija Radnog Vremena{% endblock %}
+
+{% block head_extra %}
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.css" rel="stylesheet">
+<style>
+    /* Sitni popravci da Tom-Select izgleda bolje */
+    .ts-control .item {
+        background: #0d6efd;
+        color: white;
+    }
+    .ts-dropdown .option.active {
+        background: #e6f0ff;
+        color: #000;
+    }
+    .ts-dropdown .option {
+        padding: 6px 12px;
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Portal za Evidenciju i Fakturiranje Sati</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <button type="button" class="btn btn-sm btn-outline-primary me-2" id="refresh-btn">
+            <i class="bi bi-arrow-clockwise"></i> Osvježi Stranicu
+        </button>
+        <a href="/admin" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-gear"></i> Admin Panel
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header">
+        <i class="bi bi-filter"></i> Filteri za Dohvat Sati
+    </div>
+    <div class="card-body">
+        <form id="filter-form">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label for="manager_id" class="form-label">Manager (Admin)</label>
+                    <select id="manager_id" name="manager_id" class="form-select">
+                        <option value="0" selected>Svi Manageri</option>
+                        {% if managers %}
+                            {% for manager in managers %}
+                            <option value="{{ manager.id }}">{{ manager.first_name }} {{ manager.last_name }}</option>
+                            {% endfor %}
+                        {% else %}
+                            <option value="" disabled>API greška: Nema managera</option>
+                        {% endif %}
+                    </select>
+                </div>
+                
+                <div class="col-md-3">
+                    <label for="worker_ids" class="form-label">Radnici</label>
+                    <select id="worker_ids" name="worker_ids" multiple placeholder="Odaberi radnike...">
+                        </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label for="start_date" class="form-label">Datum OD</label>
+                    <input type="date" class="form-control" id="start_date" name="start_date">
+                </div>
+                
+                <div class="col-md-2">
+                    <label for="end_date" class="form-label">Datum DO</label>
+                    <input type="date" class="form-control" id="end_date" name="end_date">
+                </div>
+
+                <div class="col-md-2">
+                    <label for="keyword" class="form-label">Opis / Napomena</label>
+                    <input type="text" class="form-control" id="keyword" name="keyword" placeholder="Traži po opisu...">
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="row">
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary" id="filter-submit-btn">
+                        <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                        <i class="bi bi-search"></i> Prikaži Sate
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" id="filter-reset-btn">
+                        <i class="bi bi-x-lg"></i> Očisti Filtere
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h2 class="h3">Pronađeni Sati</h2>
+<div class="card shadow-sm mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Rezultati pretrage</span>
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-sm btn-outline-success" id="print-btn">
+                <i class="bi bi-printer"></i> Ispis
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-primary" id="csv-btn">
+                <i class="bi bi-filetype-csv"></i> Export CSV
+            </button>
+            <button type="button" class="btn btn-sm btn-success" id="invoice-btn">
+                <i class="bi bi-file-earmark-plus"></i> Kreiraj eRačun od Odabranog
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-sm table-hover">
+                <thead>
+                    <tr>
+                        <th>
+                            <input class="form-check-input" type="checkbox" id="select-all-checkbox">
+                        </th>
+                        <th>Datum</th>
+                        <th>Radnik</th>
+                        <th>Početak</th>
+                        <th>Kraj</th>
+                        <th>Pauza (min)</th>
+                        <th>Ukupno Sati</th>
+                        <th>Satnica</th>
+                        <th>Koef.</th>
+                        <th>Zarada (€)</th>
+                        <th>Opis</th>
+                    </tr>
+                </thead>
+                <tbody id="results-tbody">
+                    <tr>
+                        <td colspan="11" class="text-center text-muted">Nema podataka. Molimo pokrenite pretragu.</td>
+                    </tr>
+                </tbody>
+                <tfoot class="table-group-divider fw-bold">
+                    <tr>
+                        <td colspan="6" class="text-end">Ukupno:</td>
+                        <td id="total-hours">0.00</td>
+                        <td></td> <td></td> <td id="total-earnings">0.00 €</td>
+                        <td></td> </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<form id="print-form" action="/portal/sati/print" method="POST" target="_blank"></form>
+<form id="csv-form" action="/portal/sati/export-csv" method="POST"></form>
+
+{% endblock %}
+
+
+{% block scripts_extra %}
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // --- Varijable i dohvaćanje elemenata ---
+    const filterForm = document.getElementById('filter-form');
+    const filterSubmitBtn = document.getElementById('filter-submit-btn');
+    const filterSpinner = filterSubmitBtn.querySelector('.spinner-border');
+    const filterResetBtn = document.getElementById('filter-reset-btn');
+    
+    const managerSelect = document.getElementById('manager_id');
+    
+    const workerSelect = new TomSelect('#worker_ids', {
+        plugins: ['checkbox_options', 'remove_button'],
+        valueField: 'id',
+        labelField: 'name',
+        searchField: 'name',
+        create: false,
+        maxItems: null,
+        disabled: true,
+        placeholder: 'Prvo odaberite managera...'
+    });
+
+    const resultsTbody = document.getElementById('results-tbody');
+    const totalHoursEl = document.getElementById('total-hours');
+    const totalEarningsEl = document.getElementById('total-earnings');
+    
+    const selectAllCheckbox = document.getElementById('select-all-checkbox');
+    
+    const printBtn = document.getElementById('print-btn');
+    const csvBtn = document.getElementById('csv-btn');
+    const invoiceBtn = document.getElementById('invoice-btn');
+    const refreshBtn = document.getElementById('refresh-btn');
+
+    let allWorkersCache = []; // Sprema sve radnike
+    let currentFilters = {}; // Sprema zadnje filtere za export
+    let lastResultsData = []; // <--- NOVO: Sprema zadnje rezultate pretrage
+
+    // --- Funkcije ---
+
+    async function fetchWorkersForManager(managerId) {
+        workerSelect.disable();
+        workerSelect.clearOptions();
+        workerSelect.clear();
+        workerSelect.settings.placeholder = 'Učitavam radnike...';
+        workerSelect.refreshOptions(false);
+
+        if (managerId === '0') {
+            if (allWorkersCache.length === 0) {
+                const managersResponse = await fetch('/api/v1/get-grosmarkt-managers');
+                const managersData = await managersResponse.json();
+                
+                if (managersData.status === 'success' && managersData.data) {
+                    const workerPromises = managersData.data.map(manager => 
+                        fetch(`/api/v1/get-grosmarkt-workers?manager_id=${manager.id}`)
+                            .then(res => res.json())
+                            .then(data => data.data)
+                    );
+                    const workersByManager = await Promise.all(workerPromises);
+                    allWorkersCache = workersByManager.flat().filter(w => w);
+                }
+            }
+            populateWorkerList(allWorkersCache);
+        } else {
+            try {
+                const response = await fetch(`/api/v1/get-grosmarkt-workers?manager_id=${managerId}`);
+                const data = await response.json();
+                if (data.status === 'success' && data.data) {
+                    populateWorkerList(data.data);
+                } else {
+                    workerSelect.settings.placeholder = 'Greška pri dohvaćanju radnika.';
+                    workerSelect.refreshOptions(false);
+                }
+            } catch (error) {
+                console.error('Greška kod dohvaćanja radnika:', error);
+                workerSelect.settings.placeholder = 'Greška servera.';
+                workerSelect.refreshOptions(false);
+            }
+        }
+    }
+
+    function populateWorkerList(workers) {
+        workerSelect.clearOptions();
+        
+        if (workers && workers.length > 0) {
+            workers.sort((a, b) => a.first_name.localeCompare(b.first_name));
+            
+            const options = workers.map(worker => ({
+                id: worker.id,
+                name: `${worker.first_name} ${worker.last_name}`
+            }));
+            
+            workerSelect.addOptions(options);
+            workerSelect.enable();
+            workerSelect.settings.placeholder = 'Odaberi radnike...';
+            workerSelect.refreshOptions(false);
+
+        } else {
+            workerSelect.settings.placeholder = 'Nema radnika za odabir.';
+            workerSelect.refreshOptions(false);
+        }
+    }
+
+    async function fetchWorkEntries(filters) {
+        filterSubmitBtn.disabled = true;
+        filterSpinner.classList.remove('d-none');
+        resultsTbody.innerHTML = '<tr><td colspan="11" class="text-center">Učitavam podatke...</td></tr>';
+        lastResultsData = []; // <--- NOVO: Očisti stare rezultate
+
+        try {
+            const response = await fetch('/api/v1/get-work-time-entries', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(filters)
+            });
+            const data = await response.json();
+
+            if (data.status === 'success' && data.data && data.data.length > 0) {
+                lastResultsData = data.data; // <--- NOVO: Spremi rezultate
+                populateTable(data.data);
+            } else {
+                resultsTbody.innerHTML = '<tr><td colspan="11" class="text-center text-muted">Nema pronađenih sati za zadane filtere.</td></tr>';
+                resetTotals();
+            }
+        } catch (error) {
+            console.error('Greška kod dohvaćanja sati:', error);
+            resultsTbody.innerHTML = '<tr><td colspan="11" class="text-center text-danger">Došlo je do greške na serveru.</td></tr>';
+            resetTotals();
+        } finally {
+            filterSubmitBtn.disabled = false;
+            filterSpinner.classList.add('d-none');
+        }
+    }
+
+    function populateTable(entries) {
+        resultsTbody.innerHTML = '';
+        let totalHours = 0;
+        let totalEarnings = 0;
+
+        entries.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+        entries.forEach(entry => {
+            const tr = document.createElement('tr');
+            const entryId = entry.entry_id || entry.id; 
+            tr.dataset.entryId = entryId; 
+            
+            const hours = parseFloat(entry.total_hours) || 0;
+            const earnings = parseFloat(entry.earnings) || 0;
+            
+            totalHours += hours;
+            totalEarnings += earnings;
+
+            // Spremamo podatke o zaradi direktno na redak za lakši dohvat
+            tr.dataset.earnings = earnings.toFixed(2);
+            tr.dataset.date = entry.date;
+
+            tr.innerHTML = `
+                <td><input class="form-check-input row-checkbox" type="checkbox" value="${entryId}"></td>
+                <td>${formatDate(entry.date)}</td>
+                <td>${entry.first_name} ${entry.last_name}</td>
+                <td>${(entry.start_time || '00:00').substring(0, 5)}</td>
+                <td>${(entry.end_time || '00:00').substring(0, 5)}</td>
+                <td>${entry.break_minutes}</td>
+                <td>${hours.toFixed(2)}</td>
+                <td>${(parseFloat(entry.hourly_rate) || 0).toFixed(2)}</td>
+                <td>${entry.coefficient}</td>
+                <td>${earnings.toFixed(2)} €</td>
+                <td title="${entry.description || ''}">${(entry.description || '').substring(0, 20)}...</td>
+            `;
+            resultsTbody.appendChild(tr);
+        });
+        
+        totalHoursEl.textContent = totalHours.toFixed(2);
+        totalEarningsEl.textContent = totalEarnings.toFixed(2) + ' €';
+    }
+
+    function resetTotals() {
+        totalHoursEl.textContent = '0.00';
+        totalEarningsEl.textContent = '0.00 €';
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return 'N/A';
+        try {
+            const [year, month, day] = dateString.split('-');
+            return `${day}.${month}.${year}`;
+        } catch (e) {
+            return dateString;
+        }
+    }
+    
+    function prepareExportForm(formId, filters) {
+        const form = document.getElementById(formId);
+        form.innerHTML = '';
+
+        Object.entries(filters).forEach(([key, value]) => {
+            if (Array.isArray(value)) {
+                value.forEach(val => {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = `${key}[]`;
+                    input.value = val;
+                    form.appendChild(input);
+                });
+            } else if (value) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = key;
+                input.value = value;
+                form.appendChild(input);
+            }
+        });
+    }
+
+    // --- Event Listeneri ---
+
+    managerSelect.addEventListener('change', function() {
+        fetchWorkersForManager(this.value);
+    });
+
+    filterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(filterForm);
+        const filters = {
+            manager_id: formData.get('manager_id') === '0' ? null : parseInt(formData.get('manager_id')),
+            start_date: formData.get('start_date') || null,
+            end_date: formData.get('end_date') || null,
+            keyword: formData.get('keyword') || null,
+            user_ids: workerSelect.getValue().map(id => parseInt(id))
+        };
+        
+        currentFilters = filters;
+        fetchWorkEntries(filters);
+    });
+
+    filterResetBtn.addEventListener('click', function() {
+        filterForm.reset();
+        
+        workerSelect.clear();
+        workerSelect.disable();
+        workerSelect.settings.placeholder = 'Prvo odaberite managera...';
+        workerSelect.refreshOptions(false);
+
+        resultsTbody.innerHTML = '<tr><td colspan="11" class="text-center text-muted">Nema podataka. Molimo pokrenite pretragu.</td></tr>';
+        resetTotals();
+        currentFilters = {};
+        lastResultsData = [];
+        selectAllCheckbox.checked = false;
+        
+        populateWorkerList(allWorkersCache);
+        workerSelect.enable();
+        workerSelect.settings.placeholder = 'Odaberi radnike...';
+        workerSelect.refreshOptions(false);
+    });
+
+    selectAllCheckbox.addEventListener('change', function() {
+        resultsTbody.querySelectorAll('.row-checkbox').forEach(cb => {
+            cb.checked = this.checked;
+        });
+    });
+
+    refreshBtn.addEventListener('click', () => location.reload());
+
+    printBtn.addEventListener('click', function() {
+        if (Object.keys(currentFilters).length === 0) {
+            alert('Molimo prvo pokrenite pretragu.');
+            return;
+        }
+        prepareExportForm('print-form', currentFilters);
+        document.getElementById('print-form').submit();
+    });
+
+    csvBtn.addEventListener('click', function() {
+        if (Object.keys(currentFilters).length === 0) {
+            alert('Molimo prvo pokrenite pretragu.');
+            return;
+        }
+        prepareExportForm('csv-form', currentFilters);
+        document.getElementById('csv-form').submit();
+    });
+    
+    //
+    // --- NOVO: AŽURIRANA LOGIKA ZA KREIRANJE RAČUNA ---
+    //
+    invoiceBtn.addEventListener('click', function() {
+        const checkedBoxes = resultsTbody.querySelectorAll('.row-checkbox:checked');
+        if (checkedBoxes.length === 0) {
+            alert('Molimo odaberite barem jedan unos za kreiranje računa.');
+            return;
+        }
+
+        let totalEarnings = 0;
+        let firstDate = null;
+        let lastDate = null;
+
+        checkedBoxes.forEach(cb => {
+            const row = cb.closest('tr');
+            const earnings = parseFloat(row.dataset.earnings) || 0;
+            const date = new Date(row.dataset.date);
+            
+            totalEarnings += earnings;
+            
+            if (!firstDate || date < firstDate) {
+                firstDate = date;
+            }
+            if (!lastDate || date > lastDate) {
+                lastDate = date;
+            }
+        });
+
+        const formattedFirstDate = formatDate(firstDate.toISOString().split('T')[0]);
+        const formattedLastDate = formatDate(lastDate.toISOString().split('T')[0]);
+        
+        // Generiramo opis prema Vašoj ideji
+        let description = `Evidencija radnog vremena za odabrane unose.`;
+        if (formattedFirstDate === formattedLastDate) {
+            description = `Evidencija radnog vremena za dan ${formattedFirstDate}.`;
+        } else {
+            description = `Evidencija radnog vremena za period od ${formattedFirstDate} do ${formattedLastDate}.`;
+        }
+        
+        // Kreiramo podatke koje ćemo poslati na drugu stranicu
+        const prefillData = {
+            description: description,
+            quantity: 1,
+            unit: 'paušal', // 'paušal' ili 'kom'
+            price: totalEarnings.toFixed(2),
+            tax: 0 // Pretpostavljamo 0% PDV-a na usluge, ovo se može promijeniti
+        };
+        
+        // Koristimo sessionStorage za prijenos podataka
+        try {
+            sessionStorage.setItem('prefillInvoiceData', JSON.stringify(prefillData));
+            // Preusmjeri korisnika na formu za novi račun
+            window.location.href = '/portal/fakture/nova';
+        } catch (e) {
+            console.error("Greška pri spremanju u sessionStorage:", e);
+            alert("Došlo je do greške pri pripremi podataka za račun.");
+        }
+    });
+
+    // --- Inicijalizacija ---
+    fetchWorkersForManager('0'); 
+});
+</script>
+{% endblock %}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Uredi Klijenta: {{ client.name }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input[type="text"], .form-group input[type="email"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .form-group button { padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; margin-right: 10px; }
+        .form-group button:hover { background-color: #0056b3; }
+        .back-link { display: block; margin-top: 20px; text-decoration: none; color: #007bff; }
+        .checkbox-group { display: flex; align-items: center; }
+        .checkbox-group input { margin-right: 10px; width: auto; }
+        .read-only { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>✏️ Uredi Klijenta: {{ client.name }}</h2>
+        <form action="/admin" method="post">
+            <input type="hidden" name="action" value="save_update">
+            <input type="hidden" name="update_id" value="{{ client.id }}">
+
+            <div class="form-group">
+                <label>ID Klijenta / Lokacija ID</label>
+                <input type="text" value="{{ client.id }} / {{ client.app_id }}" class="read-only" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="oib">OIB</label>
+                <input type="text" id="oib" value="{{ client.oib }}" class="read-only" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="new_name">Ime Klijenta</label>
+                <input type="text" id="new_name" name="new_name" value="{{ client.name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="new_email">Email</label>
+                <input type="email" id="new_email" name="new_email" value="{{ client.email or '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>API Ključ</label>
+                <input type="text" value="{{ client.api_key }}" class="read-only" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="new_is_active" name="new_is_active" {% if client.is_active %} checked {% endif %}>
+                    <label for="new_is_active">Aktivan (Ako je odznačeno, blokira sve zahtjeve)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <button type="submit">Spremi Ažuriranje</button>
+                <a href="/admin" class="back-link">Odustani i Nazad</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

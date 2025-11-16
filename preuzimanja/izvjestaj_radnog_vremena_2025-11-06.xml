@@ -1,0 +1,5002 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<izvjestaj generiran="2025-11-06T19:44:41+00:00">
+  <unos id="56">
+    <datum>2025-06-02</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>187.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Nabava materijala rigips ploče zelene</biljeske>
+  </unos>
+  <unos id="57">
+    <datum>2025-06-03</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>200.00</zarada>
+    <opis_posla>Nufringen Rigips konstrukcija i zidovi</opis_posla>
+    <biljeske>sa Mahmutom</biljeske>
+  </unos>
+  <unos id="32">
+    <datum>2025-06-04</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>15:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>187.50</zarada>
+    <opis_posla>stuja otkopcana ( kontakt sa strujom)  , voda u wc u</opis_posla>
+    <biljeske>radio sa mehmetom</biljeske>
+  </unos>
+  <unos id="6">
+    <datum>2025-06-05</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>13:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>5.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>125.00</zarada>
+    <opis_posla>Waldenbuch priprema za betonazu. u 13 otisao u Weil im Schonbuh</opis_posla>
+    <biljeske>radio sa Mehmetom</biljeske>
+  </unos>
+  <unos id="33">
+    <datum>2025-06-05</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>15:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>2.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>50.00</zarada>
+    <opis_posla>Veil im Schonbuh montaza vrata na plafon u podrumskom stanu , senzor dima isao po materijal u Hornbach</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="58">
+    <datum>2025-06-06</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>237.50</zarada>
+    <opis_posla>Sindelfingen plocice , vanjske stepenice</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="63">
+    <datum>2025-06-07</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>212.50</zarada>
+    <opis_posla>Sindelfingen , stepenice ,</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="67">
+    <datum>2025-06-09</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>07:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>0.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>0.00</zarada>
+    <opis_posla>Hrvatska - osobna</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="68">
+    <datum>2025-06-10</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>07:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>0.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>0.00</zarada>
+    <opis_posla>Hrvatska - osobna</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="70">
+    <datum>2025-06-11</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>07:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>0.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>0.00</zarada>
+    <opis_posla>Hrvatska - osobna</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="71">
+    <datum>2025-06-12</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>07:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>0.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>0.00</zarada>
+    <opis_posla>Hrvatska - osobna</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="72">
+    <datum>2025-06-13</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>07:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>0.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>0.00</zarada>
+    <opis_posla>Hrvatska - osobna</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="73">
+    <datum>2025-06-14</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>07:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>0.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>0.00</zarada>
+    <opis_posla>Hrvatska - osobna</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="60">
+    <datum>2025-06-16</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>212.50</zarada>
+    <opis_posla>Waldenbuch , prvi kontejner</opis_posla>
+    <biljeske>Rusenje dimnjaka</biljeske>
+  </unos>
+  <unos id="61">
+    <datum>2025-06-17</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>237.50</zarada>
+    <opis_posla>Podizanje konstrukcije i fiksiranje glavnih zidova</opis_posla>
+    <biljeske>Sa Mahmutom</biljeske>
+  </unos>
+  <unos id="62">
+    <datum>2025-06-18</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>237.50</zarada>
+    <opis_posla>Priprema za betonazu , dovoz materijala , sterovi ...</opis_posla>
+    <biljeske>Waldenbuch</biljeske>
+  </unos>
+  <unos id="43">
+    <datum>2025-06-19</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Priprema za betonazu waldenbuch</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="40">
+    <datum>2025-06-19</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Priprema za betonazu</opis_posla>
+    <biljeske>Sa antoniom</biljeske>
+  </unos>
+  <unos id="44">
+    <datum>2025-06-20</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Priprema za betonazu waldenbuch</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="41">
+    <datum>2025-06-20</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Priprema za betonazu</opis_posla>
+    <biljeske>Sa Antoniom</biljeske>
+  </unos>
+  <unos id="23">
+    <datum>2025-06-21</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>10:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>3.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>87.50</zarada>
+    <opis_posla>Betonaža Waldenbuch</opis_posla>
+    <biljeske>Ja i Mehmed</biljeske>
+  </unos>
+  <unos id="59">
+    <datum>2025-06-21</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>11:00</pocetak_rada>
+    <kraj_rada>15:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>100.00</zarada>
+    <opis_posla>Glazura Herrenberg</opis_posla>
+    <biljeske>Drago i ja . potrosili 15 vreca glazure i vreca ljepila</biljeske>
+  </unos>
+  <unos id="45">
+    <datum>2025-06-23</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Dettenhausen skidanje ljepila sa stepenica nošenje kade</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="25">
+    <datum>2025-06-23</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>237.50</zarada>
+    <opis_posla>Waldenbuch, rukavice, mašina za tapete. Dettenhausen stepenice ljepilo , unošenje kade</opis_posla>
+    <biljeske>Da Tonijem</biljeske>
+  </unos>
+  <unos id="46">
+    <datum>2025-06-24</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Skidanje ljepila sa stepenica</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="26">
+    <datum>2025-06-24</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>237.50</zarada>
+    <opis_posla>Montaža kade i skidanje ljepila</opis_posla>
+    <biljeske>Sa antoniom</biljeske>
+  </unos>
+  <unos id="47">
+    <datum>2025-06-25</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Rezanje pločica Sindelfingen priprema za ljepljenje</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="34">
+    <datum>2025-06-25</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Rezanje pločica Sindelfingen priprema za lijepljenje</opis_posla>
+    <biljeske>Sa antoniom</biljeske>
+  </unos>
+  <unos id="48">
+    <datum>2025-06-26</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Rigips Nufringen jedna strana</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="27">
+    <datum>2025-06-26</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>8.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>200.00</zarada>
+    <opis_posla>Rigips Nufringen jedna strana</opis_posla>
+    <biljeske>Sa Antoniom</biljeske>
+  </unos>
+  <unos id="49">
+    <datum>2025-06-27</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Waldenbuch priprema</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="42">
+    <datum>2025-06-27</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Waldenbuch - proprema za betonazu</opis_posla>
+    <biljeske>Sa Antoniom</biljeske>
+  </unos>
+  <unos id="64">
+    <datum>2025-06-28</datum>
+    <radnik_ime>Marko</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>75.00</zarada>
+    <opis_posla>Bojanje ograde</opis_posla>
+    <biljeske>Yeil im Schonbuh</biljeske>
+  </unos>
+  <unos id="28">
+    <datum>2025-06-28</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>212.50</zarada>
+    <opis_posla>Weil im Schönbuch ivičnjaci gdje je bilo drvo. Provlačenje cijevi za optički kabel. Sadnja živice, 18 komada.</opis_posla>
+    <biljeske>Marko farbao kovanu ogradu.</biljeske>
+  </unos>
+  <unos id="50">
+    <datum>2025-06-30</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Rezanje pločica di je bilo drvo &#13;
+Razbijanje glazure kod podruma Weil im Schönbuch</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="29">
+    <datum>2025-06-30</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>237.50</zarada>
+    <opis_posla>Rezanje pločica gdje je bilo drvo. Glazura ispred podrumskog stana.</opis_posla>
+    <biljeske>Toni i ja.</biljeske>
+  </unos>
+  <unos id="51">
+    <datum>2025-07-01</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Farbanje stepenica kod podruma &#13;
+Gletanje zida &#13;
+Pločice ispred kuće Weil im Schönbuch</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="35">
+    <datum>2025-07-01</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Weil im Schönbuch &#13;
+Plocice kod podruma pločice ispred kuće i farbanje stepenica</opis_posla>
+    <biljeske>Sa antoniom</biljeske>
+  </unos>
+  <unos id="52">
+    <datum>2025-07-03</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Ljepljenje pločica na stepenicama Sindelfingen Tolga</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="36">
+    <datum>2025-07-03</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Lijepljenje stepenica Tolga Sindelfingen</opis_posla>
+    <biljeske>Sa antoniom</biljeske>
+  </unos>
+  <unos id="53">
+    <datum>2025-07-04</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Dolje ljepljenje pločica i coklovi Sindelfingen Tolga</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="37">
+    <datum>2025-07-04</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Lijepljenje pločica donji dio i coklovi</opis_posla>
+    <biljeske>Sa antoniom</biljeske>
+  </unos>
+  <unos id="30">
+    <datum>2025-07-05</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>262.50</zarada>
+    <opis_posla></opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="31">
+    <datum>2025-07-07</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>275.00</zarada>
+    <opis_posla>Spajanje kanalitacije na kući u Nufringenu. izvod novog voda i izvan kuće spajanje sa starim keramickim vodom fi 200</opis_posla>
+    <biljeske>betoniranje 2 rupe u kući . radio sam sam . zatrpavanje rupe izvana</biljeske>
+  </unos>
+  <unos id="54">
+    <datum>2025-07-08</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>06:30</pocetak_rada>
+    <kraj_rada>14:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>105.00</zarada>
+    <opis_posla>Fugiranje pločica SindelfingenTolga</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="55">
+    <datum>2025-07-08</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>3.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>45.00</zarada>
+    <opis_posla>Bacanje zemlje postavljanje sipine &#13;
+Pranje terase nufringen</opis_posla>
+    <biljeske>Sa tatom</biljeske>
+  </unos>
+  <unos id="38">
+    <datum>2025-07-08</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>14:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>7.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>175.00</zarada>
+    <opis_posla>Coklovi vanjske pločice i fugiranje pločica unutra</opis_posla>
+    <biljeske>Sa antoniom</biljeske>
+  </unos>
+  <unos id="39">
+    <datum>2025-07-08</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>14:15</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>2.75</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>68.75</zarada>
+    <opis_posla>Nufringen postavljanje sipine &#13;
+Micanje zemlje &#13;
+Postavljenje pločica vanjskih&#13;
+Čišćenje terase &#13;
+Lijepljenje pločica unutra (2 pločice)</opis_posla>
+    <biljeske>Sa antoniom</biljeske>
+  </unos>
+  <unos id="66">
+    <datum>2025-07-09</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Sindelfingen</opis_posla>
+    <biljeske>Pranje pločica unutarnjih&#13;
+Fugiranje vanjskih pločica &#13;
+Spremanje i pranje radnog prostora</biljeske>
+  </unos>
+  <unos id="65">
+    <datum>2025-07-09</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Sindelfingen</opis_posla>
+    <biljeske>Silikoniranje vani i unutra &#13;
+Završavanje coklova &#13;
+--ostalo između zida i pločica završiti i okrecit</biljeske>
+  </unos>
+  <unos id="75">
+    <datum>2025-07-10</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:15</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.25</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>123.75</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Priprema za betonazu&#13;
+Rasalovavanje&#13;
+Smeće nufringen</biljeske>
+  </unos>
+  <unos id="77">
+    <datum>2025-07-10</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>16:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>2.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>30.00</zarada>
+    <opis_posla>Sindelfingen</opis_posla>
+    <biljeske>Krečenje vanjskih plocica</biljeske>
+  </unos>
+  <unos id="74">
+    <datum>2025-07-10</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>200.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Priprema za betonazu iznad podruma&#13;
+Rasalovavanje ploče&#13;
+Sa Antoniom i mahmutom&#13;
+Smeće nufringen</biljeske>
+  </unos>
+  <unos id="76">
+    <datum>2025-07-10</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>16:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>2.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>50.00</zarada>
+    <opis_posla>Sindelfingen</opis_posla>
+    <biljeske>Krečenje vanjskih stepenica&#13;
+Gletanje&#13;
+Popunjavanje cokla</biljeske>
+  </unos>
+  <unos id="80">
+    <datum>2025-07-11</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>14:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>5.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>82.50</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Salovanje drugog podruma</biljeske>
+  </unos>
+  <unos id="78">
+    <datum>2025-07-11</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>09:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>1.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>25.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Priprema za kontejner na garazi&#13;
+Kupio mašinu Bosch sabljarku&#13;
+Vreća ljepila za tolgu</biljeske>
+  </unos>
+  <unos id="79">
+    <datum>2025-07-11</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>13:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>100.00</zarada>
+    <opis_posla>Sindelfingen</opis_posla>
+    <biljeske>Završavanje pločica kod tolge&#13;
+Krečenje i coklovi</biljeske>
+  </unos>
+  <unos id="84">
+    <datum>2025-07-14</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>127.50</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Priprema za betonazu &#13;
+Salovanje</biljeske>
+  </unos>
+  <unos id="81">
+    <datum>2025-07-14</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>212.50</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Priprema za betonazu&#13;
+Salovanje</biljeske>
+  </unos>
+  <unos id="83">
+    <datum>2025-07-15</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Razbijanje glazure&#13;
+Istovar i čišćenje podruma</biljeske>
+  </unos>
+  <unos id="82">
+    <datum>2025-07-15</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>225.00</zarada>
+    <opis_posla>Waldenbuch&#13;
+Nufringen</opis_posla>
+    <biljeske>Razgovor sa Hamitom (8-10h)&#13;
+Waldenbuch razbijanje poda odvoz sute&#13;
+Istovar i čišćenje podruma nufringen</biljeske>
+  </unos>
+  <unos id="86">
+    <datum>2025-07-16</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Armiranje &#13;
+Priprema za betonazu &#13;
+Odvoz šute</biljeske>
+  </unos>
+  <unos id="85">
+    <datum>2025-07-16</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>225.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Armiranje &#13;
+Izbacivanje šute &#13;
+Priprema za beton &#13;
+Odvoz šute</biljeske>
+  </unos>
+  <unos id="88">
+    <datum>2025-07-17</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>11:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>60.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Betonaža. Amaran odvezao kući...</biljeske>
+  </unos>
+  <unos id="87">
+    <datum>2025-07-17</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>11:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>100.00</zarada>
+    <opis_posla>Waldenbuch.</opis_posla>
+    <biljeske>Betonaža ploče. Pranje stepenica i staze. Sa Tonijem i Mahmutom</biljeske>
+  </unos>
+  <unos id="89">
+    <datum>2025-07-17</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>11:30</pocetak_rada>
+    <kraj_rada>13:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>2.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>50.00</zarada>
+    <opis_posla>Dettenhausen</opis_posla>
+    <biljeske>Krpanje zida za električar ima. Sam sam radio</biljeske>
+  </unos>
+  <unos id="92">
+    <datum>2025-07-18</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>127.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Konstrukcija u hodniku &#13;
+Zid kuhinja hodnik &#13;
+Skidanje tapeta</biljeske>
+  </unos>
+  <unos id="91">
+    <datum>2025-07-18</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>14:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>7.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>175.00</zarada>
+    <opis_posla>Dettenhausen. Gletanje zida</opis_posla>
+    <biljeske>Od 14 radio kod Jana u podrumu</biljeske>
+  </unos>
+  <unos id="90">
+    <datum>2025-07-19</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>237.50</zarada>
+    <opis_posla>Herrenberg . Balkon pločice</opis_posla>
+    <biljeske>Materijal 2 računa Toom 135 39. Ljepilo fugol masa. Završna lajsna. Došao Drago 1 sat</biljeske>
+  </unos>
+  <unos id="94">
+    <datum>2025-07-21</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>127.50</zarada>
+    <opis_posla>Dettenhausen</opis_posla>
+    <biljeske>Krečenje kuhinje&#13;
+Krpanje kuhinja podrum &#13;
+Čišćenje garaža &#13;
+Odvoz kade &#13;
+Odvoz smeća &#13;
+Dostavljanje stola i klupi Janu</biljeske>
+  </unos>
+  <unos id="93">
+    <datum>2025-07-21</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>212.50</zarada>
+    <opis_posla>Dettenhausen</opis_posla>
+    <biljeske>Krečenje kuhinje&#13;
+Krpanje kuhinja podrum &#13;
+Čišćenje garaža &#13;
+Odvoz kade &#13;
+Odvoz smeća &#13;
+Dostavljanje stola i klupi Janu</biljeske>
+  </unos>
+  <unos id="96">
+    <datum>2025-07-22</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Waldenbuch-Dettenhausen</opis_posla>
+    <biljeske>Rušenje zidova &#13;
+Bacanje u kontejner &#13;
+Čišćenje dettenhausen</biljeske>
+  </unos>
+  <unos id="95">
+    <datum>2025-07-22</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>60</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>212.50</zarada>
+    <opis_posla>Waldenbuch-Dettenhausen</opis_posla>
+    <biljeske>Tura s prikolicom drva u nufringen&#13;
+Waldenbuch rušenje zida &#13;
+Dettenhausen još jednom krečenje</biljeske>
+  </unos>
+  <unos id="99">
+    <datum>2025-07-23</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>16:15</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.25</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>123.75</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Rušenje zidova i razbijanje poda&#13;
+Izbacivanje šute u kontejner</biljeske>
+  </unos>
+  <unos id="97">
+    <datum>2025-07-23</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>10:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>2.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>62.50</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Rušenje zidova &#13;
+Termin</biljeske>
+  </unos>
+  <unos id="98">
+    <datum>2025-07-23</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>15:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>2.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>50.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Toom zamjena spice</biljeske>
+  </unos>
+  <unos id="102">
+    <datum>2025-07-24</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>15:45</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.25</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>108.75</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Rušenje zidova &#13;
+Bacanje šute&#13;
+Rušenje stepenica</biljeske>
+  </unos>
+  <unos id="100">
+    <datum>2025-07-24</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>09:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>1.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>25.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Kontejner</biljeske>
+  </unos>
+  <unos id="101">
+    <datum>2025-07-24</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>1.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>25.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Vožnja mahmuta i Antonia</biljeske>
+  </unos>
+  <unos id="103">
+    <datum>2025-07-25</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:15</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.75</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>116.25</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Stemanje &#13;
+Suta &#13;
+Čišćenje podruma i ostalih prostorija</biljeske>
+  </unos>
+  <unos id="105">
+    <datum>2025-07-26</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>12:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>3.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>45.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Dovoz fosni u waldenbuch &#13;
+Razgovor u nufringenu</biljeske>
+  </unos>
+  <unos id="104">
+    <datum>2025-07-26</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>12:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>3.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>75.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Kupnja fosni i dovoz u waldenbuch&#13;
+Razgovor u nufringenu</biljeske>
+  </unos>
+  <unos id="107">
+    <datum>2025-07-28</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>120.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Rušenje zidova &#13;
+Utovar i istovar drva u nufringenu &#13;
+Priprema za rad na gredama</biljeske>
+  </unos>
+  <unos id="106">
+    <datum>2025-07-28</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>14:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>162.50</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Rušenje zidova &#13;
+Priprema za rad na gredama &#13;
+Utovar drva istovar u nufringenu &#13;
+Kod Jana montiranje lampi</biljeske>
+  </unos>
+  <unos id="109">
+    <datum>2025-07-29</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Sve živo&#13;
+Lopatanje nošenje rusenje</biljeske>
+  </unos>
+  <unos id="108">
+    <datum>2025-07-29</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>225.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Fugiranje pločica kod Jana &#13;
+Waldenbuch konstrukcija</biljeske>
+  </unos>
+  <unos id="111">
+    <datum>2025-07-30</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>12:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>67.50</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Kopanje rupe u podrumu</biljeske>
+  </unos>
+  <unos id="110">
+    <datum>2025-07-30</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>12:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>112.50</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Rušenje&#13;
+Vađenje Štokova od vrata</biljeske>
+  </unos>
+  <unos id="318">
+    <datum>2025-08-01</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="319">
+    <datum>2025-08-02</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="320">
+    <datum>2025-08-03</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>waldenbuch</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="112">
+    <datum>2025-08-06</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>08:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>1.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>25.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Odvezo mahmuta i iso po njega &#13;
+Prikolica granje</biljeske>
+  </unos>
+  <unos id="113">
+    <datum>2025-08-06</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>16:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>2.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>62.50</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Iso po mahmuta</biljeske>
+  </unos>
+  <unos id="115">
+    <datum>2025-08-07</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>165.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Stemanje podruma &#13;
+Stemanje vani&#13;
+Rastavljanje radijatora&#13;
+Prikolica metal&#13;
+Najam mašine</biljeske>
+  </unos>
+  <unos id="114">
+    <datum>2025-08-07</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>275.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Stemanje &#13;
+Hornbach&#13;
+Prikolica sa metalom</biljeske>
+  </unos>
+  <unos id="117">
+    <datum>2025-08-08</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>06:30</pocetak_rada>
+    <kraj_rada>14:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>105.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Metal odvoz prodaja &#13;
+Kupovina za krečenje &#13;
+Suta i zemlja waldenbuch</biljeske>
+  </unos>
+  <unos id="119">
+    <datum>2025-08-08</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>2.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>30.00</zarada>
+    <opis_posla>Dettenhausen</opis_posla>
+    <biljeske>Odvoz prikolice u nufringen &#13;
+Razgovor sa ženom u dettenhausen za krecenje</biljeske>
+  </unos>
+  <unos id="116">
+    <datum>2025-08-08</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>06:30</pocetak_rada>
+    <kraj_rada>14:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>175.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske>Prodaja metala&#13;
+Vraćanje mašine &#13;
+Kupovina materijala za krečenje &#13;
+Planiranje i ostalo waldenbuch</biljeske>
+  </unos>
+  <unos id="118">
+    <datum>2025-08-08</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>2.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>50.00</zarada>
+    <opis_posla>Dettenhausen</opis_posla>
+    <biljeske>Odvoz prikolice u nufringen i čišćenje garaže &#13;
+Razgovor u dettenhausen za krečenje</biljeske>
+  </unos>
+  <unos id="121">
+    <datum>2025-08-09</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>15:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>112.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Pomaganje krovni prozori</biljeske>
+  </unos>
+  <unos id="120">
+    <datum>2025-08-09</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>15:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>8.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>200.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Probijanje rupa za vrata &#13;
+Popravak garažnih vrata &#13;
+Profili u hodniku</biljeske>
+  </unos>
+  <unos id="122">
+    <datum>2025-08-11</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Dettenhausen</opis_posla>
+    <biljeske>Krečenje stubista</biljeske>
+  </unos>
+  <unos id="123">
+    <datum>2025-08-12</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>13:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>100.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>Zapoceli baustelu ja i drago. Mjenjao Amarana gumu na mercedesu</biljeske>
+  </unos>
+  <unos id="124">
+    <datum>2025-08-13</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>225.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>Postavljanje odvodnih cijevi . Stemanjerupe. Crkla Makita...</biljeske>
+  </unos>
+  <unos id="234">
+    <datum>2025-08-13</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>80.00</zarada>
+    <opis_posla>Darmsheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="125">
+    <datum>2025-08-14</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>225.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>Zazidavanje ulaznih vrata. Termin u Dettenhause</biljeske>
+  </unos>
+  <unos id="236">
+    <datum>2025-08-14</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>80.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="126">
+    <datum>2025-08-15</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>Dagersheim, betoniranje ljevog sahta i pocinjanje desnog (odvod)</biljeske>
+  </unos>
+  <unos id="235">
+    <datum>2025-08-15</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>3.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>60.00</zarada>
+    <opis_posla>Darmsheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="128">
+    <datum>2025-08-16</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>212.50</zarada>
+    <opis_posla>Dettenhausen</opis_posla>
+    <biljeske>Krecenje i silikoniranje</biljeske>
+  </unos>
+  <unos id="127">
+    <datum>2025-08-16</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>212.50</zarada>
+    <opis_posla>Dettenhausen</opis_posla>
+    <biljeske>Krecenje</biljeske>
+  </unos>
+  <unos id="130">
+    <datum>2025-08-18</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:15</pocetak_rada>
+    <kraj_rada>16:15</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>127.50</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>Zidanje &#13;
+Dovoz materijala &#13;
+Priprema za materijal u Nufringen</biljeske>
+  </unos>
+  <unos id="129">
+    <datum>2025-08-18</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:15</pocetak_rada>
+    <kraj_rada>16:15</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>225.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>Zidanje&#13;
+Dovoz materijala &#13;
+Spremanje u Nufringen za materijal</biljeske>
+  </unos>
+  <unos id="131">
+    <datum>2025-08-19</datum>
+    <radnik_ime>Andrea</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>6.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>90.00</zarada>
+    <opis_posla>Dettenhausen</opis_posla>
+    <biljeske>Krecenje i farbanje stepenica</biljeske>
+  </unos>
+  <unos id="140">
+    <datum>2025-08-19</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>15:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>112.50</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>nanosenje izolacije na zid</biljeske>
+  </unos>
+  <unos id="138">
+    <datum>2025-08-19</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>09:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>1.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>37.50</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>- nabava materijala - dettenhausen - krecenje i silikoniranje</biljeske>
+  </unos>
+  <unos id="139">
+    <datum>2025-08-19</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>7.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>175.00</zarada>
+    <opis_posla>Dettenhausen</opis_posla>
+    <biljeske>Silikoniranje akrilom - krecenje stubista - bojanje stubista</biljeske>
+  </unos>
+  <unos id="136">
+    <datum>2025-08-20</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>127.50</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>betonaza podrumskih prozora i zatrpavanje kockom i sipinom ulaza u podrum ... 4 m3 betona pebaceno</biljeske>
+  </unos>
+  <unos id="137">
+    <datum>2025-08-20</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>237.50</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>Betonaza - zatrpavanje podrumskih stepenica - nabava materijala ...</biljeske>
+  </unos>
+  <unos id="135">
+    <datum>2025-08-20</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>14:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>3.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>60.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>Dagersheim - zarpavanje betonom i sipinom ( prebaceno 4 m3 kocki i betona...) pocela kisa ... otisli u Nufringen</biljeske>
+  </unos>
+  <unos id="133">
+    <datum>2025-08-21</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>14:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>162.50</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>izmjera konacne razine zemlje sa ljieve strane kuce. nabava materijala (resetke za podrumski prozor)</biljeske>
+  </unos>
+  <unos id="134">
+    <datum>2025-08-21</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>100.00</zarada>
+    <opis_posla>Nufringen - Dagersheim</opis_posla>
+    <biljeske>Kemler - preuzimanje rame za podrumski prozor i povrat (teska 210 Kg i treba tri komada - odustali od toga) - unosenje rigipsa u garazu u Nufringenu . Povrat paletara u Dragin kamion...</biljeske>
+  </unos>
+  <unos id="132">
+    <datum>2025-08-21</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>80.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Istovar rigipsa u garazu, dovoz paletara iz kamiona ...</biljeske>
+  </unos>
+  <unos id="141">
+    <datum>2025-08-22</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>237.50</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>Izravnavanje podloge. Dovoz materijala (sipine) dva puta -25€ još platio. Toni - Nufringen sa Markom</biljeske>
+  </unos>
+  <unos id="237">
+    <datum>2025-08-22</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>2.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>40.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske>400 E</biljeske>
+  </unos>
+  <unos id="238">
+    <datum>2025-08-23</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>220.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="276">
+    <datum>2025-08-25</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>5.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>100.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="277">
+    <datum>2025-08-26</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>12:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>90.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="278">
+    <datum>2025-08-28</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>12:30</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>120.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="279">
+    <datum>2025-08-29</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>12:30</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>120.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="280">
+    <datum>2025-08-30</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>11:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>190.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="281">
+    <datum>2025-09-01</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>2.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>40.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="321">
+    <datum>2025-09-01</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="144">
+    <datum>2025-09-02</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>06:00</pocetak_rada>
+    <kraj_rada>09:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>3.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>45.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Priprema profila &#13;
+Mjerenje</biljeske>
+  </unos>
+  <unos id="145">
+    <datum>2025-09-02</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>15:30</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>1.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>22.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Sa dragom</biljeske>
+  </unos>
+  <unos id="282">
+    <datum>2025-09-02</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>12:00</pocetak_rada>
+    <kraj_rada>20:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>160.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="322">
+    <datum>2025-09-02</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="146">
+    <datum>2025-09-03</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>06:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>15</pauza_min>
+    <ukupno_sati>9.75</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>146.25</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Profili na vanjskim zidovima</biljeske>
+  </unos>
+  <unos id="147">
+    <datum>2025-09-04</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>06:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>15</pauza_min>
+    <ukupno_sati>9.75</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>146.25</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Profili</biljeske>
+  </unos>
+  <unos id="283">
+    <datum>2025-09-04</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>80.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="323">
+    <datum>2025-09-04</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="148">
+    <datum>2025-09-05</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>06:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Profili</biljeske>
+  </unos>
+  <unos id="324">
+    <datum>2025-09-05</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="325">
+    <datum>2025-09-06</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Waldenbuch</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="326">
+    <datum>2025-09-07</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="149">
+    <datum>2025-09-08</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Profili</biljeske>
+  </unos>
+  <unos id="142">
+    <datum>2025-09-08</datum>
+    <radnik_ime>Marko</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>60</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>90.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Rigips Konstrukcija sa Tonijem</biljeske>
+  </unos>
+  <unos id="284">
+    <datum>2025-09-08</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>80.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="327">
+    <datum>2025-09-08</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="150">
+    <datum>2025-09-09</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Profili</biljeske>
+  </unos>
+  <unos id="204">
+    <datum>2025-09-09</datum>
+    <radnik_ime>Marko</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>60</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>90.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="251">
+    <datum>2025-09-09</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>12:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>120.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Termin JC</biljeske>
+  </unos>
+  <unos id="285">
+    <datum>2025-09-09</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>2.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>40.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="328">
+    <datum>2025-09-09</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="151">
+    <datum>2025-09-10</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Profili</biljeske>
+  </unos>
+  <unos id="205">
+    <datum>2025-09-10</datum>
+    <radnik_ime>Marko</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>60</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>90.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="143">
+    <datum>2025-09-10</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>237.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Podrum zidanje zida, Hornbach, Material (sa Dragom)</biljeske>
+  </unos>
+  <unos id="286">
+    <datum>2025-09-10</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:30</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>3.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>60.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="329">
+    <datum>2025-09-10</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="152">
+    <datum>2025-09-11</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Profili kontrola ucvrscivanje</biljeske>
+  </unos>
+  <unos id="154">
+    <datum>2025-09-11</datum>
+    <radnik_ime>Marko</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:30</kraj_rada>
+    <pauza_min>60</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>75.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Pomaganje oko profila&#13;
+Vuna</biljeske>
+  </unos>
+  <unos id="153">
+    <datum>2025-09-11</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>10:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>3.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>75.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Izrada popisa materijala</biljeske>
+  </unos>
+  <unos id="287">
+    <datum>2025-09-11</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>80.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="330">
+    <datum>2025-09-11</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="155">
+    <datum>2025-09-12</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Platanje profili</biljeske>
+  </unos>
+  <unos id="162">
+    <datum>2025-09-12</datum>
+    <radnik_ime>Marko</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>60</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>90.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Staklena vuna sa Petrom</biljeske>
+  </unos>
+  <unos id="161">
+    <datum>2025-09-12</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>10:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>65.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Staklena vuna u vanjske zidove sa Markom</biljeske>
+  </unos>
+  <unos id="252">
+    <datum>2025-09-12</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>10:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>140.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="288">
+    <datum>2025-09-12</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>5.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>100.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="331">
+    <datum>2025-09-12</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="156">
+    <datum>2025-09-13</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Platanje</biljeske>
+  </unos>
+  <unos id="209">
+    <datum>2025-09-13</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>95.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="253">
+    <datum>2025-09-13</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>190.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="289">
+    <datum>2025-09-13</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>20:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>120.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="332">
+    <datum>2025-09-13</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>11:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>110.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="333">
+    <datum>2025-09-14</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>00:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>0.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>0.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="157">
+    <datum>2025-09-15</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Platanje</biljeske>
+  </unos>
+  <unos id="210">
+    <datum>2025-09-15</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>95.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="254">
+    <datum>2025-09-15</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>190.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="334">
+    <datum>2025-09-15</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>00:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>0.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>0.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="158">
+    <datum>2025-09-16</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Platanje</biljeske>
+  </unos>
+  <unos id="211">
+    <datum>2025-09-16</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>95.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="255">
+    <datum>2025-09-16</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>190.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="335">
+    <datum>2025-09-16</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="159">
+    <datum>2025-09-17</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Spahlanje platanje</biljeske>
+  </unos>
+  <unos id="212">
+    <datum>2025-09-17</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>95.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="256">
+    <datum>2025-09-17</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>190.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="290">
+    <datum>2025-09-17</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>80.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="336">
+    <datum>2025-09-17</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>08:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>1.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>10.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="160">
+    <datum>2025-09-18</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Krpanje rupa skidanje tapeta &#13;
+Priprema zidova za gletanje</biljeske>
+  </unos>
+  <unos id="213">
+    <datum>2025-09-18</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>95.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="257">
+    <datum>2025-09-18</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>190.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="291">
+    <datum>2025-09-18</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>190.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="172">
+    <datum>2025-09-18</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="173">
+    <datum>2025-09-18</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>17:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>2.00</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>46.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="163">
+    <datum>2025-09-19</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>157.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Plafon</biljeske>
+  </unos>
+  <unos id="214">
+    <datum>2025-09-19</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>115.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="258">
+    <datum>2025-09-19</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="292">
+    <datum>2025-09-19</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>240.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="174">
+    <datum>2025-09-19</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufirngen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="175">
+    <datum>2025-09-19</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>92.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="164">
+    <datum>2025-09-20</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>157.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Plafon hodnik</biljeske>
+  </unos>
+  <unos id="215">
+    <datum>2025-09-20</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>14.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>145.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="259">
+    <datum>2025-09-20</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>14.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>290.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="293">
+    <datum>2025-09-20</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>200.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="176">
+    <datum>2025-09-20</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="177">
+    <datum>2025-09-20</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>149.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="165">
+    <datum>2025-09-21</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>10:15</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>2.25</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>33.75</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Smirglanje</biljeske>
+  </unos>
+  <unos id="216">
+    <datum>2025-09-21</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>75.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="260">
+    <datum>2025-09-21</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="294">
+    <datum>2025-09-21</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>180.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="178">
+    <datum>2025-09-21</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>172.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="166">
+    <datum>2025-09-22</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>20:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>195.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Plocice u kuhinji &#13;
+Plafon u hodniku&#13;
+Priprema zidova</biljeske>
+  </unos>
+  <unos id="261">
+    <datum>2025-09-22</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="295">
+    <datum>2025-09-22</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="179">
+    <datum>2025-09-22</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="180">
+    <datum>2025-09-22</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>103.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="167">
+    <datum>2025-09-23</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>187.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Gletanje sa komsom &#13;
+Priprema zidova</biljeske>
+  </unos>
+  <unos id="262">
+    <datum>2025-09-23</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>14.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>290.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="296">
+    <datum>2025-09-23</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>200.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="181">
+    <datum>2025-09-23</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="182">
+    <datum>2025-09-23</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>149.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="168">
+    <datum>2025-09-24</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>202.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Laminat</biljeske>
+  </unos>
+  <unos id="263">
+    <datum>2025-09-24</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>14.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>290.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="297">
+    <datum>2025-09-24</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>250.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="183">
+    <datum>2025-09-24</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="184">
+    <datum>2025-09-24</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>149.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="169">
+    <datum>2025-09-25</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>20:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>195.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Slajfanje zidova &#13;
+Krecenje</biljeske>
+  </unos>
+  <unos id="264">
+    <datum>2025-09-25</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>14.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>290.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="298">
+    <datum>2025-09-25</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>210.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="185">
+    <datum>2025-09-25</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="186">
+    <datum>2025-09-25</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>149.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="170">
+    <datum>2025-09-26</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>172.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Krecenje slajfanje laminat</biljeske>
+  </unos>
+  <unos id="217">
+    <datum>2025-09-26</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>14.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>145.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="265">
+    <datum>2025-09-26</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>14.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>290.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="299">
+    <datum>2025-09-26</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>20:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>260.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="187">
+    <datum>2025-09-26</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="188">
+    <datum>2025-09-26</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>149.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Prizemlje</biljeske>
+  </unos>
+  <unos id="218">
+    <datum>2025-09-27</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>14.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>145.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="266">
+    <datum>2025-09-27</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>14.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>290.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="300">
+    <datum>2025-09-27</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>270.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="189">
+    <datum>2025-09-27</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="190">
+    <datum>2025-09-27</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>149.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="171">
+    <datum>2025-09-28</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>172.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Coklovi krecenje</biljeske>
+  </unos>
+  <unos id="301">
+    <datum>2025-09-29</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>12:30</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>140.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="191">
+    <datum>2025-09-29</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>11:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>3.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>70.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Preseljenje i gornji kat</biljeske>
+  </unos>
+  <unos id="192">
+    <datum>2025-09-29</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>149.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="314">
+    <datum>2025-09-29</datum>
+    <radnik_ime>Marko</radnik_ime>
+    <radnik_prezime>Vilic</radnik_prezime>
+    <pocetak_rada>11:00</pocetak_rada>
+    <kraj_rada>15:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>60.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="302">
+    <datum>2025-09-30</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>12:00</pocetak_rada>
+    <kraj_rada>20:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>160.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="193">
+    <datum>2025-09-30</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>11:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>3.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>80.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="194">
+    <datum>2025-09-30</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>149.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="315">
+    <datum>2025-09-30</datum>
+    <radnik_ime>Marko</radnik_ime>
+    <radnik_prezime>Vilic</radnik_prezime>
+    <pocetak_rada>11:00</pocetak_rada>
+    <kraj_rada>14:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>3.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>45.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="303">
+    <datum>2025-10-01</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>120.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="195">
+    <datum>2025-10-01</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="196">
+    <datum>2025-10-01</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>92.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="316">
+    <datum>2025-10-01</datum>
+    <radnik_ime>Marko</radnik_ime>
+    <radnik_prezime>Vilic</radnik_prezime>
+    <pocetak_rada>08:30</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="219">
+    <datum>2025-10-02</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>12:00</pocetak_rada>
+    <kraj_rada>22:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>95.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="267">
+    <datum>2025-10-02</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>11:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>170.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="304">
+    <datum>2025-10-02</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>130.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="197">
+    <datum>2025-10-02</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>11:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>3.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>70.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="198">
+    <datum>2025-10-02</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>103.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="317">
+    <datum>2025-10-02</datum>
+    <radnik_ime>Marko</radnik_ime>
+    <radnik_prezime>Vilic</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>12:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>3.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>45.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="220">
+    <datum>2025-10-03</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>125.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="268">
+    <datum>2025-10-03</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>12:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="305">
+    <datum>2025-10-03</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="199">
+    <datum>2025-10-03</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="200">
+    <datum>2025-10-03</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>20:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>5.00</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>115.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="221">
+    <datum>2025-10-04</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>11:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>95.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="269">
+    <datum>2025-10-04</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>270.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="306">
+    <datum>2025-10-04</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>130.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="201">
+    <datum>2025-10-04</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>150.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="202">
+    <datum>2025-10-04</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>15:00</pocetak_rada>
+    <kraj_rada>21:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.00</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>138.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="222">
+    <datum>2025-10-05</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>105.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="270">
+    <datum>2025-10-05</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>210.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="307">
+    <datum>2025-10-05</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>220.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="203">
+    <datum>2025-10-05</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>60</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>241.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Potkrovlje</biljeske>
+  </unos>
+  <unos id="206">
+    <datum>2025-10-06</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>09:30</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>2.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>37.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Struganje zidova</biljeske>
+  </unos>
+  <unos id="223">
+    <datum>2025-10-06</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="271">
+    <datum>2025-10-06</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>270.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="308">
+    <datum>2025-10-06</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>90.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="227">
+    <datum>2025-10-06</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>170.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="228">
+    <datum>2025-10-06</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>16:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>103.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="207">
+    <datum>2025-10-07</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>165.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Struganje zidova PCI</biljeske>
+  </unos>
+  <unos id="224">
+    <datum>2025-10-07</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="272">
+    <datum>2025-10-07</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>270.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="309">
+    <datum>2025-10-07</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:30</pocetak_rada>
+    <kraj_rada>20:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>6.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>130.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="229">
+    <datum>2025-10-07</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>170.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="230">
+    <datum>2025-10-07</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>16:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>103.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="208">
+    <datum>2025-10-08</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>18.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>189.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Raubanje&#13;
+Stavljanje laminata &#13;
+Ciscenje&#13;
+Krecenje &#13;
+Potkrovlje</biljeske>
+  </unos>
+  <unos id="225">
+    <datum>2025-10-08</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="273">
+    <datum>2025-10-08</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>13.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>270.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="241">
+    <datum>2025-10-08</datum>
+    <radnik_ime>Abdulach</radnik_ime>
+    <radnik_prezime>Cehic</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>575.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>46 sati ukupno</biljeske>
+  </unos>
+  <unos id="243">
+    <datum>2025-10-08</datum>
+    <radnik_ime>Edin</radnik_ime>
+    <radnik_prezime>Cehic</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>575.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Zajedno 92 sata  *25 -- 2300</biljeske>
+  </unos>
+  <unos id="310">
+    <datum>2025-10-08</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>20:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>5.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>110.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="231">
+    <datum>2025-10-08</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>170.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="232">
+    <datum>2025-10-08</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>16:00</pocetak_rada>
+    <kraj_rada>21:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>23.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>103.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="244">
+    <datum>2025-10-09</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>172.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Cicenje stana &#13;
+Drugi kat plafon</biljeske>
+  </unos>
+  <unos id="226">
+    <datum>2025-10-09</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>105.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="239">
+    <datum>2025-10-09</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>210.00</zarada>
+    <opis_posla>Nufringen , Zavrsavanje potkrovlja , ljepljenje cokla u hodnijku</opis_posla>
+    <biljeske>Materijal 850 E</biljeske>
+  </unos>
+  <unos id="242">
+    <datum>2025-10-09</datum>
+    <radnik_ime>Abdulach</radnik_ime>
+    <radnik_prezime>Cehic</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>575.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>92 sata</biljeske>
+  </unos>
+  <unos id="240">
+    <datum>2025-10-09</datum>
+    <radnik_ime>Edin</radnik_ime>
+    <radnik_prezime>Cehic</radnik_prezime>
+    <pocetak_rada>00:00</pocetak_rada>
+    <kraj_rada>23:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>23.00</ukupno_sati>
+    <satnica>25.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>575.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>ukupno 42 sata</biljeske>
+  </unos>
+  <unos id="311">
+    <datum>2025-10-09</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>90.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="233">
+    <datum>2025-10-09</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>210.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="247">
+    <datum>2025-10-10</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>157.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Profili moj stan</biljeske>
+  </unos>
+  <unos id="246">
+    <datum>2025-10-10</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>120.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Ciscenje baustele podrum</biljeske>
+  </unos>
+  <unos id="274">
+    <datum>2025-10-10</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="312">
+    <datum>2025-10-10</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>90.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="245">
+    <datum>2025-10-10</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>240.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Rigios konstr. Toni dnevna</biljeske>
+  </unos>
+  <unos id="248">
+    <datum>2025-10-11</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>157.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Profili wc soba moj stan</biljeske>
+  </unos>
+  <unos id="250">
+    <datum>2025-10-11</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.00</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>120.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Čiščenje pomoć pri postavljanje panela</biljeske>
+  </unos>
+  <unos id="275">
+    <datum>2025-10-11</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>240.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="313">
+    <datum>2025-10-11</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>12:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>7.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>140.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="249">
+    <datum>2025-10-11</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>240.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Postaljanje rigips panela i folije</biljeske>
+  </unos>
+  <unos id="341">
+    <datum>2025-10-13</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>12:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>67.50</zarada>
+    <opis_posla></opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="339">
+    <datum>2025-10-13</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>115.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="337">
+    <datum>2025-10-13</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>190.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="338">
+    <datum>2025-10-13</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="345">
+    <datum>2025-10-14</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>08:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>157.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Internet kabal</biljeske>
+  </unos>
+  <unos id="343">
+    <datum>2025-10-14</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>115.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="344">
+    <datum>2025-10-14</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="342">
+    <datum>2025-10-14</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="350">
+    <datum>2025-10-15</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:30</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="347">
+    <datum>2025-10-15</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>115.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="348">
+    <datum>2025-10-15</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="349">
+    <datum>2025-10-15</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>14:30</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.00</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>80.00</zarada>
+    <opis_posla>Dagersheim</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="346">
+    <datum>2025-10-15</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>230.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="351">
+    <datum>2025-10-15</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>115.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="352">
+    <datum>2025-10-16</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>09:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>142.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Profili platte vuna</biljeske>
+  </unos>
+  <unos id="353">
+    <datum>2025-10-16</datum>
+    <radnik_ime>Petar</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>95.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="354">
+    <datum>2025-10-16</datum>
+    <radnik_ime>Ivan</radnik_ime>
+    <radnik_prezime>Brtan - radnik</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>190.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="357">
+    <datum>2025-10-16</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>14:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>3.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>70.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="355">
+    <datum>2025-10-16</datum>
+    <radnik_ime>Ive</radnik_ime>
+    <radnik_prezime>Kovacevic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>190.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="356">
+    <datum>2025-10-16</datum>
+    <radnik_ime>Mahmoud</radnik_ime>
+    <radnik_prezime>Shihadehs</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>17:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.50</ukupno_sati>
+    <satnica>10.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>95.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="358">
+    <datum>2025-10-17</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Platte &#13;
+Ravnanje zida iza imenjaka</biljeske>
+  </unos>
+  <unos id="368">
+    <datum>2025-10-17</datum>
+    <radnik_ime>Dragan</radnik_ime>
+    <radnik_prezime>Jakovljevic</radnik_prezime>
+    <pocetak_rada>13:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>4.50</ukupno_sati>
+    <satnica>20.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>90.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="359">
+    <datum>2025-10-18</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>13:00</kraj_rada>
+    <pauza_min>0</pauza_min>
+    <ukupno_sati>6.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>90.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="360">
+    <datum>2025-10-20</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>172.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="361">
+    <datum>2025-10-21</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:45</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.25</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>168.75</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Krecenje pomaganje</biljeske>
+  </unos>
+  <unos id="364">
+    <datum>2025-10-21</datum>
+    <radnik_ime>Ilija</radnik_ime>
+    <radnik_prezime>Sosic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.00</ukupno_sati>
+    <satnica>18.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>198.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Rigips</biljeske>
+  </unos>
+  <unos id="362">
+    <datum>2025-10-22</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>172.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Krecenje</biljeske>
+  </unos>
+  <unos id="365">
+    <datum>2025-10-22</datum>
+    <radnik_ime>Ilija</radnik_ime>
+    <radnik_prezime>Sosic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>19:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>12.00</ukupno_sati>
+    <satnica>18.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>216.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Rigips</biljeske>
+  </unos>
+  <unos id="363">
+    <datum>2025-10-23</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>165.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Plocice</biljeske>
+  </unos>
+  <unos id="366">
+    <datum>2025-10-23</datum>
+    <radnik_ime>Ilija</radnik_ime>
+    <radnik_prezime>Sosic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>11.00</ukupno_sati>
+    <satnica>18.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>198.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Rigips</biljeske>
+  </unos>
+  <unos id="370">
+    <datum>2025-10-24</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>157.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="367">
+    <datum>2025-10-24</datum>
+    <radnik_ime>Ilija</radnik_ime>
+    <radnik_prezime>Sosic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>18.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>189.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Puz</biljeske>
+  </unos>
+  <unos id="371">
+    <datum>2025-10-25</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>120.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="369">
+    <datum>2025-10-25</datum>
+    <radnik_ime>Ilija</radnik_ime>
+    <radnik_prezime>Sosic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>15:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.00</ukupno_sati>
+    <satnica>18.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>144.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Regips</biljeske>
+  </unos>
+  <unos id="372">
+    <datum>2025-10-27</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:30</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>9.00</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>135.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske></biljeske>
+  </unos>
+  <unos id="373">
+    <datum>2025-10-27</datum>
+    <radnik_ime>Ilija</radnik_ime>
+    <radnik_prezime>Sosic</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>18:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>10.50</ukupno_sati>
+    <satnica>18.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>189.00</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Puz</biljeske>
+  </unos>
+  <unos id="374">
+    <datum>2025-10-28</datum>
+    <radnik_ime>Antonio</radnik_ime>
+    <radnik_prezime>Brtan</radnik_prezime>
+    <pocetak_rada>07:00</pocetak_rada>
+    <kraj_rada>16:00</kraj_rada>
+    <pauza_min>30</pauza_min>
+    <ukupno_sati>8.50</ukupno_sati>
+    <satnica>15.00</satnica>
+    <koeficijent>1.00</koeficijent>
+    <zarada>127.50</zarada>
+    <opis_posla>Nufringen</opis_posla>
+    <biljeske>Coklovi</biljeske>
+  </unos>
+</izvjestaj>

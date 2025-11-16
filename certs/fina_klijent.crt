@@ -1,0 +1,560 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 10.123.0.78:3306
+-- Erstellungszeit: 01. Nov 2025 um 17:34
+-- Server-Version: 8.0.16
+-- PHP-Version: 8.2.29
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Datenbank: `ivabrt_work_time`
+--
+CREATE DATABASE IF NOT EXISTS `ivabrt_work_time` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE `ivabrt_work_time`;
+
+-- --------------------------------------------------------
+
+--
+-- Tabellenstruktur für Tabelle `settings`
+--
+
+CREATE TABLE `settings` (
+  `setting_key` varchar(50) NOT NULL,
+  `setting_value` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci TABLESPACE `ivabrt_work_time`;
+
+--
+-- Daten für Tabelle `settings`
+--
+
+INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
+('api_key', '2dea076843adc28dc3dc595addf67f6bba4b7fac612c37e71790e8dc7a2efaea');
+
+-- --------------------------------------------------------
+
+--
+-- Tabellenstruktur für Tabelle `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `first_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `last_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `city` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `zip_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `country` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `date_of_birth` date DEFAULT NULL,
+  `gender` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `marital_status` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `role` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'worker',
+  `manager_id` int(11) DEFAULT NULL,
+  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci TABLESPACE `ivabrt_work_time`;
+
+--
+-- Daten für Tabelle `users`
+--
+
+INSERT INTO `users` (`id`, `first_name`, `last_name`, `email`, `phone`, `address`, `city`, `zip_code`, `country`, `date_of_birth`, `gender`, `marital_status`, `role`, `manager_id`, `password`, `created_at`) VALUES
+(4, 'Ivan', 'Brtan', 'grosmarkt.online@gmail.com', '015771998747', 'Moltkestrasse 25', NULL, NULL, NULL, '1966-09-18', 'Male', 'Married', 'manager', 4, '$2y$12$9H16xrGzb01H/187TXey3Oi8O2CtbhYRaVSBEvwQJC59SdOtZ.aoq', '2025-06-09 22:14:01'),
+(5, 'Amaran', 'Kirikici', 'amaran.medija@gmail.com', '0121225455454', 'Ehningen', NULL, NULL, NULL, '2000-06-05', 'Male', 'Married', 'manager', 5, '$2y$12$2e4AFHumt15c.jUsfcAdAeGHfKrltBsOHBs5q11Ubl3afavrG1r9K', '2025-06-10 08:24:05'),
+(6, 'Ivan', 'Brtan - radnik', 'johan.online@gmail.com', '0125444512', 'ista', NULL, NULL, NULL, '1933-02-18', 'Male', 'Married', 'worker', 4, '$2y$12$c01eu0H0iJ4h5nT7LouIp.fXCPviTTqsUH074OlSKCnjlSlLq6A26', '2025-06-10 09:42:51'),
+(8, 'Andrea', 'Brtan', 'nova.andrea@gmail.com', '0122255544587', 'već poznata', NULL, NULL, NULL, '2002-11-28', 'Female', 'Single', '', NULL, '$2y$12$3l3MWm4jO9rGbU0Zmw8XzOdbtxln2tMKm4gs4CvQFH2s7ebM/yFJS', '2025-06-10 10:11:40'),
+(10, 'ivan', 'Brtan', 'ivan.brtan@gmail.com', '01215440', 'kao i moja', NULL, NULL, NULL, '1966-09-18', 'Male', 'Married', 'worker', NULL, '$2y$12$ZFBohikxW7ykLGas0E3aQO1cgJmoiSzp//aC1uhzlHnq5M8W45hv2', '2025-06-10 10:17:32'),
+(11, 'Antonio', 'Brtan', 'antonio-brtan@hotmail.com', '01778716331', 'Moltkestrasse 25', NULL, NULL, NULL, '2001-02-12', 'Male', 'Single', 'manager', 11, '$2y$12$MLMsxRd7pxvqUBpQSW6BT..l/xZ2Rea.y9ajDMc0ygS.dmPI02GaC', '2025-06-10 10:41:55'),
+(13, 'Antonio', 'Brtan', 'antonio.radnik@hotmail.com', '215545488995sdf', 'nova', NULL, NULL, NULL, '2001-02-12', 'Male', 'Married', 'manager', NULL, '$2y$12$q48VQ.etviWaaS4PMlLnJOAvmKLAIViXLUWuHmV4sVFrA2qhs8V8O', '2025-06-10 10:51:20'),
+(14, 'Antonia', 'Brtan', 'antonia.brtan@gmail.com', '1772892816', 'Moltkestraße 25', NULL, NULL, NULL, '2004-04-03', 'Female', 'Single', '', NULL, '$2y$12$IDS2BuwNxbb8lzH5yynmLeAzOAmM9KydvtWqL9cXvKgH05lcecoge', '2025-06-10 18:20:15'),
+(15, 'Šeki', 'Temaj', 'pekara.uvijekfrisko@gmail.com', '123456', 'Kalnička 30', NULL, NULL, NULL, '1974-04-11', 'Male', 'Married', '', NULL, '$2y$12$KZ2Ezj6Zikqbqw0Cd/DOXey8tsaIjq3tpz0NvcrB.90MZD7kZGDjK', '2025-06-11 17:55:35'),
+(16, 'Dragan', 'Jakovljevic', 'jakovljevicdragan8@gmail.com', '017684397193', 'Talstrasse 15', NULL, NULL, NULL, '1981-11-18', 'Male', 'Married', 'manager', NULL, '$2y$12$2GPLqPVNjhWxrct9z/XkUeVhdMn0dLemTys4/I6rScdjXFsVF6OwC', '2025-06-16 11:37:20'),
+(17, 'Suzana', 'Brtan', 'suzana.brtan@gmail.com', '0958721213', 'Moltkestrasse 25', NULL, NULL, NULL, '1980-09-06', 'Female', 'Married', 'superadmin', NULL, '$2y$12$24oGo76rOhI3IGVPuxOyh.IPJoDOMTeBR7jBatKFhSMNSx3NZlDyS', '2025-06-16 18:56:36'),
+(18, 'Damir', 'Vilic', 'vilicdamir84@gmail.com', '+49 175 1907988', 'Geloschtes gassle 8', NULL, NULL, NULL, '1984-09-22', 'Male', '', '', NULL, '$2y$12$vLI/.J5rihv8CdUxurTo/Owq7jCJn.8OLe6d9Lp6SY40KqnvOaAdy', '2025-06-22 12:08:07'),
+(19, 'Milorad', 'Smiljanic', 'saltussr@gmail.com', '00491622536858', 'R. W. Straße 9', NULL, NULL, NULL, '1958-03-18', 'Male', 'Married', '', NULL, '$2y$12$RfEhYpbxw3PMNvWgV.HZQOibGrAtl9TM520sH1pciXNb8tNf2KSHa', '2025-07-06 09:46:46'),
+(20, 'Antonio', 'Brtan', 'antonio-brtan@gmail.com', '+3851778716331', 'Moltkestrasse 25', NULL, NULL, NULL, '2001-02-12', 'Male', 'Single', 'worker', 4, '$2y$12$odLfWLcF3DXZkIxvzRZdd.hHakp8yxZUpHII2m.3OgDuHzeUU5stS', '2025-07-07 21:21:35'),
+(21, 'Marko', 'Brtan', 'markobrtan142@gmail.com', '+491772852703', 'Moltkestrasse 25', NULL, NULL, NULL, '2008-02-14', 'Male', 'Single', 'worker', 4, '$2y$12$uf/gMjt1EM3fCiPYfe4jB.f4uRjWPzPTdzof89ASv0LLlQWAPtOxi', '2025-07-07 21:28:06'),
+(22, 'Mahmoud', 'Shihadehs', 'lktw44@gmail.com', '+4915218398620', 'Nufringen', NULL, NULL, NULL, '2002-01-01', 'Male', 'Single', 'worker', NULL, '$2y$12$7nD5d1bOd6a2ylVGf99KWuxgWym5ydPbRDskhhBlDzf6uwJrwidke', '2025-07-18 07:39:49'),
+(23, 'Dragan', 'Jakovljevic', 'jakovljevicdragan@gmail.com', '+49 176 84397173', 'Talstraße 15 71139 Ehningen', NULL, NULL, NULL, '1981-11-18', 'Male', 'Married', 'worker', 4, '$2y$12$wgK7s0r7Z8AhhdePhnT5sOKiFTGgHsxW/Uw8ozS9GpTrH0ZxJSZGm', '2025-08-15 14:56:30'),
+(24, 'Andrea', 'Brtan', 'brtan.andrea2@gmail.com', '15771998747', 'Moltkestraße 25', NULL, NULL, NULL, '2002-11-28', 'Female', 'Single', 'worker', 4, '$2y$12$rr1XABFANhnldwuaHcBWSObX4MuXbc94BAAmDTPLxzRkMha5QdCBO', '2025-08-19 13:04:33'),
+(25, 'Petar', 'Brtan', 'petar.brtan@gmail.com', '015771998', 'J.J. Strossmayera 24', NULL, NULL, NULL, '1968-01-17', 'Male', 'Single', 'worker', 4, '$2y$12$zH.HPjCF/cSxfwsiLPPVAOfhu4xZjPqHEZjvOqd2k0hU3WvxYPJs2', '2025-09-20 04:47:41'),
+(26, 'Ive', 'Kovacevic', 'ive.kovacevic@gmail.com', '01555574888', 'Brođanci', NULL, NULL, NULL, '1968-03-18', 'Male', 'Married', 'worker', 4, '$2y$12$X4QWd.7UKvQks2nx3dbTJeM8eGHZtsh.lc/yhJj/MMpCak3PfrZPa', '2025-09-20 04:52:37'),
+(27, 'Abdulah', 'Ćehić', 'abdulahcehic97@gmail.com', '+4915562939572', 'Stadtgrabenstraße', NULL, NULL, NULL, '1997-05-14', 'Male', 'Married', 'manager', NULL, '$2y$12$VDm.kOUHIkK9RDfMcHwONewtMlOq4Bg4AweIqHpXi3NhR5YwHqWZ6', '2025-09-22 20:21:31'),
+(28, 'Marko', 'Vilic', 'makivily@gmail.com', '+491637321730', 'Grabenstrasse 29e', NULL, NULL, NULL, '1981-06-22', 'Male', 'Married', 'worker', 4, '$2y$12$c3hwt7RWKD.xlRrSQVIY4OjajzO4eZXbw8S6sly5tdBu/pH8JKyIC', '2025-10-09 13:45:20'),
+(29, 'Edin', 'Cehic', 'edo.cehic@gmail.com', '+491797366360', 'Blucherstrasse  Geartringen', NULL, NULL, NULL, '1968-01-01', 'Male', 'Married', 'worker', 4, '$2y$12$PomsJrfdWHfJxI798WXhMOZAuJrYSHiZldqddTfY5zHC9wQ4.vc2y', '2025-10-09 15:20:40'),
+(30, 'Abdulach', 'Cehic', 'abdulahcehic.97@gmail.com', '015562939572', 'Stadt grabenstrasse Geartringen', NULL, NULL, NULL, '1997-05-14', 'Male', 'Married', 'worker', 4, '$2y$12$V0Z1fHmVGHdW.JCTeKj1I.8MBDhkGKETrKmmlt8efaB0XrkTqwMOy', '2025-10-09 15:42:49'),
+(31, 'Mahmoud', 'Shihadehs', 'mahmut.online@gmail.com', '015218398620', 'Nufringen', NULL, NULL, NULL, '2002-12-01', 'Male', 'Single', 'worker', 4, '$2y$12$CugU7at5aK7b26/TfQSPpeYdTXZNmY5OhHxrwqtQArdtcywR03EjW', '2025-10-12 23:19:50'),
+(32, 'Ilija', 'Sosic', 'ilijasosic0401.1997@gmail.com', '01749397556', 'Stetener str 18', NULL, NULL, NULL, '1997-01-04', 'Male', 'Single', 'worker', 4, '$2y$12$jG47hwQKbJjC1U1yDcp.5.YQidS0DuOoW..LF8WUedtG6IpMDa3Hy', '2025-10-24 05:58:45');
+
+-- --------------------------------------------------------
+
+--
+-- Tabellenstruktur für Tabelle `work_time`
+--
+
+CREATE TABLE `work_time` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `date` date NOT NULL,
+  `start_time` time NOT NULL,
+  `end_time` time NOT NULL,
+  `break_minutes` int(11) DEFAULT '0',
+  `hourly_rate` decimal(10,2) NOT NULL,
+  `coefficient` decimal(10,2) DEFAULT '1.00',
+  `total_hours` decimal(10,2) NOT NULL,
+  `earnings` decimal(10,2) NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci,
+  `notes` text COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci TABLESPACE `ivabrt_work_time`;
+
+--
+-- Daten für Tabelle `work_time`
+--
+
+INSERT INTO `work_time` (`id`, `user_id`, `date`, `start_time`, `end_time`, `break_minutes`, `hourly_rate`, `coefficient`, `total_hours`, `earnings`, `description`, `notes`, `created_at`, `updated_at`) VALUES
+(2, 5, '2025-06-10', '07:00:00', '21:00:00', 30, 25.00, 1.00, 13.50, 337.50, 'jučer', 'danas', '2025-06-10 08:25:16', '2025-06-10 08:25:16'),
+(3, 5, '2025-06-08', '07:00:00', '23:00:00', 30, 25.00, 1.50, 15.50, 581.25, 'nedjelja', 'cjelli dan', '2025-06-10 08:28:05', '2025-06-10 08:28:05'),
+(6, 6, '2025-06-05', '07:30:00', '13:00:00', 30, 25.00, 1.00, 5.00, 125.00, 'Waldenbuch priprema za betonazu. u 13 otisao u Weil im Schonbuh', 'radio sa Mehmetom', '2025-06-10 10:01:30', '2025-07-07 20:56:24'),
+(7, 10, '2025-06-10', '07:00:00', '22:00:00', 30, 42.00, 1.00, 14.50, 609.00, 'kod kćerke', 'u hrvatskoj', '2025-06-10 10:18:38', '2025-06-10 10:18:38'),
+(8, 10, '2025-06-09', '07:00:00', '22:00:00', 30, 11.00, 1.00, 14.50, 164.58, 'u Hr', 'krov', '2025-06-10 10:21:13', '2025-06-10 10:21:13'),
+(9, 15, '2025-06-11', '05:00:00', '15:00:00', 30, 10.00, 1.00, 9.50, 95.00, 'Pravio burek', 'za sutra', '2025-06-11 17:56:35', '2025-06-11 17:56:35'),
+(11, 17, '2025-06-16', '07:00:00', '15:00:00', 30, 15.00, 1.00, 7.50, 112.50, '', '', '2025-06-16 18:58:30', '2025-06-16 18:58:30'),
+(12, 17, '2025-06-16', '15:00:00', '22:00:00', 0, 15.00, 1.00, 7.00, 105.00, '', '', '2025-06-16 19:01:00', '2025-06-16 19:01:00'),
+(13, 17, '2025-06-15', '07:00:00', '15:00:00', 30, 15.00, 1.00, 7.50, 112.50, '', '', '2025-06-16 19:03:55', '2025-06-16 19:03:55'),
+(14, 17, '2025-06-15', '15:00:00', '22:00:00', 30, 15.00, 1.00, 6.50, 97.50, '1234', '4321', '2025-06-16 19:05:46', '2025-06-16 19:05:46'),
+(15, 17, '2025-06-14', '07:00:00', '15:00:00', 30, 15.00, 1.00, 7.50, 112.50, '1234', '4321', '2025-06-16 19:16:29', '2025-06-16 19:16:29'),
+(19, 17, '2025-06-18', '07:00:00', '15:00:00', 30, 15.00, 1.00, 7.50, 112.50, '1234', '4321', '2025-06-18 19:20:45', '2025-06-18 19:20:45'),
+(21, 10, '2025-06-19', '07:00:00', '17:30:00', 30, 25.00, 1.00, 10.00, 250.00, 'Priprema ploče Waldenbuch \r\nSa Tonijem', '', '2025-06-20 10:16:22', '2025-06-20 10:16:22'),
+(22, 16, '2025-06-20', '01:00:00', '12:00:00', 1, 18.00, 1.00, 10.98, 197.70, 'Lkw Rewe tur', 'Tur :Neu Ulm Bahnhof str.\r\n         Neu Ulm wehrstr.\r\n         Ulm Eselberg', '2025-06-20 19:19:05', '2025-06-20 19:19:05'),
+(23, 6, '2025-06-21', '07:00:00', '10:30:00', 0, 25.00, 1.00, 3.50, 87.50, 'Betonaža Waldenbuch', 'Ja i Mehmed', '2025-06-21 07:44:49', '2025-07-10 18:29:02'),
+(24, 18, '2025-06-02', '07:00:00', '17:00:00', 60, 12.00, 1.00, 9.00, 112.50, 'Vozio svicarku', 'Nisam vozio', '2025-06-22 12:11:51', '2025-06-22 12:11:51'),
+(25, 6, '2025-06-23', '07:00:00', '17:00:00', 30, 25.00, 1.00, 9.50, 237.50, 'Waldenbuch, rukavice, mašina za tapete. Dettenhausen stepenice ljepilo , unošenje kade', 'Da Tonijem', '2025-06-24 06:08:51', '2025-06-24 06:08:51'),
+(26, 6, '2025-06-24', '07:00:00', '17:00:00', 30, 25.00, 1.00, 9.50, 237.50, 'Montaža kade i skidanje ljepila', 'Sa antoniom', '2025-06-27 06:26:28', '2025-06-27 06:26:28'),
+(27, 6, '2025-06-26', '09:00:00', '17:00:00', 0, 25.00, 1.00, 8.00, 200.00, 'Rigips Nufringen jedna strana', 'Sa Antoniom', '2025-06-27 06:27:33', '2025-06-27 06:27:33'),
+(28, 6, '2025-06-28', '08:00:00', '17:00:00', 30, 25.00, 1.00, 8.50, 212.50, 'Weil im Schönbuch ivičnjaci gdje je bilo drvo. Provlačenje cijevi za optički kabel. Sadnja živice, 18 komada.', 'Marko farbao kovanu ogradu.', '2025-06-30 07:05:17', '2025-06-30 07:05:17'),
+(29, 6, '2025-06-30', '07:30:00', '17:30:00', 30, 25.00, 1.00, 9.50, 237.50, 'Rezanje pločica gdje je bilo drvo. Glazura ispred podrumskog stana.', 'Toni i ja.', '2025-06-30 16:20:16', '2025-06-30 16:20:16'),
+(30, 6, '2025-07-05', '07:00:00', '18:00:00', 30, 25.00, 1.00, 10.50, 262.50, '', '', '2025-07-05 16:50:53', '2025-07-05 16:50:53'),
+(31, 6, '2025-07-07', '08:00:00', '19:30:00', 30, 25.00, 1.00, 11.00, 275.00, 'Spajanje kanalitacije na kući u Nufringenu. izvod novog voda i izvan kuće spajanje sa starim keramickim vodom fi 200', 'betoniranje 2 rupe u kući . radio sam sam . zatrpavanje rupe izvana', '2025-07-07 19:24:33', '2025-07-07 19:24:33'),
+(32, 6, '2025-06-04', '07:30:00', '15:30:00', 30, 25.00, 1.00, 7.50, 187.50, 'stuja otkopcana ( kontakt sa strujom)  , voda u wc u', 'radio sa mehmetom', '2025-07-07 20:49:25', '2025-07-07 20:49:25'),
+(33, 6, '2025-06-05', '13:00:00', '15:30:00', 30, 25.00, 1.00, 2.00, 50.00, 'Veil im Schonbuh montaza vrata na plafon u podrumskom stanu , senzor dima isao po materijal u Hornbach', '', '2025-07-07 20:59:40', '2025-07-10 18:27:15'),
+(34, 6, '2025-06-25', '07:00:00', '17:30:00', 30, 25.00, 1.00, 10.00, 250.00, 'Rezanje pločica Sindelfingen priprema za lijepljenje', 'Sa antoniom', '2025-07-08 16:35:15', '2025-07-08 16:42:06'),
+(35, 6, '2025-07-01', '07:00:00', '17:00:00', 0, 25.00, 1.00, 10.00, 250.00, 'Weil im Schönbuch \r\nPlocice kod podruma pločice ispred kuće i farbanje stepenica', 'Sa antoniom', '2025-07-08 16:44:30', '2025-07-10 18:34:24'),
+(36, 6, '2025-07-03', '07:00:00', '17:00:00', 0, 25.00, 1.00, 10.00, 250.00, 'Lijepljenje stepenica Tolga Sindelfingen', 'Sa antoniom', '2025-07-08 16:46:43', '2025-07-10 18:36:01'),
+(37, 6, '2025-07-04', '07:00:00', '17:00:00', 0, 25.00, 1.00, 10.00, 250.00, 'Lijepljenje pločica donji dio i coklovi', 'Sa antoniom', '2025-07-08 16:47:33', '2025-07-10 18:35:23'),
+(38, 6, '2025-07-08', '07:00:00', '14:00:00', 0, 25.00, 1.00, 7.00, 175.00, 'Coklovi vanjske pločice i fugiranje pločica unutra', 'Sa antoniom', '2025-07-08 16:49:35', '2025-07-10 18:33:22'),
+(39, 6, '2025-07-08', '14:15:00', '17:00:00', 0, 25.00, 1.00, 2.75, 68.75, 'Nufringen postavljanje sipine \r\nMicanje zemlje \r\nPostavljenje pločica vanjskih\r\nČišćenje terase \r\nLijepljenje pločica unutra (2 pločice)', 'Sa antoniom', '2025-07-08 16:51:22', '2025-07-10 18:30:07'),
+(40, 6, '2025-06-19', '07:00:00', '17:00:00', 0, 25.00, 1.00, 10.00, 250.00, 'Priprema za betonazu', 'Sa antoniom', '2025-07-08 17:02:30', '2025-07-10 18:42:15'),
+(41, 6, '2025-06-20', '07:00:00', '17:00:00', 0, 25.00, 1.00, 10.00, 250.00, 'Priprema za betonazu', 'Sa Antoniom', '2025-07-08 17:03:01', '2025-07-10 18:32:57'),
+(42, 6, '2025-06-27', '07:00:00', '17:00:00', 0, 25.00, 1.00, 10.00, 250.00, 'Waldenbuch - proprema za betonazu', 'Sa Antoniom', '2025-07-08 17:07:23', '2025-07-10 18:41:45'),
+(43, 20, '2025-06-19', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Priprema za betonazu waldenbuch', 'Sa tatom', '2025-07-08 17:12:45', '2025-07-08 17:32:51'),
+(44, 20, '2025-06-20', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Priprema za betonazu waldenbuch', 'Sa tatom', '2025-07-08 17:13:23', '2025-07-08 17:13:23'),
+(45, 20, '2025-06-23', '07:30:00', '17:00:00', 30, 15.00, 1.00, 9.00, 135.00, 'Dettenhausen skidanje ljepila sa stepenica nošenje kade', 'Sa tatom', '2025-07-08 17:14:11', '2025-07-09 16:28:21'),
+(46, 20, '2025-06-24', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Skidanje ljepila sa stepenica', 'Sa tatom', '2025-07-08 17:14:50', '2025-07-08 17:14:50'),
+(47, 20, '2025-06-25', '07:30:00', '17:00:00', 30, 15.00, 1.00, 9.00, 135.00, 'Rezanje pločica Sindelfingen priprema za ljepljenje', 'Sa tatom', '2025-07-08 17:15:40', '2025-07-09 16:26:29'),
+(48, 20, '2025-06-26', '07:30:00', '17:00:00', 30, 15.00, 1.00, 9.00, 135.00, 'Rigips Nufringen jedna strana', 'Sa tatom', '2025-07-08 17:16:31', '2025-07-10 17:50:02'),
+(49, 20, '2025-06-27', '07:30:00', '17:00:00', 30, 15.00, 1.00, 9.00, 135.00, 'Waldenbuch priprema', 'Sa tatom', '2025-07-08 17:16:58', '2025-07-10 17:54:19'),
+(50, 20, '2025-06-30', '07:30:00', '17:30:00', 30, 15.00, 1.00, 9.50, 142.50, 'Rezanje pločica di je bilo drvo \r\nRazbijanje glazure kod podruma Weil im Schönbuch', 'Sa tatom', '2025-07-08 17:28:19', '2025-07-09 16:23:24'),
+(51, 20, '2025-07-01', '07:30:00', '17:30:00', 30, 15.00, 1.00, 9.50, 142.50, 'Farbanje stepenica kod podruma \r\nGletanje zida \r\nPločice ispred kuće Weil im Schönbuch', 'Sa tatom', '2025-07-08 17:29:36', '2025-07-09 16:40:32'),
+(52, 20, '2025-07-03', '07:00:00', '17:30:00', 30, 15.00, 1.00, 10.00, 150.00, 'Ljepljenje pločica na stepenicama Sindelfingen Tolga', 'Sa tatom', '2025-07-08 17:30:35', '2025-07-09 16:21:01'),
+(53, 20, '2025-07-04', '07:00:00', '17:30:00', 30, 15.00, 1.00, 10.00, 150.00, 'Dolje ljepljenje pločica i coklovi Sindelfingen Tolga', 'Sa tatom', '2025-07-08 17:31:23', '2025-07-09 16:19:27'),
+(54, 20, '2025-07-08', '06:30:00', '14:00:00', 30, 15.00, 1.00, 7.00, 105.00, 'Fugiranje pločica SindelfingenTolga', 'Sa tatom', '2025-07-08 17:33:37', '2025-07-09 16:17:59'),
+(55, 20, '2025-07-08', '14:00:00', '17:30:00', 30, 15.00, 1.00, 3.00, 45.00, 'Bacanje zemlje postavljanje sipine \r\nPranje terase nufringen', 'Sa tatom', '2025-07-08 17:34:27', '2025-07-09 16:09:55'),
+(56, 6, '2025-06-02', '08:00:00', '16:00:00', 30, 25.00, 1.00, 7.50, 187.50, 'Nufringen', 'Nabava materijala rigips ploče zelene', '2025-07-08 18:11:10', '2025-07-08 18:14:06'),
+(57, 6, '2025-06-03', '08:00:00', '16:30:00', 30, 25.00, 1.00, 8.00, 200.00, 'Nufringen Rigips konstrukcija i zidovi', 'sa Mahmutom', '2025-07-08 18:17:08', '2025-07-08 18:17:08'),
+(58, 6, '2025-06-06', '07:30:00', '17:30:00', 30, 25.00, 1.00, 9.50, 237.50, 'Sindelfingen plocice , vanjske stepenice', '', '2025-07-08 18:19:52', '2025-07-08 19:11:03'),
+(59, 6, '2025-06-21', '11:00:00', '15:30:00', 30, 25.00, 1.00, 4.00, 100.00, 'Glazura Herrenberg', 'Drago i ja . potrosili 15 vreca glazure i vreca ljepila', '2025-07-08 18:33:24', '2025-07-08 18:33:24'),
+(60, 6, '2025-06-16', '07:30:00', '16:30:00', 30, 25.00, 1.00, 8.50, 212.50, 'Waldenbuch , prvi kontejner', 'Rusenje dimnjaka', '2025-07-08 18:44:02', '2025-07-08 18:47:20'),
+(61, 6, '2025-06-17', '07:30:00', '17:30:00', 30, 25.00, 1.00, 9.50, 237.50, 'Podizanje konstrukcije i fiksiranje glavnih zidova', 'Sa Mahmutom', '2025-07-08 18:50:39', '2025-07-08 18:50:39'),
+(62, 6, '2025-06-18', '07:30:00', '17:30:00', 30, 25.00, 1.00, 9.50, 237.50, 'Priprema za betonazu , dovoz materijala , sterovi ...', 'Waldenbuch', '2025-07-08 19:01:55', '2025-07-08 19:01:55'),
+(63, 6, '2025-06-07', '08:00:00', '17:00:00', 30, 25.00, 1.00, 8.50, 212.50, 'Sindelfingen , stepenice ,', '', '2025-07-08 19:12:39', '2025-07-08 19:12:39'),
+(64, 21, '2025-06-28', '08:00:00', '16:00:00', 30, 10.00, 1.00, 7.50, 75.00, 'Bojanje ograde', 'Yeil im Schonbuh', '2025-07-08 19:30:42', '2025-07-08 19:30:42'),
+(65, 6, '2025-07-09', '07:00:00', '17:00:00', 0, 25.00, 1.00, 10.00, 250.00, 'Sindelfingen', 'Silikoniranje vani i unutra \r\nZavršavanje coklova \r\n--ostalo između zida i pločica završiti i okrecit', '2025-07-09 15:03:04', '2025-07-10 18:29:34'),
+(66, 20, '2025-07-09', '07:00:00', '17:30:00', 30, 15.00, 1.00, 10.00, 150.00, 'Sindelfingen', 'Pranje pločica unutarnjih\r\nFugiranje vanjskih pločica \r\nSpremanje i pranje radnog prostora', '2025-07-09 15:04:32', '2025-07-09 16:08:04'),
+(67, 6, '2025-06-09', '07:00:00', '07:30:00', 30, 25.00, 1.00, 0.00, 0.00, 'Hrvatska - osobna', '', '2025-07-09 15:50:44', '2025-07-09 15:50:44'),
+(68, 6, '2025-06-10', '07:00:00', '07:30:00', 30, 25.00, 1.00, 0.00, 0.00, 'Hrvatska - osobna', '', '2025-07-09 15:51:55', '2025-07-09 15:51:55'),
+(69, 15, '2025-07-09', '11:00:00', '18:00:00', 30, 7.00, 1.00, 6.50, 45.50, '', '', '2025-07-09 15:52:38', '2025-07-09 15:52:38'),
+(70, 6, '2025-06-11', '07:00:00', '07:30:00', 30, 25.00, 1.00, 0.00, 0.00, 'Hrvatska - osobna', '', '2025-07-09 15:53:34', '2025-07-09 15:53:34'),
+(71, 6, '2025-06-12', '07:00:00', '07:30:00', 30, 25.00, 1.00, 0.00, 0.00, 'Hrvatska - osobna', '', '2025-07-09 15:54:28', '2025-07-09 15:54:28'),
+(72, 6, '2025-06-13', '07:00:00', '07:30:00', 30, 25.00, 1.00, 0.00, 0.00, 'Hrvatska - osobna', '', '2025-07-09 15:55:18', '2025-07-09 15:55:18'),
+(73, 6, '2025-06-14', '07:00:00', '07:30:00', 30, 25.00, 1.00, 0.00, 0.00, 'Hrvatska - osobna', '', '2025-07-09 15:57:51', '2025-07-09 15:57:51'),
+(74, 6, '2025-07-10', '07:30:00', '16:00:00', 30, 25.00, 1.00, 8.00, 200.00, 'Waldenbuch', 'Priprema za betonazu iznad podruma\r\nRasalovavanje ploče\r\nSa Antoniom i mahmutom\r\nSmeće nufringen', '2025-07-10 12:16:48', '2025-07-10 13:15:41'),
+(75, 20, '2025-07-10', '07:15:00', '16:00:00', 30, 15.00, 1.00, 8.25, 123.75, 'Waldenbuch', 'Priprema za betonazu\r\nRasalovavanje\r\nSmeće nufringen', '2025-07-10 12:17:46', '2025-07-10 13:16:09'),
+(76, 6, '2025-07-10', '16:00:00', '18:30:00', 30, 25.00, 1.00, 2.00, 50.00, 'Sindelfingen', 'Krečenje vanjskih stepenica\r\nGletanje\r\nPopunjavanje cokla', '2025-07-10 16:19:04', '2025-07-10 16:19:04'),
+(77, 20, '2025-07-10', '16:00:00', '18:30:00', 30, 15.00, 1.00, 2.00, 30.00, 'Sindelfingen', 'Krečenje vanjskih plocica', '2025-07-10 16:19:50', '2025-07-10 16:19:50'),
+(78, 6, '2025-07-11', '08:00:00', '09:00:00', 0, 25.00, 1.00, 1.00, 25.00, 'Waldenbuch', 'Priprema za kontejner na garazi\r\nKupio mašinu Bosch sabljarku\r\nVreća ljepila za tolgu', '2025-07-11 11:28:55', '2025-07-11 11:30:19'),
+(79, 6, '2025-07-11', '09:00:00', '13:00:00', 0, 25.00, 1.00, 4.00, 100.00, 'Sindelfingen', 'Završavanje pločica kod tolge\r\nKrečenje i coklovi', '2025-07-11 11:31:26', '2025-07-11 11:31:26'),
+(80, 20, '2025-07-11', '08:00:00', '14:00:00', 30, 15.00, 1.00, 5.50, 82.50, 'Waldenbuch', 'Salovanje drugog podruma', '2025-07-11 11:32:11', '2025-07-11 11:32:11'),
+(81, 6, '2025-07-14', '08:00:00', '17:00:00', 30, 25.00, 1.00, 8.50, 212.50, 'Waldenbuch', 'Priprema za betonazu\r\nSalovanje', '2025-07-15 11:25:57', '2025-07-15 11:25:57'),
+(82, 6, '2025-07-15', '07:00:00', '16:30:00', 30, 25.00, 1.00, 9.00, 225.00, 'Waldenbuch\r\nNufringen', 'Razgovor sa Hamitom (8-10h)\r\nWaldenbuch razbijanje poda odvoz sute\r\nIstovar i čišćenje podruma nufringen', '2025-07-15 11:28:11', '2025-07-16 13:04:33'),
+(83, 20, '2025-07-15', '07:00:00', '16:30:00', 30, 15.00, 1.00, 9.00, 135.00, 'Waldenbuch', 'Razbijanje glazure\r\nIstovar i čišćenje podruma', '2025-07-15 11:28:54', '2025-07-16 13:03:54'),
+(84, 20, '2025-07-14', '08:00:00', '17:00:00', 30, 15.00, 1.00, 8.50, 127.50, 'Waldenbuch', 'Priprema za betonazu \r\nSalovanje', '2025-07-15 11:29:29', '2025-07-15 11:29:29'),
+(85, 6, '2025-07-16', '07:00:00', '16:30:00', 30, 25.00, 1.00, 9.00, 225.00, 'Waldenbuch', 'Armiranje \r\nIzbacivanje šute \r\nPriprema za beton \r\nOdvoz šute', '2025-07-16 13:05:41', '2025-07-16 13:05:41'),
+(86, 20, '2025-07-16', '07:00:00', '16:30:00', 30, 15.00, 1.00, 9.00, 135.00, 'Waldenbuch', 'Armiranje \r\nPriprema za betonazu \r\nOdvoz šute', '2025-07-16 13:06:36', '2025-07-16 13:06:36'),
+(87, 6, '2025-07-17', '07:00:00', '11:30:00', 30, 25.00, 1.00, 4.00, 100.00, 'Waldenbuch.', 'Betonaža ploče. Pranje stepenica i staze. Sa Tonijem i Mahmutom', '2025-07-17 10:37:57', '2025-07-17 10:37:57'),
+(88, 20, '2025-07-17', '07:00:00', '11:00:00', 0, 15.00, 1.00, 4.00, 60.00, 'Waldenbuch', 'Betonaža. Amaran odvezao kući...', '2025-07-17 10:39:23', '2025-07-21 09:15:24'),
+(89, 6, '2025-07-17', '11:30:00', '13:30:00', 0, 25.00, 1.00, 2.00, 50.00, 'Dettenhausen', 'Krpanje zida za električar ima. Sam sam radio', '2025-07-17 10:41:18', '2025-07-17 10:41:18'),
+(90, 6, '2025-07-19', '09:00:00', '19:00:00', 30, 25.00, 1.00, 9.50, 237.50, 'Herrenberg . Balkon pločice', 'Materijal 2 računa Toom 135 39. Ljepilo fugol masa. Završna lajsna. Došao Drago 1 sat', '2025-07-19 17:55:11', '2025-07-19 17:55:11'),
+(91, 6, '2025-07-18', '07:00:00', '14:00:00', 0, 25.00, 1.00, 7.00, 175.00, 'Dettenhausen. Gletanje zida', 'Od 14 radio kod Jana u podrumu', '2025-07-19 18:14:22', '2025-07-19 18:14:22'),
+(92, 20, '2025-07-18', '07:00:00', '15:30:00', 0, 15.00, 1.00, 8.50, 127.50, 'Nufringen', 'Konstrukcija u hodniku \r\nZid kuhinja hodnik \r\nSkidanje tapeta', '2025-07-21 09:16:46', '2025-07-21 09:16:46'),
+(93, 6, '2025-07-21', '08:00:00', '16:30:00', 0, 25.00, 1.00, 8.50, 212.50, 'Dettenhausen', 'Krečenje kuhinje\r\nKrpanje kuhinja podrum \r\nČišćenje garaža \r\nOdvoz kade \r\nOdvoz smeća \r\nDostavljanje stola i klupi Janu', '2025-07-21 14:02:19', '2025-07-21 14:02:19'),
+(94, 20, '2025-07-21', '08:00:00', '16:30:00', 0, 15.00, 1.00, 8.50, 127.50, 'Dettenhausen', 'Krečenje kuhinje\r\nKrpanje kuhinja podrum \r\nČišćenje garaža \r\nOdvoz kade \r\nOdvoz smeća \r\nDostavljanje stola i klupi Janu', '2025-07-21 14:03:11', '2025-07-21 14:03:11'),
+(95, 6, '2025-07-22', '07:30:00', '17:00:00', 60, 25.00, 1.00, 8.50, 212.50, 'Waldenbuch-Dettenhausen', 'Tura s prikolicom drva u nufringen\r\nWaldenbuch rušenje zida \r\nDettenhausen još jednom krečenje', '2025-07-22 15:15:47', '2025-07-22 15:15:47'),
+(96, 20, '2025-07-22', '07:30:00', '17:00:00', 30, 15.00, 1.00, 9.00, 135.00, 'Waldenbuch-Dettenhausen', 'Rušenje zidova \r\nBacanje u kontejner \r\nČišćenje dettenhausen', '2025-07-22 15:17:06', '2025-07-22 15:17:06'),
+(97, 6, '2025-07-23', '07:30:00', '10:00:00', 0, 25.00, 1.00, 2.50, 62.50, 'Waldenbuch', 'Rušenje zidova \r\nTermin', '2025-07-23 14:35:41', '2025-07-23 14:35:41'),
+(98, 6, '2025-07-23', '15:30:00', '17:30:00', 0, 25.00, 1.00, 2.00, 50.00, 'Waldenbuch', 'Toom zamjena spice', '2025-07-23 14:37:01', '2025-07-23 14:37:01'),
+(99, 20, '2025-07-23', '07:30:00', '16:15:00', 30, 15.00, 1.00, 8.25, 123.75, 'Waldenbuch', 'Rušenje zidova i razbijanje poda\r\nIzbacivanje šute u kontejner', '2025-07-23 14:37:49', '2025-07-23 14:37:49'),
+(100, 6, '2025-07-24', '08:00:00', '09:00:00', 0, 25.00, 1.00, 1.00, 25.00, 'Waldenbuch', 'Kontejner', '2025-07-24 13:50:47', '2025-07-24 13:50:47'),
+(101, 6, '2025-07-24', '15:00:00', '16:00:00', 0, 25.00, 1.00, 1.00, 25.00, 'Waldenbuch', 'Vožnja mahmuta i Antonia', '2025-07-24 13:51:37', '2025-07-24 13:51:37'),
+(102, 20, '2025-07-24', '08:00:00', '15:45:00', 30, 15.00, 1.00, 7.25, 108.75, 'Waldenbuch', 'Rušenje zidova \r\nBacanje šute\r\nRušenje stepenica', '2025-07-24 13:52:35', '2025-07-24 13:52:35'),
+(103, 20, '2025-07-25', '07:00:00', '15:15:00', 30, 15.00, 1.00, 7.75, 116.25, 'Nufringen', 'Stemanje \r\nSuta \r\nČišćenje podruma i ostalih prostorija', '2025-07-25 14:30:39', '2025-07-25 14:30:39'),
+(104, 6, '2025-07-26', '09:00:00', '12:00:00', 0, 25.00, 1.00, 3.00, 75.00, 'Waldenbuch', 'Kupnja fosni i dovoz u waldenbuch\r\nRazgovor u nufringenu', '2025-07-26 09:29:04', '2025-07-26 09:29:04'),
+(105, 20, '2025-07-26', '09:00:00', '12:00:00', 0, 15.00, 1.00, 3.00, 45.00, 'Waldenbuch', 'Dovoz fosni u waldenbuch \r\nRazgovor u nufringenu', '2025-07-26 09:30:03', '2025-07-26 09:30:03'),
+(106, 6, '2025-07-28', '07:30:00', '14:00:00', 0, 25.00, 1.00, 6.50, 162.50, 'Waldenbuch', 'Rušenje zidova \r\nPriprema za rad na gredama \r\nUtovar drva istovar u nufringenu \r\nKod Jana montiranje lampi', '2025-07-28 12:50:36', '2025-07-28 12:50:36'),
+(107, 20, '2025-07-28', '07:30:00', '16:00:00', 30, 15.00, 1.00, 8.00, 120.00, 'Waldenbuch', 'Rušenje zidova \r\nUtovar i istovar drva u nufringenu \r\nPriprema za rad na gredama', '2025-07-28 12:51:31', '2025-07-28 12:51:31'),
+(108, 6, '2025-07-29', '07:30:00', '17:00:00', 30, 25.00, 1.00, 9.00, 225.00, 'Waldenbuch', 'Fugiranje pločica kod Jana \r\nWaldenbuch konstrukcija', '2025-07-29 13:59:32', '2025-07-29 13:59:32'),
+(109, 20, '2025-07-29', '07:30:00', '17:00:00', 30, 15.00, 1.00, 9.00, 135.00, 'Waldenbuch', 'Sve živo\r\nLopatanje nošenje rusenje', '2025-07-29 14:00:12', '2025-07-29 14:00:12'),
+(110, 6, '2025-07-30', '07:30:00', '12:00:00', 0, 25.00, 1.00, 4.50, 112.50, 'Waldenbuch', 'Rušenje\r\nVađenje Štokova od vrata', '2025-07-30 09:53:12', '2025-07-30 09:53:12'),
+(111, 20, '2025-07-30', '07:30:00', '12:00:00', 0, 15.00, 1.00, 4.50, 67.50, 'Waldenbuch', 'Kopanje rupe u podrumu', '2025-07-30 09:53:43', '2025-07-30 09:53:43'),
+(112, 6, '2025-08-06', '07:00:00', '08:00:00', 0, 25.00, 1.00, 1.00, 25.00, 'Waldenbuch', 'Odvezo mahmuta i iso po njega \r\nPrikolica granje', '2025-08-07 04:35:51', '2025-08-07 04:35:51'),
+(113, 6, '2025-08-06', '16:00:00', '18:30:00', 0, 25.00, 1.00, 2.50, 62.50, 'Waldenbuch', 'Iso po mahmuta', '2025-08-07 04:36:32', '2025-08-07 04:36:32'),
+(114, 6, '2025-08-07', '07:00:00', '18:30:00', 30, 25.00, 1.00, 11.00, 275.00, 'Waldenbuch', 'Stemanje \r\nHornbach\r\nPrikolica sa metalom', '2025-08-07 15:18:52', '2025-08-07 15:18:52'),
+(115, 20, '2025-08-07', '07:00:00', '18:30:00', 30, 15.00, 1.00, 11.00, 165.00, 'Waldenbuch', 'Stemanje podruma \r\nStemanje vani\r\nRastavljanje radijatora\r\nPrikolica metal\r\nNajam mašine', '2025-08-07 15:19:53', '2025-08-07 15:21:14'),
+(116, 6, '2025-08-08', '06:30:00', '14:00:00', 30, 25.00, 1.00, 7.00, 175.00, 'Waldenbuch', 'Prodaja metala\r\nVraćanje mašine \r\nKupovina materijala za krečenje \r\nPlaniranje i ostalo waldenbuch', '2025-08-08 11:53:27', '2025-08-08 11:53:27'),
+(117, 20, '2025-08-08', '06:30:00', '14:00:00', 30, 15.00, 1.00, 7.00, 105.00, 'Waldenbuch', 'Metal odvoz prodaja \r\nKupovina za krečenje \r\nSuta i zemlja waldenbuch', '2025-08-08 11:54:27', '2025-08-08 11:54:27'),
+(118, 6, '2025-08-08', '14:00:00', '16:00:00', 0, 25.00, 1.00, 2.00, 50.00, 'Dettenhausen', 'Odvoz prikolice u nufringen i čišćenje garaže \r\nRazgovor u dettenhausen za krečenje', '2025-08-08 14:09:14', '2025-08-08 14:09:14'),
+(119, 20, '2025-08-08', '14:00:00', '16:00:00', 0, 15.00, 1.00, 2.00, 30.00, 'Dettenhausen', 'Odvoz prikolice u nufringen \r\nRazgovor sa ženom u dettenhausen za krecenje', '2025-08-08 14:10:42', '2025-08-08 14:10:42'),
+(120, 6, '2025-08-09', '07:30:00', '15:30:00', 0, 25.00, 1.00, 8.00, 200.00, 'Nufringen', 'Probijanje rupa za vrata \r\nPopravak garažnih vrata \r\nProfili u hodniku', '2025-08-09 13:27:34', '2025-08-09 13:27:34'),
+(121, 20, '2025-08-09', '07:30:00', '15:30:00', 30, 15.00, 1.00, 7.50, 112.50, 'Nufringen', 'Pomaganje krovni prozori', '2025-08-09 13:28:17', '2025-08-09 13:28:17'),
+(122, 6, '2025-08-11', '07:30:00', '17:30:00', 0, 25.00, 1.00, 10.00, 250.00, 'Dettenhausen', 'Krečenje stubista', '2025-08-12 05:07:22', '2025-08-12 05:07:22'),
+(123, 6, '2025-08-12', '13:30:00', '17:30:00', 0, 25.00, 1.00, 4.00, 100.00, 'Dagersheim', 'Zapoceli baustelu ja i drago. Mjenjao Amarana gumu na mercedesu', '2025-08-15 15:01:09', '2025-08-15 15:01:09'),
+(124, 6, '2025-08-13', '07:30:00', '16:30:00', 0, 25.00, 1.00, 9.00, 225.00, 'Dagersheim', 'Postavljanje odvodnih cijevi . Stemanjerupe. Crkla Makita...', '2025-08-15 15:05:03', '2025-08-15 15:05:03'),
+(125, 6, '2025-08-14', '07:30:00', '16:30:00', 0, 25.00, 1.00, 9.00, 225.00, 'Dagersheim', 'Zazidavanje ulaznih vrata. Termin u Dettenhause', '2025-08-15 15:08:55', '2025-08-21 20:05:50'),
+(126, 6, '2025-08-15', '07:30:00', '17:30:00', 0, 25.00, 1.00, 10.00, 250.00, 'Dagersheim', 'Dagersheim, betoniranje ljevog sahta i pocinjanje desnog (odvod)', '2025-08-15 15:12:59', '2025-08-15 15:12:59'),
+(127, 23, '2025-08-16', '09:00:00', '18:00:00', 30, 25.00, 1.00, 8.50, 212.50, 'Dettenhausen', 'Krecenje', '2025-08-18 14:20:45', '2025-08-18 14:20:45'),
+(128, 6, '2025-08-16', '09:00:00', '18:00:00', 30, 25.00, 1.00, 8.50, 212.50, 'Dettenhausen', 'Krecenje i silikoniranje', '2025-08-18 14:22:44', '2025-08-18 14:22:44'),
+(129, 6, '2025-08-18', '07:15:00', '16:15:00', 0, 25.00, 1.00, 9.00, 225.00, 'Dagersheim', 'Zidanje\r\nDovoz materijala \r\nSpremanje u Nufringen za materijal', '2025-08-18 14:24:50', '2025-08-18 14:24:50'),
+(130, 20, '2025-08-18', '07:15:00', '16:15:00', 30, 15.00, 1.00, 8.50, 127.50, 'Dagersheim', 'Zidanje \r\nDovoz materijala \r\nPriprema za materijal u Nufringen', '2025-08-18 14:25:41', '2025-08-18 14:25:41'),
+(131, 24, '2025-08-19', '09:00:00', '15:00:00', 0, 15.00, 1.00, 6.00, 90.00, 'Dettenhausen', 'Krecenje i farbanje stepenica', '2025-08-19 13:07:38', '2025-08-21 19:55:08'),
+(132, 23, '2025-08-21', '14:00:00', '18:00:00', 0, 20.00, 1.00, 4.00, 80.00, 'Nufringen', 'Istovar rigipsa u garazu, dovoz paletara iz kamiona ...', '2025-08-21 19:19:10', '2025-08-21 19:19:10'),
+(133, 6, '2025-08-21', '07:30:00', '14:00:00', 0, 25.00, 1.00, 6.50, 162.50, 'Dagersheim', 'izmjera konacne razine zemlje sa ljieve strane kuce. nabava materijala (resetke za podrumski prozor)', '2025-08-21 19:22:50', '2025-08-21 19:22:50'),
+(134, 6, '2025-08-21', '14:00:00', '18:00:00', 0, 25.00, 1.00, 4.00, 100.00, 'Nufringen - Dagersheim', 'Kemler - preuzimanje rame za podrumski prozor i povrat (teska 210 Kg i treba tri komada - odustali od toga) - unosenje rigipsa u garazu u Nufringenu . Povrat paletara u Dragin kamion...', '2025-08-21 19:26:07', '2025-08-21 19:26:07'),
+(135, 23, '2025-08-20', '14:30:00', '17:30:00', 0, 20.00, 1.00, 3.00, 60.00, 'Dagersheim', 'Dagersheim - zarpavanje betonom i sipinom ( prebaceno 4 m3 kocki i betona...) pocela kisa ... otisli u Nufringen', '2025-08-21 19:30:14', '2025-08-21 19:30:14'),
+(136, 20, '2025-08-20', '07:30:00', '16:30:00', 30, 15.00, 1.00, 8.50, 127.50, 'Dagersheim', 'betonaza podrumskih prozora i zatrpavanje kockom i sipinom ulaza u podrum ... 4 m3 betona pebaceno', '2025-08-21 19:32:45', '2025-08-21 19:32:45'),
+(137, 6, '2025-08-20', '07:30:00', '17:30:00', 30, 25.00, 1.00, 9.50, 237.50, 'Dagersheim', 'Betonaza - zatrpavanje podrumskih stepenica - nabava materijala ...', '2025-08-21 19:34:18', '2025-08-21 19:34:18'),
+(138, 6, '2025-08-19', '07:30:00', '09:00:00', 0, 25.00, 1.00, 1.50, 37.50, 'Dagersheim', '- nabava materijala - dettenhausen - krecenje i silikoniranje', '2025-08-21 19:47:31', '2025-08-21 19:49:42'),
+(139, 6, '2025-08-19', '09:00:00', '16:00:00', 0, 25.00, 1.00, 7.00, 175.00, 'Dettenhausen', 'Silikoniranje akrilom - krecenje stubista - bojanje stubista', '2025-08-21 19:53:02', '2025-08-21 19:53:02'),
+(140, 20, '2025-08-19', '07:30:00', '15:30:00', 30, 15.00, 1.00, 7.50, 112.50, 'Dagersheim', 'nanosenje izolacije na zid', '2025-08-21 19:57:51', '2025-08-21 19:57:51'),
+(141, 6, '2025-08-22', '07:30:00', '17:30:00', 30, 25.00, 1.00, 9.50, 237.50, 'Dagersheim', 'Izravnavanje podloge. Dovoz materijala (sipine) dva puta -25€ još platio. Toni - Nufringen sa Markom', '2025-09-09 04:45:21', '2025-10-12 09:45:32'),
+(142, 21, '2025-09-08', '07:30:00', '17:30:00', 60, 10.00, 1.00, 9.00, 90.00, 'Nufringen', 'Rigips Konstrukcija sa Tonijem', '2025-09-09 04:47:31', '2025-10-05 20:27:15'),
+(143, 6, '2025-09-10', '07:00:00', '17:00:00', 30, 25.00, 1.00, 9.50, 237.50, 'Nufringen', 'Podrum zidanje zida, Hornbach, Material (sa Dragom)', '2025-09-11 04:57:31', '2025-09-11 04:57:31'),
+(144, 20, '2025-09-02', '06:00:00', '09:00:00', 0, 15.00, 1.00, 3.00, 45.00, 'Nufringen', 'Priprema profila \r\nMjerenje', '2025-09-11 05:08:36', '2025-09-11 05:08:36'),
+(145, 20, '2025-09-02', '15:30:00', '17:00:00', 0, 15.00, 1.00, 1.50, 22.50, 'Nufringen', 'Sa dragom', '2025-09-11 05:10:04', '2025-09-11 05:10:04'),
+(146, 20, '2025-09-03', '06:00:00', '16:00:00', 15, 15.00, 1.00, 9.75, 146.25, 'Nufringen', 'Profili na vanjskim zidovima', '2025-09-11 05:11:20', '2025-09-11 05:11:20'),
+(147, 20, '2025-09-04', '06:00:00', '16:00:00', 15, 15.00, 1.00, 9.75, 146.25, 'Nufringen', 'Profili', '2025-09-11 05:12:27', '2025-09-11 05:12:27'),
+(148, 20, '2025-09-05', '06:00:00', '16:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Nufringen', 'Profili', '2025-09-11 05:13:55', '2025-09-11 05:13:55'),
+(149, 20, '2025-09-08', '07:00:00', '16:30:00', 30, 15.00, 1.00, 9.00, 135.00, 'Nufringen', 'Profili', '2025-09-11 05:17:33', '2025-09-11 05:17:33'),
+(150, 20, '2025-09-09', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Nufringen', 'Profili', '2025-09-11 05:18:52', '2025-09-11 05:21:13'),
+(151, 20, '2025-09-10', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Nufringen', 'Profili', '2025-09-11 05:19:33', '2025-09-11 05:19:33'),
+(152, 20, '2025-09-11', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Nufringen', 'Profili kontrola ucvrscivanje', '2025-09-11 18:50:07', '2025-09-11 18:50:07'),
+(153, 6, '2025-09-11', '07:00:00', '10:00:00', 0, 25.00, 1.00, 3.00, 75.00, 'Nufringen', 'Izrada popisa materijala', '2025-09-11 18:51:13', '2025-09-11 18:51:13'),
+(154, 21, '2025-09-11', '07:00:00', '15:30:00', 60, 10.00, 1.00, 7.50, 75.00, 'Nufringen', 'Pomaganje oko profila\r\nVuna', '2025-09-11 18:51:58', '2025-10-05 20:28:10'),
+(155, 20, '2025-09-12', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Nufringen', 'Platanje profili', '2025-09-13 10:23:43', '2025-09-13 10:23:43'),
+(156, 20, '2025-09-13', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Nufringen', 'Platanje', '2025-09-13 10:24:30', '2025-09-13 10:24:30'),
+(157, 20, '2025-09-15', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Nufringen', 'Platanje', '2025-09-16 15:58:45', '2025-09-16 15:58:45'),
+(158, 20, '2025-09-16', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Nufringen', 'Platanje', '2025-09-16 15:59:16', '2025-09-16 15:59:16'),
+(159, 20, '2025-09-17', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Nufringen', 'Spahlanje platanje', '2025-09-18 15:02:30', '2025-09-18 15:02:30'),
+(160, 20, '2025-09-18', '07:00:00', '17:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Nufringen', 'Krpanje rupa skidanje tapeta \r\nPriprema zidova za gletanje', '2025-09-18 15:03:10', '2025-09-18 15:03:10'),
+(161, 25, '2025-09-12', '10:00:00', '17:00:00', 30, 10.00, 1.00, 6.50, 65.00, 'Nufringen', 'Staklena vuna u vanjske zidove sa Markom', '2025-09-20 05:01:31', '2025-09-20 05:01:31'),
+(162, 21, '2025-09-12', '07:00:00', '17:00:00', 60, 10.00, 1.00, 9.00, 90.00, 'Nufringen', 'Staklena vuna sa Petrom', '2025-09-20 05:03:29', '2025-10-05 20:28:53'),
+(163, 20, '2025-09-19', '07:00:00', '18:00:00', 30, 15.00, 1.00, 10.50, 157.50, 'Nufringen', 'Plafon', '2025-09-20 05:04:33', '2025-09-20 05:04:33'),
+(164, 20, '2025-09-20', '07:00:00', '18:00:00', 30, 15.00, 1.00, 10.50, 157.50, 'Nufringen', 'Plafon hodnik', '2025-09-20 17:03:32', '2025-09-20 17:03:32'),
+(165, 20, '2025-09-21', '08:00:00', '10:15:00', 0, 15.00, 1.00, 2.25, 33.75, 'Nufringen', 'Smirglanje', '2025-09-21 17:30:12', '2025-09-21 17:30:12'),
+(166, 20, '2025-09-22', '07:00:00', '20:30:00', 30, 15.00, 1.00, 13.00, 195.00, 'Nufringen', 'Plocice u kuhinji \r\nPlafon u hodniku\r\nPriprema zidova', '2025-09-23 05:16:36', '2025-09-23 05:16:36'),
+(167, 20, '2025-09-23', '07:00:00', '20:00:00', 30, 15.00, 1.00, 12.50, 187.50, 'Nufringen', 'Gletanje sa komsom \r\nPriprema zidova', '2025-09-25 05:11:13', '2025-09-25 05:12:12'),
+(168, 20, '2025-09-24', '07:00:00', '21:00:00', 30, 15.00, 1.00, 13.50, 202.50, 'Nufringen', 'Laminat', '2025-09-25 05:12:49', '2025-09-25 05:12:49'),
+(169, 20, '2025-09-25', '07:00:00', '20:30:00', 30, 15.00, 1.00, 13.00, 195.00, 'Nufringen', 'Slajfanje zidova \r\nKrecenje', '2025-09-25 18:45:04', '2025-09-25 18:45:04'),
+(170, 20, '2025-09-26', '07:00:00', '19:00:00', 30, 15.00, 1.00, 11.50, 172.50, 'Nufringen', 'Krecenje slajfanje laminat', '2025-09-27 05:04:27', '2025-09-27 05:04:27'),
+(171, 20, '2025-09-28', '07:00:00', '19:00:00', 30, 15.00, 1.00, 11.50, 172.50, 'Nufringen', 'Coklovi krecenje', '2025-09-28 08:32:12', '2025-09-28 08:32:12'),
+(172, 26, '2025-09-18', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', 'Prizemlje', '2025-10-05 18:30:18', '2025-10-05 18:30:18'),
+(173, 26, '2025-09-18', '15:00:00', '17:30:00', 30, 23.00, 1.00, 2.00, 46.00, 'Nufringen', 'Prizemlje', '2025-10-05 18:32:22', '2025-10-05 18:32:22'),
+(174, 26, '2025-09-19', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufirngen', 'Prizemlje', '2025-10-05 18:33:51', '2025-10-05 18:33:51'),
+(175, 26, '2025-09-19', '15:00:00', '19:30:00', 30, 23.00, 1.00, 4.00, 92.00, 'Nufringen', 'Prizemlje', '2025-10-05 18:35:35', '2025-10-05 18:35:35'),
+(176, 26, '2025-09-20', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', 'Prizemlje', '2025-10-05 18:37:57', '2025-10-05 18:37:57'),
+(177, 26, '2025-09-20', '15:00:00', '22:00:00', 30, 23.00, 1.00, 6.50, 149.50, 'Nufringen', 'Prizemlje', '2025-10-05 18:39:27', '2025-10-05 18:39:27'),
+(178, 26, '2025-09-21', '08:00:00', '16:00:00', 30, 23.00, 1.00, 7.50, 172.50, 'Nufringen', 'Prizemlje', '2025-10-05 18:43:38', '2025-10-05 18:43:38'),
+(179, 26, '2025-09-22', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', 'Prizemlje', '2025-10-05 18:44:58', '2025-10-05 18:44:58'),
+(180, 26, '2025-09-22', '15:00:00', '20:00:00', 30, 23.00, 1.00, 4.50, 103.50, 'Nufringen', 'Prizemlje', '2025-10-05 18:55:19', '2025-10-05 18:55:19'),
+(181, 26, '2025-09-23', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', 'Prizemlje', '2025-10-05 18:57:22', '2025-10-05 18:57:22'),
+(182, 26, '2025-09-23', '15:00:00', '22:00:00', 30, 23.00, 1.00, 6.50, 149.50, 'Nufringen', 'Prizemlje', '2025-10-05 18:59:07', '2025-10-05 18:59:07'),
+(183, 26, '2025-09-24', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', 'Prizemlje', '2025-10-05 19:03:34', '2025-10-05 19:03:34'),
+(184, 26, '2025-09-24', '15:00:00', '22:00:00', 30, 23.00, 1.00, 6.50, 149.50, 'Nufringen', 'Prizemlje', '2025-10-05 19:06:41', '2025-10-05 19:06:41'),
+(185, 26, '2025-09-25', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', 'Prizemlje', '2025-10-05 19:10:30', '2025-10-05 19:10:30'),
+(186, 26, '2025-09-25', '15:00:00', '22:00:00', 30, 23.00, 1.00, 6.50, 149.50, 'Nufringen', 'Prizemlje', '2025-10-05 19:12:32', '2025-10-05 19:12:32'),
+(187, 26, '2025-09-26', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', 'Prizemlje', '2025-10-05 19:13:58', '2025-10-05 19:13:58'),
+(188, 26, '2025-09-26', '15:00:00', '22:00:00', 30, 23.00, 1.00, 6.50, 149.50, 'Nufringen', 'Prizemlje', '2025-10-05 19:17:34', '2025-10-05 19:17:34'),
+(189, 26, '2025-09-27', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', '', '2025-10-05 19:22:38', '2025-10-05 19:22:38'),
+(190, 26, '2025-09-27', '15:00:00', '22:00:00', 30, 23.00, 1.00, 6.50, 149.50, 'Nufringen', '', '2025-10-05 19:24:02', '2025-10-05 19:24:02'),
+(191, 26, '2025-09-29', '11:00:00', '15:00:00', 30, 20.00, 1.00, 3.50, 70.00, 'Nufringen', 'Preseljenje i gornji kat', '2025-10-05 19:30:37', '2025-10-05 19:30:37'),
+(192, 26, '2025-09-29', '15:00:00', '22:00:00', 30, 23.00, 1.00, 6.50, 149.50, 'Nufringen', 'Potkrovlje', '2025-10-05 19:31:39', '2025-10-05 19:31:39'),
+(193, 26, '2025-09-30', '11:00:00', '15:00:00', 30, 23.00, 1.00, 3.50, 80.50, 'Nufringen', 'Potkrovlje', '2025-10-05 19:33:16', '2025-10-05 19:33:16'),
+(194, 26, '2025-09-30', '15:00:00', '22:00:00', 30, 23.00, 1.00, 6.50, 149.50, 'Nufringen', 'Potkrovlje', '2025-10-05 19:35:01', '2025-10-05 19:35:01'),
+(195, 26, '2025-10-01', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', 'Potkrovlje', '2025-10-05 19:37:54', '2025-10-05 19:37:54'),
+(196, 26, '2025-10-01', '15:00:00', '19:30:00', 30, 23.00, 1.00, 4.00, 92.00, 'Nufringen', 'Potkrovlje', '2025-10-05 19:39:40', '2025-10-05 19:39:40'),
+(197, 26, '2025-10-02', '11:00:00', '15:00:00', 30, 20.00, 1.00, 3.50, 70.00, 'Nufringen', 'Potkrovlje', '2025-10-05 20:10:37', '2025-10-05 20:10:37'),
+(198, 26, '2025-10-02', '15:00:00', '20:00:00', 30, 23.00, 1.00, 4.50, 103.50, 'Nufringen', 'Potkrovlje', '2025-10-05 20:11:48', '2025-10-05 20:11:48'),
+(199, 26, '2025-10-03', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', 'Potkrovlje', '2025-10-05 20:12:47', '2025-10-05 20:12:47'),
+(200, 26, '2025-10-03', '15:00:00', '20:30:00', 30, 23.00, 1.00, 5.00, 115.00, 'Nufringen', 'Potkrovlje', '2025-10-05 20:14:23', '2025-10-05 20:14:23'),
+(201, 26, '2025-10-04', '07:00:00', '15:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', 'Potkrovlje', '2025-10-05 20:15:43', '2025-10-05 20:15:43'),
+(202, 26, '2025-10-04', '15:00:00', '21:30:00', 30, 23.00, 1.00, 6.00, 138.00, 'Nufringen', 'Potkrovlje', '2025-10-05 20:16:29', '2025-10-05 20:16:29'),
+(203, 26, '2025-10-05', '08:00:00', '19:30:00', 60, 23.00, 1.00, 10.50, 241.50, 'Nufringen', 'Potkrovlje', '2025-10-05 20:17:21', '2025-10-05 20:19:43'),
+(204, 21, '2025-09-09', '07:00:00', '17:00:00', 60, 10.00, 1.00, 9.00, 90.00, 'Nufringen', 'Prizemlje', '2025-10-05 20:25:04', '2025-10-05 20:25:04'),
+(205, 21, '2025-09-10', '07:00:00', '17:00:00', 60, 10.00, 1.00, 9.00, 90.00, 'Nufringen', 'Prizemlje', '2025-10-05 20:26:20', '2025-10-05 20:26:20'),
+(206, 20, '2025-10-06', '07:00:00', '09:30:00', 0, 15.00, 1.00, 2.50, 37.50, 'Nufringen', 'Struganje zidova', '2025-10-07 19:00:02', '2025-10-07 19:00:02'),
+(207, 20, '2025-10-07', '07:00:00', '18:30:00', 30, 15.00, 1.00, 11.00, 165.00, 'Nufringen', 'Struganje zidova PCI', '2025-10-07 19:00:32', '2025-10-07 19:00:32'),
+(208, 20, '2025-10-08', '07:00:00', '18:00:00', 30, 18.00, 1.00, 10.50, 189.00, 'Nufringen', 'Raubanje\r\nStavljanje laminata \r\nCiscenje\r\nKrecenje \r\nPotkrovlje', '2025-10-09 05:39:40', '2025-10-09 05:39:40'),
+(209, 25, '2025-09-13', '07:00:00', '17:00:00', 30, 10.00, 1.00, 9.50, 95.00, 'Nufringen', '', '2025-10-09 10:06:33', '2025-10-09 10:06:33'),
+(210, 25, '2025-09-15', '07:00:00', '17:00:00', 30, 10.00, 1.00, 9.50, 95.00, 'Nufringen', '', '2025-10-09 10:07:31', '2025-10-09 10:07:31'),
+(211, 25, '2025-09-16', '07:00:00', '17:00:00', 30, 10.00, 1.00, 9.50, 95.00, 'Nufringen', '', '2025-10-09 10:09:03', '2025-10-09 10:09:03'),
+(212, 25, '2025-09-17', '07:00:00', '17:00:00', 30, 10.00, 1.00, 9.50, 95.00, 'Nufringen', '', '2025-10-09 10:10:21', '2025-10-09 10:10:21'),
+(213, 25, '2025-09-18', '07:00:00', '17:00:00', 30, 10.00, 1.00, 9.50, 95.00, 'Nufringen', '', '2025-10-09 10:12:38', '2025-10-09 10:12:38'),
+(214, 25, '2025-09-19', '07:00:00', '19:00:00', 30, 10.00, 1.00, 11.50, 115.00, 'Nufringen', '', '2025-10-09 10:14:43', '2025-10-09 10:15:47'),
+(215, 25, '2025-09-20', '07:00:00', '22:00:00', 30, 10.00, 1.00, 14.50, 145.00, 'Nufringen', '', '2025-10-09 10:16:32', '2025-10-09 10:16:32'),
+(216, 25, '2025-09-21', '08:00:00', '16:00:00', 30, 10.00, 1.00, 7.50, 75.00, 'Nufringen', '', '2025-10-09 10:18:26', '2025-10-09 10:18:26'),
+(217, 25, '2025-09-26', '07:00:00', '22:00:00', 30, 10.00, 1.00, 14.50, 145.00, 'Nufringen', '', '2025-10-09 10:21:20', '2025-10-09 10:21:20'),
+(218, 25, '2025-09-27', '07:00:00', '22:00:00', 30, 10.00, 1.00, 14.50, 145.00, 'Nufringen', '', '2025-10-09 10:22:12', '2025-10-09 10:22:12'),
+(219, 25, '2025-10-02', '12:00:00', '22:00:00', 30, 10.00, 1.00, 9.50, 95.00, 'Nufringen', '', '2025-10-09 10:27:23', '2025-10-09 10:27:23'),
+(220, 25, '2025-10-03', '07:00:00', '20:00:00', 30, 10.00, 1.00, 12.50, 125.00, 'Nufringen', '', '2025-10-09 10:28:01', '2025-10-09 10:28:01'),
+(221, 25, '2025-10-04', '11:00:00', '21:00:00', 30, 10.00, 1.00, 9.50, 95.00, 'Nufringen', '', '2025-10-09 10:29:24', '2025-10-09 10:29:24'),
+(222, 25, '2025-10-05', '08:00:00', '19:00:00', 30, 10.00, 1.00, 10.50, 105.00, 'Nufringen', '', '2025-10-09 10:30:12', '2025-10-09 10:30:12'),
+(223, 25, '2025-10-06', '07:00:00', '21:00:00', 30, 10.00, 1.00, 13.50, 135.00, 'Nufringen', '', '2025-10-09 10:31:40', '2025-10-09 10:31:40'),
+(224, 25, '2025-10-07', '07:00:00', '21:00:00', 30, 10.00, 1.00, 13.50, 135.00, 'Nufringen', '', '2025-10-09 10:33:31', '2025-10-09 10:33:31'),
+(225, 25, '2025-10-08', '07:00:00', '21:00:00', 30, 10.00, 1.00, 13.50, 135.00, 'Nufringen', '', '2025-10-09 10:34:18', '2025-10-09 10:34:18'),
+(226, 25, '2025-10-09', '07:00:00', '18:00:00', 30, 10.00, 1.00, 10.50, 105.00, 'Nufringen', '', '2025-10-09 10:35:10', '2025-10-09 10:35:10'),
+(227, 26, '2025-10-06', '07:00:00', '16:00:00', 30, 20.00, 1.00, 8.50, 170.00, 'Nufringen', '', '2025-10-09 10:36:47', '2025-10-09 10:36:47'),
+(228, 26, '2025-10-06', '16:00:00', '21:00:00', 30, 23.00, 1.00, 4.50, 103.50, 'Nufringen', '', '2025-10-09 10:38:49', '2025-10-09 10:38:49'),
+(229, 26, '2025-10-07', '07:00:00', '16:00:00', 30, 20.00, 1.00, 8.50, 170.00, 'Nufringen', '', '2025-10-09 10:39:47', '2025-10-09 10:39:47'),
+(230, 26, '2025-10-07', '16:00:00', '21:00:00', 30, 23.00, 1.00, 4.50, 103.50, 'Nufringen', '', '2025-10-09 10:40:27', '2025-10-09 10:40:27'),
+(231, 26, '2025-10-08', '07:00:00', '16:00:00', 30, 20.00, 1.00, 8.50, 170.00, 'Nufringen', '', '2025-10-09 10:42:52', '2025-10-09 10:42:52'),
+(232, 26, '2025-10-08', '16:00:00', '21:00:00', 30, 23.00, 1.00, 4.50, 103.50, 'Nufringen', '', '2025-10-09 10:43:36', '2025-10-09 10:43:36'),
+(233, 26, '2025-10-09', '07:00:00', '18:00:00', 30, 20.00, 1.00, 10.50, 210.00, 'Nufringen', '', '2025-10-09 10:44:15', '2025-10-09 10:45:12'),
+(234, 23, '2025-08-13', '13:00:00', '17:30:00', 30, 20.00, 1.00, 4.00, 80.00, 'Darmsheim', '', '2025-10-09 13:52:13', '2025-10-09 13:52:13'),
+(235, 23, '2025-08-15', '14:00:00', '17:30:00', 30, 20.00, 1.00, 3.00, 60.00, 'Darmsheim', '', '2025-10-09 13:53:40', '2025-10-09 13:53:40'),
+(236, 23, '2025-08-14', '13:00:00', '17:30:00', 30, 20.00, 1.00, 4.00, 80.00, 'Dagersheim', '', '2025-10-09 15:04:59', '2025-10-09 15:04:59'),
+(237, 23, '2025-08-22', '15:00:00', '17:30:00', 30, 20.00, 1.00, 2.00, 40.00, 'Dagersheim', '400 E', '2025-10-09 15:07:47', '2025-10-09 15:11:00'),
+(238, 23, '2025-08-23', '07:00:00', '18:30:00', 30, 20.00, 1.00, 11.00, 220.00, 'Dagersheim', '', '2025-10-09 15:09:40', '2025-10-09 15:09:40'),
+(239, 6, '2025-10-09', '07:00:00', '18:00:00', 30, 20.00, 1.00, 10.50, 210.00, 'Nufringen , Zavrsavanje potkrovlja , ljepljenje cokla u hodnijku', 'Materijal 850 E', '2025-10-09 15:14:54', '2025-10-09 15:14:54'),
+(240, 29, '2025-10-09', '00:00:00', '23:30:00', 30, 25.00, 1.00, 23.00, 575.00, 'Nufringen', 'ukupno 42 sata', '2025-10-09 15:51:02', '2025-10-09 15:51:02'),
+(241, 30, '2025-10-08', '00:00:00', '23:30:00', 30, 25.00, 1.00, 23.00, 575.00, 'Nufringen', '46 sati ukupno', '2025-10-09 15:52:10', '2025-10-09 15:52:10'),
+(242, 30, '2025-10-09', '00:00:00', '23:30:00', 30, 25.00, 1.00, 23.00, 575.00, 'Nufringen', '92 sata', '2025-10-09 15:59:43', '2025-10-09 15:59:43'),
+(243, 29, '2025-10-08', '00:00:00', '23:30:00', 30, 25.00, 1.00, 23.00, 575.00, 'Nufringen', 'Zajedno 92 sata  *25 -- 2300', '2025-10-09 16:05:19', '2025-10-09 16:05:19'),
+(244, 20, '2025-10-09', '07:00:00', '19:00:00', 30, 15.00, 1.00, 11.50, 172.50, 'Nufringen', 'Cicenje stana \r\nDrugi kat plafon', '2025-10-10 04:52:46', '2025-10-10 04:52:46'),
+(245, 26, '2025-10-10', '07:00:00', '19:30:00', 30, 20.00, 1.00, 12.00, 240.00, 'Nufringen', 'Rigios konstr. Toni dnevna', '2025-10-10 18:15:06', '2025-10-10 18:15:06'),
+(246, 25, '2025-10-10', '07:00:00', '19:30:00', 30, 10.00, 1.00, 12.00, 120.00, 'Nufringen', 'Ciscenje baustele podrum', '2025-10-10 18:16:36', '2025-10-10 18:16:36'),
+(247, 20, '2025-10-10', '07:00:00', '18:00:00', 30, 15.00, 1.00, 10.50, 157.50, 'Nufringen', 'Profili moj stan', '2025-10-11 05:41:36', '2025-10-14 09:27:48'),
+(248, 20, '2025-10-11', '07:30:00', '18:30:00', 30, 15.00, 1.00, 10.50, 157.50, 'Nufringen', 'Profili wc soba moj stan', '2025-10-11 17:24:17', '2025-10-11 17:24:17'),
+(249, 26, '2025-10-11', '07:00:00', '19:30:00', 30, 20.00, 1.00, 12.00, 240.00, 'Nufringen', 'Postaljanje rigips panela i folije', '2025-10-12 09:10:33', '2025-10-12 09:13:41'),
+(250, 25, '2025-10-11', '07:00:00', '19:30:00', 30, 10.00, 1.00, 12.00, 120.00, 'Nufringen', 'Čiščenje pomoć pri postavljanje panela', '2025-10-12 09:16:18', '2025-10-12 09:16:18'),
+(251, 6, '2025-09-09', '12:00:00', '18:30:00', 30, 20.00, 1.00, 6.00, 120.00, 'Nufringen', 'Termin JC', '2025-10-12 10:02:10', '2025-10-12 10:02:10'),
+(252, 6, '2025-09-12', '10:00:00', '17:30:00', 30, 20.00, 1.00, 7.00, 140.00, 'Nufringen', '', '2025-10-12 10:19:01', '2025-10-12 10:19:01'),
+(253, 6, '2025-09-13', '07:00:00', '17:00:00', 30, 20.00, 1.00, 9.50, 190.00, 'Nufringen', '', '2025-10-12 10:20:06', '2025-10-12 10:20:06'),
+(254, 6, '2025-09-15', '07:00:00', '17:00:00', 30, 20.00, 1.00, 9.50, 190.00, 'Nufringen', '', '2025-10-12 10:20:57', '2025-10-12 10:20:57'),
+(255, 6, '2025-09-16', '07:00:00', '17:00:00', 30, 20.00, 1.00, 9.50, 190.00, 'Nufringen', '', '2025-10-12 10:21:57', '2025-10-12 10:21:57'),
+(256, 6, '2025-09-17', '07:00:00', '17:00:00', 30, 20.00, 1.00, 9.50, 190.00, 'Nufringen', '', '2025-10-12 10:23:06', '2025-10-12 10:23:06'),
+(257, 6, '2025-09-18', '07:00:00', '17:00:00', 30, 20.00, 1.00, 9.50, 190.00, 'Nufringen', '', '2025-10-12 10:24:10', '2025-10-12 10:24:10'),
+(258, 6, '2025-09-19', '07:00:00', '19:00:00', 30, 20.00, 1.00, 11.50, 230.00, 'Nufringen', '', '2025-10-12 10:25:09', '2025-10-12 10:25:09'),
+(259, 6, '2025-09-20', '07:00:00', '22:00:00', 30, 20.00, 1.00, 14.50, 290.00, 'Nufringen', '', '2025-10-12 10:25:47', '2025-10-12 10:25:47'),
+(260, 6, '2025-09-21', '08:00:00', '16:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', '', '2025-10-12 10:26:38', '2025-10-12 10:26:38'),
+(261, 6, '2025-09-22', '07:00:00', '20:00:00', 30, 20.00, 1.00, 12.50, 250.00, 'Nufringen', '', '2025-10-12 11:53:51', '2025-10-12 11:53:51'),
+(262, 6, '2025-09-23', '07:00:00', '22:00:00', 30, 20.00, 1.00, 14.50, 290.00, 'Nufringen', '', '2025-10-12 11:57:23', '2025-10-12 11:57:23'),
+(263, 6, '2025-09-24', '07:00:00', '22:00:00', 30, 20.00, 1.00, 14.50, 290.00, 'Nufringen', '', '2025-10-12 11:58:39', '2025-10-12 11:58:39'),
+(264, 6, '2025-09-25', '07:00:00', '22:00:00', 30, 20.00, 1.00, 14.50, 290.00, 'Nufringen', '', '2025-10-12 12:07:26', '2025-10-12 12:07:26'),
+(265, 6, '2025-09-26', '07:00:00', '22:00:00', 30, 20.00, 1.00, 14.50, 290.00, 'Nufringen', '', '2025-10-12 12:08:45', '2025-10-12 12:08:45'),
+(266, 6, '2025-09-27', '07:00:00', '22:00:00', 30, 20.00, 1.00, 14.50, 290.00, 'Nufringen', '', '2025-10-12 12:10:40', '2025-10-12 12:10:40'),
+(267, 6, '2025-10-02', '11:00:00', '20:00:00', 30, 20.00, 1.00, 8.50, 170.00, 'Nufringen', '', '2025-10-12 12:33:57', '2025-10-12 12:33:57'),
+(268, 6, '2025-10-03', '12:00:00', '20:00:00', 30, 20.00, 1.00, 7.50, 150.00, 'Nufringen', '', '2025-10-12 12:35:28', '2025-10-12 12:35:28'),
+(269, 6, '2025-10-04', '07:00:00', '21:00:00', 30, 20.00, 1.00, 13.50, 270.00, 'Nufringen', '', '2025-10-12 12:40:03', '2025-10-12 12:40:03'),
+(270, 6, '2025-10-05', '08:00:00', '19:00:00', 30, 20.00, 1.00, 10.50, 210.00, 'Nufringen', '', '2025-10-12 12:40:58', '2025-10-12 12:40:58'),
+(271, 6, '2025-10-06', '07:00:00', '21:00:00', 30, 20.00, 1.00, 13.50, 270.00, 'Nufringen', '', '2025-10-12 12:41:42', '2025-10-12 12:41:42'),
+(272, 6, '2025-10-07', '07:00:00', '21:00:00', 30, 20.00, 1.00, 13.50, 270.00, 'Nufringen', '', '2025-10-12 12:42:35', '2025-10-12 12:42:35'),
+(273, 6, '2025-10-08', '07:00:00', '21:00:00', 30, 20.00, 1.00, 13.50, 270.00, 'Nufringen', '', '2025-10-12 12:43:32', '2025-10-12 12:43:32'),
+(274, 6, '2025-10-10', '07:00:00', '19:00:00', 30, 20.00, 1.00, 11.50, 230.00, 'Nufringen', '', '2025-10-12 13:12:47', '2025-10-12 13:12:47'),
+(275, 6, '2025-10-11', '07:00:00', '19:30:00', 30, 20.00, 1.00, 12.00, 240.00, 'Nufringen', '', '2025-10-12 13:14:08', '2025-10-12 13:14:08'),
+(276, 23, '2025-08-25', '13:00:00', '18:30:00', 30, 20.00, 1.00, 5.00, 100.00, 'Dagersheim', '', '2025-10-12 15:04:15', '2025-10-12 15:04:15'),
+(277, 23, '2025-08-26', '12:30:00', '17:30:00', 30, 20.00, 1.00, 4.50, 90.00, 'Dagersheim', '', '2025-10-12 15:05:48', '2025-10-12 15:05:48'),
+(278, 23, '2025-08-28', '12:30:00', '19:00:00', 30, 20.00, 1.00, 6.00, 120.00, 'Dagersheim', '', '2025-10-12 15:07:19', '2025-10-12 15:07:19'),
+(279, 23, '2025-08-29', '12:30:00', '19:00:00', 30, 20.00, 1.00, 6.00, 120.00, 'Nufringen', '', '2025-10-12 15:08:43', '2025-10-12 15:08:43'),
+(280, 23, '2025-08-30', '11:00:00', '21:00:00', 30, 20.00, 1.00, 9.50, 190.00, 'Dagersheim', '', '2025-10-12 15:10:08', '2025-10-12 15:10:08'),
+(281, 23, '2025-09-01', '15:00:00', '17:30:00', 30, 20.00, 1.00, 2.00, 40.00, 'Dagersheim', '', '2025-10-12 15:11:08', '2025-10-12 15:11:08'),
+(282, 23, '2025-09-02', '12:00:00', '20:30:00', 30, 20.00, 1.00, 8.00, 160.00, 'Dagersheim', '', '2025-10-12 15:12:06', '2025-10-12 15:12:06'),
+(283, 23, '2025-09-04', '14:00:00', '18:30:00', 30, 20.00, 1.00, 4.00, 80.00, 'Dagersheim', '', '2025-10-12 15:13:21', '2025-10-12 15:13:21'),
+(284, 6, '2025-09-08', '13:00:00', '17:30:00', 30, 20.00, 1.00, 4.00, 80.00, 'Dagersheim', '', '2025-10-12 15:14:23', '2025-10-12 15:14:23'),
+(285, 23, '2025-09-09', '15:00:00', '17:30:00', 30, 20.00, 1.00, 2.00, 40.00, 'Nufringen', '', '2025-10-12 15:15:36', '2025-10-12 15:15:36'),
+(286, 23, '2025-09-10', '13:30:00', '17:00:00', 30, 20.00, 1.00, 3.00, 60.00, 'Nufringen', '', '2025-10-12 15:17:25', '2025-10-12 15:17:25'),
+(287, 23, '2025-09-11', '13:00:00', '17:30:00', 30, 20.00, 1.00, 4.00, 80.00, 'Dagersheim', '', '2025-10-12 15:18:22', '2025-10-12 15:18:22'),
+(288, 23, '2025-09-12', '14:00:00', '19:30:00', 30, 20.00, 1.00, 5.00, 100.00, 'Dagersheim', '', '2025-10-12 15:19:22', '2025-10-12 15:19:22'),
+(289, 23, '2025-09-13', '14:00:00', '20:30:00', 30, 20.00, 1.00, 6.00, 120.00, 'Dagersheim', '', '2025-10-12 15:20:40', '2025-10-12 15:20:40'),
+(290, 23, '2025-09-17', '13:00:00', '17:30:00', 30, 20.00, 1.00, 4.00, 80.00, 'Nufringen', '', '2025-10-12 15:21:39', '2025-10-12 15:21:39'),
+(291, 23, '2025-09-18', '07:00:00', '17:00:00', 30, 20.00, 1.00, 9.50, 190.00, 'Nufringen', '', '2025-10-12 15:23:42', '2025-10-12 15:23:42'),
+(292, 23, '2025-09-19', '07:00:00', '19:30:00', 30, 20.00, 1.00, 12.00, 240.00, 'Nufringen', '', '2025-10-12 15:24:56', '2025-10-12 15:24:56'),
+(293, 23, '2025-09-20', '09:00:00', '19:30:00', 30, 20.00, 1.00, 10.00, 200.00, 'Dagersheim', '', '2025-10-12 15:26:23', '2025-10-12 15:26:23'),
+(294, 23, '2025-09-21', '07:00:00', '16:30:00', 30, 20.00, 1.00, 9.00, 180.00, 'Nufringen', '', '2025-10-12 15:28:30', '2025-10-12 15:28:30'),
+(295, 23, '2025-09-22', '07:00:00', '20:00:00', 30, 20.00, 1.00, 12.50, 250.00, 'Nufringen', '', '2025-10-12 15:29:27', '2025-10-12 15:29:27'),
+(296, 23, '2025-09-23', '08:00:00', '18:30:00', 30, 20.00, 1.00, 10.00, 200.00, 'Nufringen', '', '2025-10-12 15:30:14', '2025-10-12 15:30:14'),
+(297, 23, '2025-09-24', '07:00:00', '20:00:00', 30, 20.00, 1.00, 12.50, 250.00, 'Nufringen', '', '2025-10-12 15:31:15', '2025-10-12 15:31:15'),
+(298, 23, '2025-09-25', '07:00:00', '18:00:00', 30, 20.00, 1.00, 10.50, 210.00, 'Nufringen', '', '2025-10-12 15:32:14', '2025-10-12 15:32:14'),
+(299, 23, '2025-09-26', '07:00:00', '20:30:00', 30, 20.00, 1.00, 13.00, 260.00, 'Nufringen', '', '2025-10-12 15:33:15', '2025-10-12 15:33:15'),
+(300, 23, '2025-09-27', '08:00:00', '22:00:00', 30, 20.00, 1.00, 13.50, 270.00, 'Nufringen', '', '2025-10-12 15:34:32', '2025-10-12 15:34:32'),
+(301, 23, '2025-09-29', '12:30:00', '20:00:00', 30, 20.00, 1.00, 7.00, 140.00, 'Nufringen', '', '2025-10-12 15:35:46', '2025-10-12 15:35:46'),
+(302, 23, '2025-09-30', '12:00:00', '20:30:00', 30, 20.00, 1.00, 8.00, 160.00, 'Nufringen', '', '2025-10-12 15:37:03', '2025-10-12 15:37:03'),
+(303, 23, '2025-10-01', '13:00:00', '19:30:00', 30, 20.00, 1.00, 6.00, 120.00, 'Nufringen', '', '2025-10-12 15:37:55', '2025-10-12 15:37:55');
+INSERT INTO `work_time` (`id`, `user_id`, `date`, `start_time`, `end_time`, `break_minutes`, `hourly_rate`, `coefficient`, `total_hours`, `earnings`, `description`, `notes`, `created_at`, `updated_at`) VALUES
+(304, 23, '2025-10-02', '13:00:00', '20:00:00', 30, 20.00, 1.00, 6.50, 130.00, 'Nufringen', '', '2025-10-12 15:43:05', '2025-10-12 15:43:05'),
+(305, 23, '2025-10-03', '08:00:00', '20:00:00', 30, 20.00, 1.00, 11.50, 230.00, 'Nufringen', '', '2025-10-12 15:44:00', '2025-10-12 15:44:00'),
+(306, 23, '2025-10-04', '13:00:00', '20:00:00', 30, 20.00, 1.00, 6.50, 130.00, 'Nufringen', '', '2025-10-12 15:45:11', '2025-10-12 15:45:11'),
+(307, 23, '2025-10-05', '08:00:00', '19:30:00', 30, 20.00, 1.00, 11.00, 220.00, 'Nufringen', '', '2025-10-12 15:46:08', '2025-10-12 15:46:08'),
+(308, 23, '2025-10-06', '13:00:00', '18:00:00', 30, 20.00, 1.00, 4.50, 90.00, 'Nufringen', '', '2025-10-12 15:46:56', '2025-10-12 15:46:56'),
+(309, 23, '2025-10-07', '13:30:00', '20:30:00', 30, 20.00, 1.00, 6.50, 130.00, 'Nufringen', '', '2025-10-12 15:47:51', '2025-10-12 15:47:51'),
+(310, 23, '2025-10-08', '14:00:00', '20:00:00', 30, 20.00, 1.00, 5.50, 110.00, 'Nufringen', '', '2025-10-12 15:50:47', '2025-10-12 15:50:47'),
+(311, 23, '2025-10-09', '14:00:00', '19:00:00', 30, 20.00, 1.00, 4.50, 90.00, 'Nufringen', '', '2025-10-12 15:51:49', '2025-10-12 15:51:49'),
+(312, 23, '2025-10-10', '14:00:00', '19:00:00', 30, 20.00, 1.00, 4.50, 90.00, 'Nufringen', '', '2025-10-12 15:52:56', '2025-10-12 15:52:56'),
+(313, 23, '2025-10-11', '12:00:00', '19:30:00', 30, 20.00, 1.00, 7.00, 140.00, 'Dagersheim', '', '2025-10-12 15:53:38', '2025-10-12 15:59:55'),
+(314, 28, '2025-09-29', '11:00:00', '15:30:00', 30, 15.00, 1.00, 4.00, 60.00, 'Nufringen', '', '2025-10-12 16:18:32', '2025-10-12 16:18:32'),
+(315, 28, '2025-09-30', '11:00:00', '14:30:00', 30, 15.00, 1.00, 3.00, 45.00, 'Nufringen', '', '2025-10-12 16:24:43', '2025-10-12 16:24:43'),
+(316, 28, '2025-10-01', '08:30:00', '19:00:00', 30, 15.00, 1.00, 10.00, 150.00, 'Nufringen', '', '2025-10-12 16:25:28', '2025-10-12 16:27:36'),
+(317, 28, '2025-10-02', '09:00:00', '12:30:00', 30, 15.00, 1.00, 3.00, 45.00, 'Nufringen', '', '2025-10-12 16:26:21', '2025-10-12 16:26:21'),
+(318, 31, '2025-08-01', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Waldenbuch', '', '2025-10-12 23:23:04', '2025-10-12 23:23:04'),
+(319, 31, '2025-08-02', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Waldenbuch', '', '2025-10-12 23:24:13', '2025-10-12 23:24:13'),
+(320, 31, '2025-08-03', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'waldenbuch', '', '2025-10-12 23:27:43', '2025-10-12 23:46:08'),
+(321, 31, '2025-09-01', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Waldenbuch', '', '2025-10-12 23:29:03', '2025-10-12 23:29:03'),
+(322, 31, '2025-09-02', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Waldenbuch', '', '2025-10-12 23:29:50', '2025-10-12 23:29:50'),
+(323, 31, '2025-09-04', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Waldenbuch', '', '2025-10-12 23:40:24', '2025-10-12 23:40:24'),
+(324, 31, '2025-09-05', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Nufringen', '', '2025-10-12 23:43:41', '2025-10-12 23:43:41'),
+(325, 31, '2025-09-06', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Waldenbuch', '', '2025-10-12 23:47:12', '2025-10-12 23:47:12'),
+(326, 31, '2025-09-07', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Nufringen', '', '2025-10-12 23:53:12', '2025-10-12 23:53:12'),
+(327, 31, '2025-09-08', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Nufringen', '', '2025-10-12 23:54:40', '2025-10-12 23:54:40'),
+(328, 31, '2025-09-09', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Nufringen', '', '2025-10-13 00:11:17', '2025-10-13 00:11:17'),
+(329, 31, '2025-09-10', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Nufringen', '', '2025-10-13 00:11:45', '2025-10-13 00:11:45'),
+(330, 31, '2025-09-11', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Nufringen', '', '2025-10-13 00:12:02', '2025-10-13 00:12:02'),
+(331, 31, '2025-09-12', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Nufringen', '', '2025-10-13 00:25:37', '2025-10-13 00:25:37'),
+(332, 31, '2025-09-13', '00:00:00', '11:30:00', 30, 10.00, 1.00, 11.00, 110.00, 'Nufringen', '', '2025-10-13 00:26:29', '2025-10-14 09:25:14'),
+(333, 31, '2025-09-14', '00:00:00', '00:30:00', 30, 10.00, 1.00, 0.00, 0.00, 'Nufringen', '', '2025-10-13 00:26:46', '2025-10-14 06:39:23'),
+(334, 31, '2025-09-15', '00:00:00', '00:30:00', 30, 10.00, 1.00, 0.00, 0.00, 'Nufringen', '', '2025-10-13 00:29:02', '2025-10-14 06:38:20'),
+(335, 31, '2025-09-16', '00:00:00', '23:30:00', 30, 10.00, 1.00, 23.00, 230.00, 'Nufringen', '', '2025-10-13 00:29:19', '2025-10-14 09:22:02'),
+(336, 31, '2025-09-17', '07:00:00', '08:30:00', 30, 10.00, 1.00, 1.00, 10.00, 'Nufringen', '', '2025-10-13 00:30:32', '2025-10-13 00:30:32'),
+(337, 6, '2025-10-13', '07:00:00', '17:00:00', 30, 20.00, 1.00, 9.50, 190.00, 'Nufringen', '', '2025-10-13 05:05:23', '2025-10-13 05:05:23'),
+(338, 26, '2025-10-13', '07:00:00', '19:00:00', 30, 20.00, 1.00, 11.50, 230.00, 'Nufringen', '', '2025-10-13 05:05:42', '2025-10-13 20:50:29'),
+(339, 25, '2025-10-13', '07:00:00', '19:00:00', 30, 10.00, 1.00, 11.50, 115.00, 'Nufringen', '', '2025-10-13 05:05:58', '2025-10-13 20:49:41'),
+(340, 22, '2025-10-13', '07:00:00', '18:59:00', 30, 10.00, 1.00, 11.48, 114.83, 'Nufringen', '', '2025-10-13 06:10:22', '2025-10-13 06:10:22'),
+(341, 20, '2025-10-13', '07:00:00', '12:00:00', 30, 15.00, 1.00, 4.50, 67.50, '', '', '2025-10-13 07:12:48', '2025-10-13 07:12:48'),
+(342, 26, '2025-10-14', '07:00:00', '19:00:00', 30, 20.00, 1.00, 11.50, 230.00, 'Nufringen', '', '2025-10-14 18:51:00', '2025-10-14 18:51:00'),
+(343, 25, '2025-10-14', '07:00:00', '19:00:00', 30, 10.00, 1.00, 11.50, 115.00, 'Nufringen', '', '2025-10-14 18:51:30', '2025-10-14 18:51:30'),
+(344, 6, '2025-10-14', '07:00:00', '19:00:00', 30, 20.00, 1.00, 11.50, 230.00, 'Nufringen', '', '2025-10-14 18:51:54', '2025-10-14 18:51:54'),
+(345, 20, '2025-10-14', '08:00:00', '19:00:00', 30, 15.00, 1.00, 10.50, 157.50, 'Nufringen', 'Internet kabal', '2025-10-14 18:52:55', '2025-10-14 18:52:55'),
+(346, 26, '2025-10-15', '07:00:00', '19:00:00', 30, 20.00, 1.00, 11.50, 230.00, 'Nufringen', '', '2025-10-16 05:12:52', '2025-10-16 05:19:57'),
+(347, 25, '2025-10-15', '07:00:00', '19:00:00', 30, 10.00, 1.00, 11.50, 115.00, 'Nufringen', '', '2025-10-16 05:13:11', '2025-10-16 05:18:55'),
+(348, 6, '2025-10-15', '07:00:00', '19:00:00', 30, 20.00, 1.00, 11.50, 230.00, 'Nufringen', '', '2025-10-16 05:13:40', '2025-10-16 05:18:31'),
+(349, 23, '2025-10-15', '14:30:00', '19:00:00', 30, 20.00, 1.00, 4.00, 80.00, 'Dagersheim', '', '2025-10-16 05:14:39', '2025-10-16 05:20:20'),
+(350, 20, '2025-10-15', '07:30:00', '17:00:00', 30, 15.00, 1.00, 9.00, 135.00, 'Nufringen', '', '2025-10-16 05:15:31', '2025-10-16 05:19:19'),
+(351, 31, '2025-10-15', '07:00:00', '19:00:00', 30, 10.00, 1.00, 11.50, 115.00, 'Nufringen', '', '2025-10-16 05:21:53', '2025-10-16 05:22:24'),
+(352, 20, '2025-10-16', '09:00:00', '19:00:00', 30, 15.00, 1.00, 9.50, 142.50, 'Nufringen', 'Profili platte vuna', '2025-10-16 16:20:46', '2025-10-16 16:20:46'),
+(353, 25, '2025-10-16', '07:00:00', '17:00:00', 30, 10.00, 1.00, 9.50, 95.00, 'Nufringen', '', '2025-10-16 20:26:10', '2025-10-16 20:26:10'),
+(354, 6, '2025-10-16', '07:00:00', '17:00:00', 30, 20.00, 1.00, 9.50, 190.00, 'Nufringen', '', '2025-10-16 20:27:17', '2025-10-16 20:27:17'),
+(355, 26, '2025-10-16', '07:00:00', '17:00:00', 30, 20.00, 1.00, 9.50, 190.00, 'Nufringen', '', '2025-10-16 20:27:27', '2025-10-16 20:27:27'),
+(356, 31, '2025-10-16', '07:00:00', '17:00:00', 30, 10.00, 1.00, 9.50, 95.00, 'Nufringen', '', '2025-10-16 20:27:52', '2025-10-16 20:27:52'),
+(357, 23, '2025-10-16', '14:00:00', '18:00:00', 30, 20.00, 1.00, 3.50, 70.00, 'Nufringen', '', '2025-10-16 20:29:12', '2025-10-16 20:29:12'),
+(358, 20, '2025-10-17', '07:00:00', '16:30:00', 30, 15.00, 1.00, 9.00, 135.00, 'Nufringen', 'Platte \r\nRavnanje zida iza imenjaka', '2025-10-17 14:35:02', '2025-10-17 14:35:02'),
+(359, 20, '2025-10-18', '07:00:00', '13:00:00', 0, 15.00, 1.00, 6.00, 90.00, 'Nufringen', '', '2025-10-21 05:03:01', '2025-10-21 05:03:01'),
+(360, 20, '2025-10-20', '07:00:00', '19:00:00', 30, 15.00, 1.00, 11.50, 172.50, 'Nufringen', '', '2025-10-21 05:04:00', '2025-10-21 05:04:00'),
+(361, 20, '2025-10-21', '07:00:00', '18:45:00', 30, 15.00, 1.00, 11.25, 168.75, 'Nufringen', 'Krecenje pomaganje', '2025-10-22 10:51:04', '2025-10-22 10:51:04'),
+(362, 20, '2025-10-22', '07:00:00', '19:00:00', 30, 15.00, 1.00, 11.50, 172.50, 'Nufringen', 'Krecenje', '2025-10-24 05:29:15', '2025-10-24 05:29:15'),
+(363, 20, '2025-10-23', '07:00:00', '18:30:00', 30, 15.00, 1.00, 11.00, 165.00, 'Nufringen', 'Plocice', '2025-10-24 05:29:44', '2025-10-24 05:29:44'),
+(364, 32, '2025-10-21', '07:00:00', '18:30:00', 30, 18.00, 1.00, 11.00, 198.00, 'Nufringen', 'Rigips', '2025-10-24 06:00:36', '2025-10-24 06:00:36'),
+(365, 32, '2025-10-22', '07:00:00', '19:30:00', 30, 18.00, 1.00, 12.00, 216.00, 'Nufringen', 'Rigips', '2025-10-24 06:01:05', '2025-10-24 06:01:05'),
+(366, 32, '2025-10-23', '07:00:00', '18:30:00', 30, 18.00, 1.00, 11.00, 198.00, 'Nufringen', 'Rigips', '2025-10-24 06:01:54', '2025-10-24 06:01:54'),
+(367, 32, '2025-10-24', '07:00:00', '18:00:00', 30, 18.00, 1.00, 10.50, 189.00, 'Nufringen', 'Puz', '2025-10-24 16:40:15', '2025-10-24 16:40:15'),
+(368, 23, '2025-10-17', '13:00:00', '18:00:00', 30, 20.00, 1.00, 4.50, 90.00, 'Nufringen', '', '2025-10-25 11:47:25', '2025-10-25 11:47:25'),
+(369, 32, '2025-10-25', '07:00:00', '15:30:00', 30, 18.00, 1.00, 8.00, 144.00, 'Nufringen', 'Regips', '2025-10-26 12:01:06', '2025-10-26 12:01:06'),
+(370, 20, '2025-10-24', '07:00:00', '18:00:00', 30, 15.00, 1.00, 10.50, 157.50, 'Nufringen', '', '2025-10-27 15:36:46', '2025-10-27 15:36:46'),
+(371, 20, '2025-10-25', '07:00:00', '15:30:00', 30, 15.00, 1.00, 8.00, 120.00, 'Nufringen', '', '2025-10-27 15:37:24', '2025-10-27 15:37:24'),
+(372, 20, '2025-10-27', '07:00:00', '16:30:00', 30, 15.00, 1.00, 9.00, 135.00, 'Nufringen', '', '2025-10-27 15:38:02', '2025-10-27 15:38:02'),
+(373, 32, '2025-10-27', '07:00:00', '18:00:00', 30, 18.00, 1.00, 10.50, 189.00, 'Nufringen', 'Puz', '2025-10-27 20:28:11', '2025-10-27 20:28:11'),
+(374, 20, '2025-10-28', '07:00:00', '16:00:00', 30, 15.00, 1.00, 8.50, 127.50, 'Nufringen', 'Coklovi', '2025-10-29 06:50:17', '2025-10-29 06:50:17');
+
+--
+-- Indizes der exportierten Tabellen
+--
+
+--
+-- Indizes für die Tabelle `settings`
+--
+ALTER TABLE `settings`
+  ADD PRIMARY KEY (`setting_key`);
+
+--
+-- Indizes für die Tabelle `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `phone` (`phone`),
+  ADD KEY `fk_manager_id` (`manager_id`),
+  ADD KEY `idx_users_email` (`email`),
+  ADD KEY `idx_users_phone` (`phone`);
+
+--
+-- Indizes für die Tabelle `work_time`
+--
+ALTER TABLE `work_time`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_work_time_user_date` (`user_id`,`date`);
+
+--
+-- AUTO_INCREMENT für exportierte Tabellen
+--
+
+--
+-- AUTO_INCREMENT für Tabelle `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+
+--
+-- AUTO_INCREMENT für Tabelle `work_time`
+--
+ALTER TABLE `work_time`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=375;
+
+--
+-- Constraints der exportierten Tabellen
+--
+
+--
+-- Constraints der Tabelle `users`
+--
+ALTER TABLE `users`
+  ADD CONSTRAINT `fk_manager_id` FOREIGN KEY (`manager_id`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Constraints der Tabelle `work_time`
+--
+ALTER TABLE `work_time`
+  ADD CONSTRAINT `fk_work_time_user_id` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

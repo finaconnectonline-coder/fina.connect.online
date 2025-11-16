@@ -1,0 +1,204 @@
+{% extends "portal_layout.html" %}
+
+{% block title %}Postavke Klijenta: {{ client.name }}{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Postavke Klijenta: <span class="text-muted">{{ client.name }}</span></h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="/admin" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Povratak na Admin Dashboard
+        </a>
+    </div>
+</div>
+
+{% if status_message %}
+<div class="alert alert-{{ 'success' if status_message_class == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+    {{ status_message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endif %}
+
+<form action="/admin/settings/{{ client.id }}" method="POST" enctype="multipart/form-data">
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <ul class="nav nav-tabs card-header-tabs" id="settingsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="company-tab" data-bs-toggle="tab" data-bs-target="#company-pane" type="button" role="tab">
+                        <i class="bi bi-building"></i> Podaci o Tvrtki
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="branding-tab" data-bs-toggle="tab" data-bs-target="#branding-pane" type="button" role="tab">
+                        <i class="bi bi-palette-fill"></i> Brendiranje i Računi
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="modules-tab" data-bs-toggle="tab" data-bs-target="#modules-pane" type="button" role="tab">
+                        <i class="bi bi-toggles"></i> Moduli
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="payment-tab" data-bs-toggle="tab" data-bs-target="#payment-pane" type="button" role="tab">
+                        <i class="bi bi-credit-card"></i> Plaćanje
+                    </button>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="card-body p-4">
+            <div class="tab-content" id="settingsTabsContent">
+                
+                <div class="tab-pane fade show active" id="company-pane" role="tabpanel" aria-labelledby="company-tab" tabindex="0">
+                    <h5 class="mb-3">Osnovni podaci tvrtke (Klijenta)</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="company_name" class="form-label">Naziv Tvrtke</label>
+                            <input type="text" class="form-control" id="company_name" name="company_name" value="{{ settings.company_name or '' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="company_oib" class="form-label">OIB</label>
+                            <input type="text" class="form-control" id="company_oib" name="company_oib" value="{{ settings.company_oib or '' }}" minlength="11" maxlength="11">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label for="company_address" class="form-label">Adresa</label>
+                            <input type="text" class="form-control" id="company_address" name="company_address" value="{{ settings.company_address or '' }}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="company_city" class="form-label">Grad i Poštanski Broj</label>
+                            <input type="text" class="form-control" id="company_city" name="company_city" value="{{ settings.company_city or '' }}">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label for="company_iban" class="form-label">IBAN</label>
+                            <input type="text" class="form-control" id="company_iban" name="company_iban" value="{{ settings.company_iban or '' }}">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="company_swift" class="form-label">SWIFT/BIC Banke</label>
+                            <input type="text" class="form-control" id="company_swift" name="company_swift" value="{{ settings.company_swift or '' }}">
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="is_in_pdv" name="is_in_pdv" {% if settings.is_in_pdv %}checked{% endif %}>
+                                <label class="form-check-label" for="is_in_pdv">Tvrtka je u sustavu PDV-a</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="default_pdv_rate" class="form-label">Zadana stopa PDV-a (%)</label>
+                            <input type="number" class="form-control" id="default_pdv_rate" name="default_pdv_rate" value="{{ settings.default_pdv_rate or 25.0 }}" step="0.01">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-pane fade" id="branding-pane" role="tabpanel" aria-labelledby="branding-tab" tabindex="0">
+                    <h5 class="mb-3">Brendiranje i Izgled Računa</h5>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="logo_upload" class="form-label">Logo Tvrtke (PNG, JPG, GIF | Max 1MB)</label>
+                                <input class="form-control" type="file" id="logo_upload" name="logo_upload">
+                            </div>
+                            {% if settings.logo_image %}
+                            <div class="mb-3 p-3 border rounded bg-light">
+                                <label class="form-label small text-muted">Trenutni logo:</label><br>
+                                <img src="data:{{ settings.logo_mime_type }};base64,{{ settings.logo_image | b64encode }}" style="max-height: 80px; max-width: 100%;">
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="remove_logo" name="remove_logo">
+                                    <label class="form-check-label text-danger" for="remove_logo">Obriši trenutni logo</label>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="invoice_template" class="form-label">Predložak Računa <span class="text-danger">*</span></label>
+                                <select class="form-select" id="invoice_template" name="invoice_template" required>
+                                    <option value="default_template.html" selected>Zadani (Standard)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="invoice_language" class="form-label">Jezik Računa <span class="text-danger">*</span></label>
+                                <select class="form-select" id="invoice_language" name="invoice_language" required>
+                                    <option value="hr" {% if not settings.invoice_language or settings.invoice_language == 'hr' %}selected{% endif %}>Hrvatski</option>
+                                    <option value="en" {% if settings.invoice_language == 'en' %}selected{% endif %}>Engleski</option>
+                                    <option value="de" {% if settings.invoice_language == 'de' %}selected{% endif %}>Njemački</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="invoice_currency" class="form-label">Valuta <span class="text-danger">*</span></label>
+                                <select class="form-select" id="invoice_currency" name="invoice_currency" required>
+                                    <option value="EUR" selected>EUR (€)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <h5 class="mb-3">Numeriranje Računa</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="invoice_number_format" class="form-label">Format Broja Računa</label>
+                            <input type="text" class="form-control" id="invoice_number_format" name="invoice_number_format" value="{{ settings.invoice_number_format or '{YYYY}-{MM}-{NNNN}' }}" required>
+                            <div class="form-text">
+                                Koristi: <code>{YYYY}</code> (godina), <code>{MM}</code> (mjesec), <code>{NNNN}</code> (brojač)
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="invoice_next_number" class="form-label">Idući Broj Računa (Brojač)</label>
+                            <input type="number" class="form-control" id="invoice_next_number" name="invoice_next_number" value="{{ settings.invoice_next_number or 1 }}" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-pane fade" id="modules-pane" role="tabpanel" aria-labelledby="modules-tab" tabindex="0">
+                    <h5 class="mb-3">Aktivacija Modula</h5>
+                    <p class="text-muted">Odaberite koje module klijent može koristiti.</p>
+                    <div class="list-group">
+                        <label class="list-group-item">
+                            <input class="form-check-input me-1" type="checkbox" name="module_hours_enabled" {% if settings.module_hours_enabled %}checked{% endif %}>
+                            Modul "Evidencija Sati"
+                        </label>
+                        <label class="list-group-item">
+                            <input class="form-check-input me-1" type="checkbox" name="module_projects_enabled" {% if settings.module_projects_enabled %}checked{% endif %}>
+                            Modul "Projekti"
+                        </label>
+                        <label class="list-group-item">
+                            <input class="form-check-input me-1" type="checkbox" name="module_warehouse_enabled" {% if settings.module_warehouse_enabled %}checked{% endif %}>
+                            Modul "Skladište" (Artikli)
+                        </label>
+                        <label class="list-group-item">
+                            <input class="form-check-input me-1" type="checkbox" name="module_recurring_enabled" {% if settings.module_recurring_enabled %}checked{% endif %}>
+                            Modul "Ponavljajući Računi"
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="tab-pane fade" id="payment-pane" role="tabpanel" aria-labelledby="payment-tab" tabindex="0">
+                    <h5 class="mb-3">Postavke Plaćanja</h5>
+                    <div class="list-group">
+                        <label class="list-group-item">
+                            <input class="form-check-input me-1" type="checkbox" name="module_qr_code_enabled" {% if settings.module_qr_code_enabled %}checked{% endif %}>
+                            Prikaži 2D Barkod (QR Kod) na računima za lakše plaćanje
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card-footer text-end p-3">
+            <a href="/admin" class="btn btn-secondary">Odustani</a>
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-save"></i> Spremi Postavke
+            </button>
+        </div>
+    </div>
+</form>
+
+{% endblock %}

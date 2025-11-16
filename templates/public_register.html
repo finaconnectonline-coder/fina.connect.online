@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Registracija - FinaConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(135deg, #e0f7fa 0%, #a7c0d8 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .reg-card { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 500px; width: 100%; }
+        .reg-header { background: #0d6efd; color: white; padding: 25px; border-radius: 15px 15px 0 0; text-align: center; }
+        .form-control { border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="reg-card">
+        <div class="reg-header">
+            <h3 class="mb-1"><i class="fas fa-user-plus me-2"></i>Besplatna Registracija</h3>
+            <p class="mb-0 opacity-75">Započnite slanje e-Računa odmah.</p>
+        </div>
+        <div class="card-body p-4 bg-white">
+            {% if error %}
+            <div class="alert alert-danger d-flex align-items-center" role="alert">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <div>{{ error }}</div>
+            </div>
+            {% endif %}
+
+            <form action="/register" method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Puni Naziv Tvrtke</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">OIB</label>
+                        <input type="text" name="oib" class="form-control" required maxlength="11" pattern="\d{11}">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        <i class="fas fa-check-circle me-2"></i> Registracija
+                    </button>
+                    <a href="/client/login" class="btn btn-link text-muted">Već imate ključ? Prijavite se</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

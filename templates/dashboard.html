@@ -1,0 +1,130 @@
+{% extends "portal_layout.html" %}
+
+{% block title %}{{ _('Admin Dashboard') }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">{{ _('Glavni Dashboard') }}</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+         <a href="/setup/git/" class="btn btn-warning" style="margin-right: 10px;">
+             <i class="fa fa-cogs"></i> GIT Postavke
+        </a>
+        <a href="/register" target="_blank" class="btn btn-sm btn-outline-success d-flex align-items-center">
+            <i class="bi bi-person-plus-fill me-2"></i>
+            {{ _('Nova Javna Registracija') }}
+        </a>
+    </div>
+</div>
+
+<h2 class="h4 mt-4">{{ _('Pregled Klijenata') }}</h2>
+<div class="table-responsive">
+    <table class="table table-striped table-sm">
+        <thead>
+            <tr>
+                <th scope="col">{{ _('Naziv Tvrtke') }}</th>
+                <th scope="col">{{ _('OIB') }}</th>
+                <th scope="col">{{ _('Email') }}</th>
+                <th scope="col">{{ _('Status') }}</th>
+                <th scope="col">{{ _('Akcije') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for client in clients %}
+            <tr>
+                <td>{{ client.name }}</td>
+                <td>{{ client.oib }}</td>
+                <td>{{ client.email }}</td>
+                <td>
+                    {% if client.is_active %}
+                        <span class="badge bg-success">{{ _('Aktivan') }}</span>
+                    {% else %}
+                        <span class="badge bg-danger">{{ _('Neaktivan') }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <a href="/admin/settings/{{ client.id }}" class="btn btn-outline-secondary" title="{{ _('Uredi postavke klijenta') }}">
+                            <i class="bi bi-sliders"></i> {{ _('Postavke') }}
+                        </a>
+                        <a href="/admin/client/{{ client.id }}/invoices" class="btn btn-outline-info" title="{{ _('Vidi račune klijenta') }}">
+                            <i class="bi bi-files"></i> {{ _('Računi') }}
+                        </a>
+                        <form action="/admin/reset-key" method="POST" class="d-inline" onsubmit="return confirm('{{ _('Jeste li sigurni da želite generirati NOVI ključ za ovog klijenta? Stari će prestati raditi.') }}');">
+                            <input type="hidden" name="client_id" value="{{ client.id }}">
+                            <button type="submit" class="btn btn-outline-warning" title="{{ _('Resetiraj API Ključ') }}">
+                                <i class="bi bi-key-fill"></i> {{ _('Resetiraj Ključ') }}
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+<div class="modal fade" id="apiKeyModal" tabindex="-1" aria-labelledby="apiKeyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="apiKeyModalLabel">{{ _('Novi API Ključ Generiran!') }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>{{ _('Novi ključ za klijenta') }} <strong id="modalClientName"></strong> {{ _('je generiran.') }}</p>
+                <p class="text-danger">{{ _('Molimo, kopirajte ovaj ključ sada. Nakon što zatvorite ovaj prozor, više ga nećete moći vidjeti!') }}</p>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="modalApiKey" readonly>
+                    <button class="btn btn-outline-secondary" type="button" id="copyKeyBtn">
+                        <i class="bi bi-clipboard"></i> {{ _('Kopiraj') }}
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _('Zatvori') }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+{% block scripts_extra %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Provjeri URL za parametre
+        const urlParams = new URLSearchParams(window.location.search);
+        const newKey = urlParams.get('new_key');
+        const clientName = urlParams.get('client_name');
+        
+        const copyBtn = document.getElementById('copyKeyBtn');
+        const keyInput = document.getElementById('modalApiKey');
+
+        if (newKey && clientName) {
+            // Pronađi modal i elemente
+            const apiKeyModal = new bootstrap.Modal(document.getElementById('apiKeyModal'));
+            document.getElementById('modalClientName').textContent = clientName;
+            keyInput.value = newKey;
+            
+            // Pokaži modal
+            apiKeyModal.show();
+            
+            // Očisti URL da se modal ne prikaže ponovno na refresh
+            window.history.replaceState({}, document.title, "/admin");
+        }
+
+        // Funkcija za kopiranje ključa
+        if (copyBtn) {
+            copyBtn.addEventListener('click', function() {
+                keyInput.select();
+                document.execCommand('copy');
+                copyBtn.innerHTML = '<i class="bi bi-check-lg"></i> {{ _('Kopirano!') }}';
+                setTimeout(() => {
+                    copyBtn.innerHTML = '<i class="bi bi-clipboard"></i> {{ _('Kopiraj') }}';
+                }, 2000);
+            });
+        }
+    });
+</script>
+{% endblock %}

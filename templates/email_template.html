@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dobrodošli u FinaConnect</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; }
+        .container { width: 90%; max-width: 600px; margin: 20px auto; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+        .header { background: #0d6efd; color: white; padding: 25px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; }
+        .content { padding: 30px; }
+        .content p { margin-bottom: 20px; }
+        .api-key { background: #f4f4f4; border: 1px dashed #ccc; padding: 15px; font-family: "Courier New", Courier, monospace; font-size: 16px; font-weight: bold; text-align: center; border-radius: 5px; }
+        .button { display: inline-block; background: #28a745; color: #ffffff; padding: 12px 25px; border-radius: 5px; text-decoration: none; font-weight: bold; }
+        .footer { background: #f9f9f9; color: #777; padding: 20px; text-align: center; font-size: 12px; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Dobrodošli u FinaConnect!</h1>
+        </div>
+        <div class="content">
+            <p>Poštovani/a,</p>
+            <p>Uspješno ste registrirali svoju tvrtku ({{ name }}, OIB: {{ oib }}) na FinaConnect servis.</p>
+            <p>Vaš API ključ za prijavu i testiranje sustava je:</p>
+            
+            <div class="api-key">{{ api_key }}</div>
+            
+            <p style="margin-top: 25px;">Molimo, spremite ovaj ključ na sigurno mjesto. Trebat će vam za prijavu u klijentski portal i za sve API pozive.</p>
+            
+            <p>Za početak, prijavite se na svoj portal:</p>
+            <p style="text-align: center;">
+                <a href="{{ login_url }}" class="button">Prijavi se na Portal</a>
+            </p>
+        </div>
+        <div class="footer">
+            &copy; 2025 FinaConnect. Sva prava pridržana.
+        </div>
+    </div>
+</body>
+</html>

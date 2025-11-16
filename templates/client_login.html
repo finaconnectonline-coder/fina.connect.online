@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prijava - FinaConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); height: 100vh; display: flex; align-items: center; justify-content: center; font-family: 'Segoe UI', sans-serif; }
+        .login-card { border: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; max-width: 450px; width: 100%; }
+        .login-header { background: #0d6efd; color: white; padding: 30px 20px; text-align: center; }
+        .login-body { padding: 40px 30px; background: white; }
+        .form-control { border-radius: 10px; padding: 12px; font-size: 16px; border: 2px solid #eee; }
+        .form-control:focus { border-color: #0d6efd; box-shadow: none; }
+        .btn-login { border-radius: 10px; padding: 12px; font-size: 18px; font-weight: bold; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-header">
+            <h2><i class="fas fa-paper-plane me-2"></i>FinaConnect</h2>
+            <p class="mb-0 opacity-75">Klijentski Pristup</p>
+        </div>
+        <div class="login-body">
+            {% if error %}
+            <div class="alert alert-danger d-flex align-items-center" role="alert">
+                <i class="fas fa-exclamation-circle me-2"></i>
+                <div>{{ error }}</div>
+            </div>
+            {% endif %}
+
+            <form action="/client/login" method="POST">
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-secondary">OIB Tvrtke</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="fas fa-id-card text-muted"></i></span>
+                        <input type="text" name="oib" class="form-control" placeholder="Unesite 11 znamenki" required maxlength="11" pattern="\d{11}">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-secondary">API Ključ (Lozinka)</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="fas fa-key text-muted"></i></span>
+                        <input type="password" name="api_key" class="form-control" placeholder="Vaš tajni ključ" required>
+                    </div>
+                    <div class="form-text mt-2">Ključ ste dobili e-mailom prilikom registracije.</div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-login">
+                    Prijavi se <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="text-muted">Nemate račun? 
+                    <a href="/register" class="fw-bold">Registrirajte se</a>
+                </p>
+            </div>
+            </div>
+    </div>
+</body>
+</html>

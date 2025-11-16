@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINA Monitor - eRačuni</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar-brand { font-weight: bold; color: #0d6efd !important; }
+        .card { border: none; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); border-radius: 0.5rem; }
+        .monitor-header { background: linear-gradient(45deg, #0b5ed7, #0dcaf0); color: white; padding: 2rem 0; margin-bottom: 2rem; }
+        .nav-tabs .nav-link.active { font-weight: bold; border-bottom: 3px solid #0d6efd; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/admin"><i class="fas fa-shield-alt me-2"></i>Admin Portal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/portal/fakture"><i class="fas fa-file-invoice me-1"></i>Računi</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/portal/fina"><i class="fas fa-satellite-dish me-1"></i>FINA Monitor</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="monitor-header">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="display-5"><i class="fas fa-satellite-dish me-3"></i>FINA Monitor</h1>
+                <p class="lead mb-0">Kontrolna ploča za slanje i praćenje eRačuna.</p>
+            </div>
+            <div>
+                <button class="btn btn-outline-light btn-lg me-2" onclick="location.reload()">
+                    <i class="fas fa-sync-alt me-2"></i> Osvježi
+                </button>
+                <button class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                    <i class="fas fa-cloud-upload-alt me-2"></i> Učitaj XML
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        {% if status_message %}
+        <div class="alert alert-{{ 'success' if status_message_class == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+            {{ status_message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endif %}
+
+        <ul class="nav nav-tabs mb-4" id="monitorTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="interni-tab" data-bs-toggle="tab" data-bs-target="#interni-pane" type="button" role="tab"><i class="fas fa-home me-2"></i>Interni Računi</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="vanjski-tab" data-bs-toggle="tab" data-bs-target="#vanjski-pane" type="button" role="tab"><i class="fas fa-external-link-alt me-2"></i>Vanjski Upload / API</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="monitorTabsContent">
+            <div class="tab-pane fade show active" id="interni-pane" role="tabpanel">
+                <div class="card">
+                    <div class="card-body p-0 table-responsive">
+                        <table class="table table-striped table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr><th>ID</th><th>Broj</th><th>Datum</th><th>Kupac</th><th class="text-end">Iznos</th><th class="text-center">Status</th><th class="text-center">Akcije</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for r in interni_racuni %}
+                                <tr>
+                                    <td>#{{ r.id }}</td><td class="fw-bold">{{ r.broj_racuna }}</td><td>{{ r.datum_izdavanja.strftime('%d.%m.%Y') }}</td>
+                                    <td>{{ r.partner.naziv if r.partner else '-' }}</td><td class="text-end fw-bold">{{ "%.2f"|format(r.ukupno_sa_pdv) }}</td>
+                                    <td class="text-center"><span class="badge bg-warning text-dark">Na čekanju</span></td>
+                                    <td class="text-center"><a href="/portal/fina/generate-xml/{{ r.id }}" target="_blank" class="btn btn-sm btn-primary"><i class="fas fa-code"></i> XML</a></td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="7" class="text-center py-3 text-muted">Nema internih računa.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="vanjski-pane" role="tabpanel">
+                <div class="card">
+                    <div class="card-body p-0 table-responsive">
+                        <table class="table table-striped table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr><th>ID</th><th>Klijent (Pošiljatelj)</th><th>Vanjski ID</th><th>Vrijeme Prijema</th><th class="text-center">Status</th><th class="text-center">Akcije</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for v in vanjski_racuni %}
+                                <tr>
+                                    <td>#{{ v.id }}</td>
+                                    <td>{{ v.client.name if v.client else 'Nepoznat' }}</td>
+                                    <td><small>{{ v.client_invoice_id }}</small></td>
+                                    <td>{{ v.created_at.strftime('%d.%m.%Y %H:%M') if v.created_at else '-' }}</td>
+                                    <td class="text-center"><span class="badge bg-info text-dark">{{ v.status }}</span></td>
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-secondary" disabled title="Uskoro: Pregled XML-a"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="6" class="text-center py-3 text-muted">Nema vanjskih računa. Učitajte XML ili pošaljite putem API-ja.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="uploadModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <form class="modal-content" action="/portal/fina/upload-xml" method="POST" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-cloud-upload-alt me-2"></i>Učitaj Vanjski XML</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Odaberite Klijenta (Pošiljatelja)</label>
+                        <select class="form-select" name="client_id" required>
+                            {% for c in clients %}
+                            <option value="{{ c.id }}">{{ c.name }} (OIB: {{ c.oib }})</option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">Na čije ime se šalje ovaj račun?</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">UBL XML Datoteka</label>
+                        <input type="file" class="form-control" name="xml_file" accept=".xml" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Odustani</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-upload me-2"></i>Učitaj i Pripremi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Automatsko osvježavanje svakih 60 sekundi
+        setInterval(function(){
+            // Osvježi samo ako nema otvorenih modala (da ne prekine upload)
+            if (!document.querySelector('.modal.show')) {
+                window.location.reload();
+            }
+        }, 60000);
+    </script>
+</body>
+</html>

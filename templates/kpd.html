@@ -1,0 +1,93 @@
+{% extends "portal_layout.html" %}
+
+{% block title %}Šifrarnik KPD 2025{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Šifrarnik KPD 2025</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="/portal/fakture/nova" class="btn btn-sm btn-success">
+            <i class="bi bi-file-earmark-plus"></i> Kreiraj Novi Račun
+        </a>
+    </div>
+</div>
+
+{% if status_message %}
+<div class="alert alert-{{ 'success' if status_message_class == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+    {{ status_message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endif %}
+
+<div class="row g-5">
+
+    <div class="col-md-8">
+        <h3 class="h4">Postojeće KPD Šifre</h3>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive" style="max-height: 60vh; overflow-y: auto;">
+                    <table class="table table-striped table-sm table-hover align-middle">
+                        <thead class="table-light" style="position: sticky; top: 0;">
+                            <tr>
+                                <th style="width: 20%;">Šifra (Kod)</th>
+                                <th>Opis</th>
+                                <th style="width: 15%;">Akcije</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if kpd_list %}
+                                {% for kpd in kpd_list %}
+                                <tr>
+                                    <td><strong>{{ kpd.sifra }}</strong></td>
+                                    <td>{{ kpd.opis }}</td>
+                                    <td>
+                                        <form action="/portal/kpd" method="POST" style="display: inline-block;" onsubmit="return confirm('Jeste li sigurni da želite obrisati šifru {{ kpd.sifra }}?');">
+                                            <input type="hidden" name="action" value="delete_kpd">
+                                            <input type="hidden" name="kpd_sifra" value="{{ kpd.sifra }}">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Obriši šifru">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="3" class="text-center">Nema unesenih KPD šifri.</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <h3 class="h4">Dodaj Novu KPD Šifru</h3>
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form action="/portal/kpd" method="POST">
+                    <input type="hidden" name="action" value="create_kpd">
+
+                    <div class="mb-3">
+                        <label for="kpd_sifra" class="form-label">KPD Šifra (Kod) <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="kpd_sifra" name="kpd_sifra" placeholder="npr. 62.01.1" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="opis" class="form-label">Opis Šifre <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="opis" name="opis" rows="3" placeholder="npr. Usluge računalnog programiranja" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-plus-circle"></i> Spremi Novu Šifru
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

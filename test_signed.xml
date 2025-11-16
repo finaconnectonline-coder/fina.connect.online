@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"><ns0:UBLExtensions xmlns:ns0="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2"><ns0:UBLExtension><ns0:ExtensionContent><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" Id="Signature-52282bfc-f777-47a7-b118-4bcd6b6778bc">
+<ds:SignedInfo>
+<ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+<ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>
+<ds:Reference URI="">
+<ds:Transforms>
+<ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+<ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+</ds:Transforms>
+<ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+<ds:DigestValue>CvlZd9FcDdn68qvznLCDRV7Y1UQ+hTMlwaw7TzRmdtY=</ds:DigestValue>
+</ds:Reference>
+</ds:SignedInfo>
+<ds:SignatureValue>Mbmf8383wzMMzTokNaFNo9Dxe8TC4YFekCGDFWcQ2vWtjvxoAeMoxM731IMDazKC
+4+9bNc+6YHwE3JwWOSUQKkva9qFOf7Yj3BUDhBYlNnfBfsDltEc4nwrQBY/yiCeV
+pitSc3lNNkAdQUquLTdIIhPKe0ENk9JYphEkxnoFipGl5cST3SmIsLU+XzQcVTr+
+7+Cbp3e/raBA7Kl+uVzxnBPHRczyBoY0HfIsoITJ8inpMUWWTTPB8E44or+3XPQz
+1fyJYYetamtpCNNDhE3k4G4nDSeGgvzYKcOIeuWQYcwR0NnXSAVC83Sti/9T4zLm
+RbErT1Gqmqwp49zuti8qsA==</ds:SignatureValue>
+<ds:KeyInfo>
+<ds:X509Data>
+<ds:X509Certificate>MIIGtzCCBJ+gAwIBAgIRAL6pmDrXptmjvdZ3tzFkANkwDQYJKoZIhvcNAQELBQAw
+SDELMAkGA1UEBhMCSFIxHTAbBgNVBAoTFEZpbmFuY2lqc2thIGFnZW5jaWphMRow
+GAYDVQQDExFGaW5hIERlbW8gQ0EgMjAyMDAeFw0yNTExMDIxMDE4MzBaFw0zMDA3
+MzExMjMwMThaMFwxCzAJBgNVBAYTAkhSMRYwFAYDVQQKEw1LT05KSUsgRC5PLk8u
+MRYwFAYDVQRhEw1IUjM3NTkwNzUxOTIxMQ8wDQYDVQQHDAbEjEVQSU4xDDAKBgNV
+BAMTA0VSUDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL8PpPOJ1pnD
+VQXvrGLUOvQLEpP33pzql2cycP5ftG0zJz/2qRmeScXU5ADLTlRLeqfgn7IvCzy+
+fzSJ5gl8OCr/aimZVdkQVK70Cdqdr5MOs7fs9ttHao9sYatCSQyCcVelkgkFkO/z
+sdHmYJHjQavlJ3yQj/IJr1olAu8HQwOslmiZ2/CyuzjV2hEcKhOB656Q+B50iM5n
+MYaBRX+4tQEPH78eCJxhLsxy6dyTTS9yAeARJdE6eyB1zE6K7wdkevpEx2snDYPk
+Sc5kwPo7BiWul65StuS808XsKgdVUiqSgLtIoR8kBw9HfkW9h94p311zX7NxfhfL
+g5xPgrMz2QsCAwEAAaOCAoYwggKCMA4GA1UdDwEB/wQEAwIFoDAdBgNVHSUEFjAU
+BggrBgEFBQcDBAYIKwYBBQUHAwIwgawGA1UdIASBpDCBoTCBlAYJK3yIUAUhDwMB
+MIGGMEEGCCsGAQUFBwIBFjVodHRwOi8vZGVtby1wa2kuZmluYS5oci9jcHMvY3Bz
+bnFjZGVtbzIwMTR2Mi0wLWhyLnBkZjBBBggrBgEFBQcCARY1aHR0cDovL2RlbW8t
+cGtpLmZpbmEuaHIvY3BzL2Nwc25xY2RlbW8yMDE0djItMC1lbi5wZGYwCAYGBACP
+egEBMH0GCCsGAQUFBwEBBHEwbzAoBggrBgEFBQcwAYYcaHR0cDovL2RlbW8yMDE0
+LW9jc3AuZmluYS5ocjBDBggrBgEFBQcwAoY3aHR0cDovL2RlbW8tcGtpLmZpbmEu
+aHIvY2VydGlmaWthdGkvZGVtbzIwMjBfc3ViX2NhLmNlcjAhBgNVHREEGjAYgRZt
+YXJpamEubGltaXRAZ21haWwuY29tMIG0BgNVHR8EgawwgakwgaaggaOggaCGKGh0
+dHA6Ly9kZW1vLXBraS5maW5hLmhyL2NybC9kZW1vMjAyMC5jcmyGdGxkYXA6Ly9k
+ZW1vLWxkYXAuZmluYS5oci9jbj1GaW5hJTIwRGVtbyUyMENBJTIwMjAyMCxvPUZp
+bmFuY2lqc2thJTIwYWdlbmNpamEsYz1IUj9jZXJ0aWZpY2F0ZVJldm9jYXRpb25M
+aXN0JTNCYmluYXJ5MB8GA1UdIwQYMBaAFJWvUtXC6dc3hD5uSY/JH+pcK1/PMB0G
+A1UdDgQWBBQC1tV6Tm9eokoWGI/yPlj+co7D1TAJBgNVHRMEAjAAMA0GCSqGSIb3
+DQEBCwUAA4ICAQCPQcagV7dYhCpjqqgO+xINfWKSg2IeE5O6WUT2SdokwDJq8GIJ
+vNMmOsoXCTtl8HM9sqXNeEz/H/xlT390S1Pj7otUYNc8VMIlQx2zXqiiYyi06bwc
+pdGUawqKhLGmSeKKjt9qtHjf8JGAAcl7Dl3QmO9AFPw6A5HoYsp0zdnVGAY85Gfa
+39Rk8Tq94xeaJUlv7UJamkwrkfOIuT/iAwa1uvsOuqMzxAlW0gPRo4qehZUBUqAB
+DW05uxtoVfNQ/s+7u4D8laugjoPC3/ZY6p893UREWAKcwumZxC+8+iPCPvdz6JbP
+jWSeYHaNdSnPb4yv4Gu58LxmDEHYOdr2c1oSLyJf2ULzXG4oxDIj0SlarPS1Ffjs
+qsKC0qjGXHVBZj/bjVPiZ+y/9uFhf6cBkH6YDXzFNFSu50HK+rqRPtmyGXXEv0zP
+Qt7q9Sm+BY4z95GVrlAwD30itJI5pBFzx8el9DgZzNnSbyUEXk9dsNcICMw5iscG
+VYoMda1jpGRJTfLyK+W4aVntm/1P5EJhZcQkAbNwLxB2qAVjJaBpXnrHjZtvaz5M
+PDiSKMlgF3kyixbTQoBFMTfVSCEeGDiR1nkbQ2H0l82yu/D7uT/F2lhNjvDKO5ch
+cEDujqNe5mUS4Fxn7faBR6DbayXrdb6NdGHBnkXeXj2CT32nXPIju2IESw==
+</ds:X509Certificate>
+</ds:X509Data>
+</ds:KeyInfo>
+</ds:Signature></ns0:ExtensionContent></ns0:UBLExtension></ns0:UBLExtensions><cbc:ID>TEST-001</cbc:ID></Invoice>

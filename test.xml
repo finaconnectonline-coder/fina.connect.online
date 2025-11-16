@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+ <cbc:UBLVersionID>2.1</cbc:UBLVersionID>
+ <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+ <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+ <cbc:ID>2025-0013</cbc:ID>
+ <cbc:IssueDate>2025-10-14</cbc:IssueDate>
+ <cbc:DueDate>2025-10-28</cbc:DueDate>
+ <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+ <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+ <cbc:BuyerReference>Jan Platter</cbc:BuyerReference>
+ <cac:AccountingSupplierParty>
+  <cac:Party>
+   <cac:PartyName>
+    <cbc:Name>Viskovic BAU</cbc:Name>
+   </cac:PartyName>
+   <cac:PostalAddress>
+    <cbc:StreetName>Bongert 13</cbc:StreetName>
+    <cbc:CityName>Herrenberg</cbc:CityName>
+    <cbc:PostalZone>71083</cbc:PostalZone>
+    <cac:Country>
+     <cbc:IdentificationCode>HR</cbc:IdentificationCode>
+    </cac:Country>
+   </cac:PostalAddress>
+   <cac:PartyTaxScheme>
+    <cbc:CompanyID>12345678901</cbc:CompanyID>
+    <cac:TaxScheme>
+     <cbc:ID>VAT</cbc:ID>
+    </cac:TaxScheme>
+   </cac:PartyTaxScheme>
+   <cac:PartyLegalEntity>
+    <cbc:RegistrationName>Viskovic BAU</cbc:RegistrationName>
+    <cbc:CompanyID>12345678901</cbc:CompanyID>
+   </cac:PartyLegalEntity>
+  </cac:Party>
+ </cac:AccountingSupplierParty>
+ <cac:AccountingCustomerParty>
+  <cac:Party>
+   <cac:PartyName>
+    <cbc:Name>Jan Platter</cbc:Name>
+   </cac:PartyName>
+   <cac:PostalAddress>
+    <cbc:StreetName>Landhausweg 81</cbc:StreetName>
+    <cbc:CityName>Weil in Schönbuch</cbc:CityName>
+    <cbc:PostalZone>71093</cbc:PostalZone>
+    <cac:Country>
+     <cbc:IdentificationCode>HR</cbc:IdentificationCode>
+    </cac:Country>
+   </cac:PostalAddress>
+   <cac:PartyTaxScheme>
+    <cbc:CompanyID>*</cbc:CompanyID>
+    <cac:TaxScheme>
+     <cbc:ID>VAT</cbc:ID>
+    </cac:TaxScheme>
+   </cac:PartyTaxScheme>
+   <cac:PartyLegalEntity>
+    <cbc:RegistrationName>Jan Platter</cbc:RegistrationName>
+    <cbc:CompanyID>*</cbc:CompanyID>
+   </cac:PartyLegalEntity>
+  </cac:Party>
+ </cac:AccountingCustomerParty>
+ <cac:PaymentMeans>
+  <cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>
+  <cac:PayeeFinancialAccount>
+   <cbc:ID/>
+  </cac:PayeeFinancialAccount>
+ </cac:PaymentMeans>
+ <cac:TaxTotal>
+  <cbc:TaxAmount currencyID="EUR">6780.63</cbc:TaxAmount>
+  <cac:TaxSubtotal>
+   <cbc:TaxableAmount currencyID="EUR">35687.50</cbc:TaxableAmount>
+   <cbc:TaxAmount currencyID="EUR">6780.63</cbc:TaxAmount>
+   <cac:TaxCategory>
+    <cbc:ID>S</cbc:ID>
+    <cbc:Percent>19.00</cbc:Percent>
+    <cac:TaxScheme>
+     <cbc:ID>VAT</cbc:ID>
+    </cac:TaxScheme>
+   </cac:TaxCategory>
+  </cac:TaxSubtotal>
+ </cac:TaxTotal>
+ <cac:LegalMonetaryTotal>
+  <cbc:LineExtensionAmount currencyID="EUR">35687.50</cbc:LineExtensionAmount>
+  <cbc:TaxExclusiveAmount currencyID="EUR">35687.50</cbc:TaxExclusiveAmount>
+  <cbc:TaxInclusiveAmount currencyID="EUR">42468.13</cbc:TaxInclusiveAmount>
+  <cbc:PayableAmount currencyID="EUR">42468.13</cbc:PayableAmount>
+ </cac:LegalMonetaryTotal>
+ <cac:InvoiceLine>
+  <cbc:ID>1</cbc:ID>
+  <cbc:InvoicedQuantity unitCode="C62">1.00</cbc:InvoicedQuantity>
+  <cbc:LineExtensionAmount currencyID="EUR">21927.50</cbc:LineExtensionAmount>
+  <cac:Item>
+   <cbc:Description>
+    <hr>Paušalni iznos za radove izvršene u periodu od 25. 07. 2025. do 14. 10. 2025..</hr>
+   </cbc:Description>
+   <cbc:Name>
+    <hr>Paušalni iznos za radove</hr>
+   </cbc:Name>
+   <cac:ClassifiedTaxCategory>
+    <cbc:ID>S</cbc:ID>
+    <cbc:Percent>19.00</cbc:Percent>
+    <cac:TaxScheme>
+     <cbc:ID>VAT</cbc:ID>
+    </cac:TaxScheme>
+   </cac:ClassifiedTaxCategory>
+  </cac:Item>
+  <cac:Price>
+   <cbc:PriceAmount currencyID="EUR">21927.50</cbc:PriceAmount>
+  </cac:Price>
+ </cac:InvoiceLine>
+ <cac:InvoiceLine>
+  <cbc:ID>2</cbc:ID>
+  <cbc:InvoicedQuantity unitCode="C62">550.40</cbc:InvoicedQuantity>
+  <cbc:LineExtensionAmount currencyID="EUR">13760.00</cbc:LineExtensionAmount>
+  <cac:Item>
+   <cbc:Description>
+    <hr>sdfghj</hr>
+   </cbc:Description>
+   <cbc:Name>
+    <hr>Radni sat 25 Eura</hr>
+   </cbc:Name>
+   <cac:ClassifiedTaxCategory>
+    <cbc:ID>S</cbc:ID>
+    <cbc:Percent>19.00</cbc:Percent>
+    <cac:TaxScheme>
+     <cbc:ID>VAT</cbc:ID>
+    </cac:TaxScheme>
+   </cac:ClassifiedTaxCategory>
+  </cac:Item>
+  <cac:Price>
+   <cbc:PriceAmount currencyID="EUR">25.00</cbc:PriceAmount>
+  </cac:Price>
+ </cac:InvoiceLine>
+</Invoice>

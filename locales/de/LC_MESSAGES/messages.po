@@ -1,0 +1,529 @@
+# German translations for PROJECT.
+# Copyright (C) 2025 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2025-11-04 02:36+0000\n"
+"PO-Revision-Date: 2025-11-04 02:37+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.8.0\n"
+
+#: templates/novi_racun.html:5
+msgid "Novi eRačun"
+msgstr ""
+
+#: templates/novi_racun.html:37
+msgid "Kreiranje Novog eRačuna"
+msgstr ""
+
+#: templates/novi_racun.html:46
+msgid "Podaci o Računu"
+msgstr ""
+
+#: templates/novi_racun.html:49
+msgid "Klijent (Kupac)"
+msgstr ""
+
+#: templates/novi_racun.html:51
+msgid "Odaberite klijenta"
+msgstr ""
+
+#: templates/novi_racun.html:58
+msgid "Broj Računa"
+msgstr ""
+
+#: templates/novi_racun.html:62
+msgid "Datum Izdavanja"
+msgstr ""
+
+#: templates/novi_racun.html:66
+msgid "Datum Dospijeća"
+msgstr ""
+
+#: templates/novi_racun.html:73
+msgid "Stavke Računa"
+msgstr ""
+
+#: templates/novi_racun.html:78 templates/print_report.html:54
+msgid "Opis"
+msgstr ""
+
+#: templates/novi_racun.html:79
+msgid "Količina"
+msgstr ""
+
+#: templates/novi_racun.html:80
+msgid "Jed. Cijena (€)"
+msgstr ""
+
+#: templates/novi_racun.html:81
+msgid "PDV (%)"
+msgstr ""
+
+#: templates/novi_racun.html:82
+msgid "Ukupno (s PDV)"
+msgstr ""
+
+#: templates/novi_racun.html:83
+msgid "Akcije"
+msgstr ""
+
+#: templates/novi_racun.html:89
+msgid "Ukupno Bez PDV:"
+msgstr ""
+
+#: templates/novi_racun.html:90
+msgid "Ukupno PDV:"
+msgstr ""
+
+#: templates/novi_racun.html:91
+msgid "SVEUKUPNO:"
+msgstr ""
+
+#: templates/novi_racun.html:94
+msgid "Dodaj novu stavku"
+msgstr ""
+
+#: templates/novi_racun.html:98
+msgid "Spremi i Fiskaliziraj Račun"
+msgstr ""
+
+#: templates/print_report.html:5 templates/print_report.html:23
+msgid "Izvještaj Radnog Vremena"
+msgstr ""
+
+#: templates/print_report.html:25
+msgid "Period"
+msgstr ""
+
+#: templates/print_report.html:29
+msgid "Svi unosi"
+msgstr ""
+
+#: templates/print_report.html:32
+msgid "Generirano"
+msgstr ""
+
+#: templates/print_report.html:34
+msgid "Sažetak"
+msgstr ""
+
+#: templates/print_report.html:35
+msgid "Ukupno Sati"
+msgstr ""
+
+#: templates/print_report.html:36
+msgid "Ukupna Zarada"
+msgstr ""
+
+#: templates/print_report.html:39
+msgid "Detaljni Unosi"
+msgstr ""
+
+#: templates/print_report.html:45 templates/sati_dashboard.html:129
+msgid "Datum"
+msgstr ""
+
+#: templates/print_report.html:46 templates/sati_dashboard.html:130
+msgid "Radnik"
+msgstr ""
+
+#: templates/print_report.html:47 templates/sati_dashboard.html:131
+msgid "Početak"
+msgstr ""
+
+#: templates/print_report.html:48 templates/sati_dashboard.html:132
+msgid "Kraj"
+msgstr ""
+
+#: templates/print_report.html:49 templates/sati_dashboard.html:133
+msgid "Pauza"
+msgstr ""
+
+#: templates/print_report.html:50 templates/sati_dashboard.html:134
+msgid "Uk. Sati"
+msgstr ""
+
+#: templates/print_report.html:51 templates/sati_dashboard.html:135
+msgid "Satnica"
+msgstr ""
+
+#: templates/print_report.html:52
+msgid "Koef."
+msgstr ""
+
+#: templates/print_report.html:53 templates/sati_dashboard.html:136
+msgid "Zarada"
+msgstr ""
+
+#: templates/print_report.html:55
+msgid "Napomene"
+msgstr ""
+
+#: templates/print_report.html:77
+msgid "Nema unosa za zadane filtere."
+msgstr ""
+
+#: templates/sati_dashboard.html:6
+msgid "Portal Sati - ERP-SYSTEM"
+msgstr ""
+
+#: templates/sati_dashboard.html:37
+msgid "Portal za Evidenciju i Fakturiranje Sati"
+msgstr ""
+
+#: templates/sati_dashboard.html:41
+msgid "Jezik"
+msgstr ""
+
+#: templates/sati_dashboard.html:51
+msgid "Osvježi Stranicu"
+msgstr ""
+
+#: templates/sati_dashboard.html:53
+msgid "Admin Panel"
+msgstr ""
+
+#: templates/sati_dashboard.html:60
+msgid "Filteri za Dohvat Sati"
+msgstr ""
+
+#: templates/sati_dashboard.html:65
+msgid "Manager (Admin)"
+msgstr ""
+
+#: templates/sati_dashboard.html:67
+msgid "Svi Manageri"
+msgstr ""
+
+#: templates/sati_dashboard.html:75
+msgid "Radnici"
+msgstr ""
+
+#: templates/sati_dashboard.html:77
+msgid "Prvo odaberite managera..."
+msgstr ""
+
+#: templates/sati_dashboard.html:84
+msgid "Datum OD"
+msgstr ""
+
+#: templates/sati_dashboard.html:88
+msgid "Datum DO"
+msgstr ""
+
+#: templates/sati_dashboard.html:94 templates/sati_dashboard.html:137
+msgid "Opis / Napomena"
+msgstr ""
+
+#: templates/sati_dashboard.html:95
+msgid "Traži po opisu ili napomeni..."
+msgstr ""
+
+#: templates/sati_dashboard.html:102
+msgid "Prikaži Sate"
+msgstr ""
+
+#: templates/sati_dashboard.html:105
+msgid "Očisti Filtere"
+msgstr ""
+
+#: templates/sati_dashboard.html:115
+msgid "Pronađeni Sati"
+msgstr ""
+
+#: templates/sati_dashboard.html:117
+msgid "Ispis"
+msgstr ""
+
+#: templates/sati_dashboard.html:118
+msgid "Export CSV"
+msgstr ""
+
+#: templates/sati_dashboard.html:119
+msgid "Kreiraj eRačun od Odabranog"
+msgstr ""
+
+#: templates/sati_dashboard.html:123
+msgid "Učitavam podatke..."
+msgstr ""
+
+#: templates/sati_dashboard.html:144
+msgid "UKUPNO:"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/_termui_impl.py:608
+msgid "{editor}: Editing failed"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/_termui_impl.py:612
+msgid "{editor}: Editing failed: {e}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:1104
+#: venv/lib/python3.10/site-packages/click/core.py:1141
+msgid "{text} {deprecated_message}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:1160
+msgid "Options"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:1224
+msgid "Got unexpected extra argument ({args})"
+msgid_plural "Got unexpected extra arguments ({args})"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:1240
+msgid "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:1425
+msgid "Aborted!"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:1799
+msgid "Commands"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:1830
+msgid "Missing command."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:1908
+msgid "No such command {name!r}."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:2332
+msgid "Value must be an iterable."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:2357
+msgid "Takes {nargs} values but 1 was given."
+msgid_plural "Takes {nargs} values but {len} were given."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:2504
+msgid ""
+"DeprecationWarning: The {param_type} {name!r} is "
+"deprecated.{extra_message}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:2956
+msgid "env var: {var}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:2959
+msgid "default: {default}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:2963
+msgid "required"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/core.py:3023
+msgid "(dynamic)"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/decorators.py:465
+#, python-format
+msgid "%(prog)s, version %(version)s"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/decorators.py:522
+msgid "Show the version and exit."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/decorators.py:548
+msgid "Show this message and exit."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:50
+#: venv/lib/python3.10/site-packages/click/exceptions.py:89
+msgid "Error: {message}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:81
+msgid "Try '{command} {option}' for help."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:130
+msgid "Invalid value: {message}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:132
+msgid "Invalid value for {param_hint}: {message}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:190
+msgid "Missing argument"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:192
+msgid "Missing option"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:194
+msgid "Missing parameter"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:196
+msgid "Missing {param_type}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:203
+msgid "Missing parameter: {param_name}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:223
+msgid "No such option: {name}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:237
+msgid "Did you mean {possibility}?"
+msgid_plural "(Possible options: {possibilities})"
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:282
+msgid "unknown error"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/exceptions.py:289
+msgid "Could not open file {filename!r}: {message}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/parser.py:199
+msgid "Argument {name!r} takes {nargs} values."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/parser.py:381
+msgid "Option {name!r} does not take a value."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/parser.py:443
+msgid "Option {name!r} requires an argument."
+msgid_plural "Option {name!r} requires {nargs} arguments."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.10/site-packages/click/shell_completion.py:331
+msgid "Shell completion is not supported for Bash versions older than 4.4."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/shell_completion.py:339
+msgid "Couldn't detect Bash version, shell completion is not supported."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/termui.py:162
+msgid "Repeat for confirmation"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/termui.py:178
+msgid "Error: The value you entered was invalid."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/termui.py:180
+msgid "Error: {e.message}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/termui.py:191
+msgid "Error: The two entered values do not match."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/termui.py:247
+msgid "Error: invalid input"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/termui.py:866
+msgid "Press any key to continue..."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:332
+msgid ""
+"Choose from:\n"
+"\t{choices}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:371
+msgid "{value!r} is not {choice}."
+msgid_plural "{value!r} is not one of {choices}."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:462
+msgid "{value!r} does not match the format {format}."
+msgid_plural "{value!r} does not match the formats {formats}."
+msgstr[0] ""
+msgstr[1] ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:482
+msgid "{value!r} is not a valid {number_type}."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:538
+msgid "{value} is not in the range {range}."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:718
+msgid "{value!r} is not a valid boolean. Recognized values: {states}"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:747
+msgid "{value!r} is not a valid UUID."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:937
+msgid "file"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:939
+msgid "directory"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:941
+msgid "path"
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:988
+msgid "{name} {filename!r} does not exist."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:997
+msgid "{name} {filename!r} is a file."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:1005
+msgid "{name} {filename!r} is a directory."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:1014
+msgid "{name} {filename!r} is not readable."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:1023
+msgid "{name} {filename!r} is not writable."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:1032
+msgid "{name} {filename!r} is not executable."
+msgstr ""
+
+#: venv/lib/python3.10/site-packages/click/types.py:1098
+msgid "{len_type} values are required, but {len_value} was given."
+msgid_plural "{len_type} values are required, but {len_value} were given."
+msgstr[0] ""
+msgstr[1] ""
+

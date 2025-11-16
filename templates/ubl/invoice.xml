@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+    <cbc:UBLVersionID>2.1</cbc:UBLVersionID>
+    <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+    <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+    <cbc:ID>{{ racun.broj_racuna }}</cbc:ID>
+    <cbc:IssueDate>{{ racun.datum_izdavanja }}</cbc:IssueDate>
+    <cbc:DueDate>{{ racun.datum_dospijeca }}</cbc:DueDate>
+    <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+    <cbc:DocumentCurrencyCode>{{ racun.valuta }}</cbc:DocumentCurrencyCode>
+    
+    <cac:AccountingSupplierParty>
+        <cac:Party>
+            <cac:PartyName>
+                <cbc:Name>{{ izdavatelj.naziv }}</cbc:Name>
+            </cac:PartyName>
+            <cac:PostalAddress>
+                <cbc:StreetName>{{ izdavatelj.adresa_ulica }}</cbc:StreetName>
+                <cbc:CityName>{{ izdavatelj.grad }}</cbc:CityName>
+                <cbc:PostalZone>{{ izdavatelj.postanski_broj }}</cbc:PostalZone>
+                <cac:Country>
+                    <cbc:IdentificationCode>{{ izdavatelj.drzava_kod }}</cbc:IdentificationCode>
+                </cac:Country>
+            </cac:PostalAddress>
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>{{ izdavatelj.oib }}</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>{{ izdavatelj.naziv_registrirani }}</cbc:RegistrationName>
+                <cbc:CompanyID>{{ izdavatelj.oib }}</cbc:CompanyID>
+            </cac:PartyLegalEntity>
+        </cac:Party>
+    </cac:AccountingSupplierParty>
+
+    <cac:AccountingCustomerParty>
+        <cac:Party>
+            <cac:PartyName>
+                <cbc:Name>{{ kupac.naziv }}</cbc:Name>
+            </cac:PartyName>
+            <cac:PostalAddress>
+                <cbc:StreetName>{{ kupac.adresa_ulica }}</cbc:StreetName>
+                <cbc:CityName>{{ kupac.grad }}</cbc:CityName>
+                <cbc:PostalZone>{{ kupac.postanski_broj }}</cbc:PostalZone>
+                <cac:Country>
+                    <cbc:IdentificationCode>{{ kupac.drzava_kod }}</cbc:IdentificationCode>
+                </cac:Country>
+            </cac:PostalAddress>
+            <cac:PartyTaxScheme>
+                <cbc:CompanyID>{{ kupac.oib }}</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>{{ kupac.naziv_registrirani }}</cbc:RegistrationName>
+                <cbc:CompanyID>{{ kupac.oib }}</cbc:CompanyID>
+            </cac:PartyLegalEntity>
+        </cac:Party>
+    </cac:AccountingCustomerParty>
+
+    <cac:PaymentMeans>
+        <cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>
+        <cac:PayeeFinancialAccount>
+            <cbc:ID>{{ izdavatelj.iban }}</cbc:ID>
+        </cac:PayeeFinancialAccount>
+    </cac:PaymentMeans>
+
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="{{ racun.valuta }}">{{ racun.ukupno_pdv }}</cbc:TaxAmount>
+        {% for porez in racun.porezne_stavke %}
+        <cac:TaxSubtotal>
+            <cbc:TaxableAmount currencyID="{{ racun.valuta }}">{{ porez.osnovica }}</cbc:TaxableAmount>
+            <cbc:TaxAmount currencyID="{{ racun.valuta }}">{{ porez.iznos }}</cbc:TaxAmount>
+            <cac:TaxCategory>
+                <cbc:ID>{{ porez.oznaka }}</cbc:ID>
+                <cbc:Percent>{{ porez.postotak }}</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:TaxCategory>
+        </cac:TaxSubtotal>
+        {% endfor %}
+    </cac:TaxTotal>
+
+    <cac:LegalMonetaryTotal>
+        <cbc:LineExtensionAmount currencyID="{{ racun.valuta }}">{{ racun.ukupno_bez_pdv }}</cbc:LineExtensionAmount>
+        <cbc:TaxExclusiveAmount currencyID="{{ racun.valuta }}">{{ racun.ukupno_bez_pdv }}</cbc:TaxExclusiveAmount>
+        <cbc:TaxInclusiveAmount currencyID="{{ racun.valuta }}">{{ racun.ukupno_sa_pdv }}</cbc:TaxInclusiveAmount>
+        <cbc:PayableAmount currencyID="{{ racun.valuta }}">{{ racun.ukupno_za_platiti }}</cbc:PayableAmount>
+    </cac:LegalMonetaryTotal>
+
+    {% for stavka in racun.stavke %}
+    <cac:InvoiceLine>
+        <cbc:ID>{{ loop.index }}</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="{{ stavka.jedinica_mjere_kod }}">{{ stavka.kolicina }}</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="{{ racun.valuta }}">{{ stavka.ukupno_redak }}</cbc:LineExtensionAmount>
+        <cac:Item>
+            <cbc:Description>{{ stavka.opis }}</cbc:Description>
+            <cbc:Name>{{ stavka.naziv }}</cbc:Name>
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>{{ stavka.porez_oznaka }}</cbc:ID>
+                <cbc:Percent>{{ stavka.porez_postotak }}</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="{{ racun.valuta }}">{{ stavka.cijena_jedinicna }}</cbc:PriceAmount>
+        </cac:Price>
+    </cac:InvoiceLine>
+    {% endfor %}
+</Invoice>

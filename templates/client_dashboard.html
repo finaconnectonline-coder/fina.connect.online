@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - {{ client.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', sans-serif; }
+        .navbar-client { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .action-card {
+            border: none; border-radius: 15px; transition: all 0.3s; cursor: pointer;
+            background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.05); height: 100%;
+            text-align: center; padding: 30px 20px;
+        }
+        .action-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,123,255,0.15); border-bottom: 5px solid #0d6efd; }
+        .action-icon { font-size: 3.5rem; margin-bottom: 20px; color: #0d6efd; }
+        .action-title { font-weight: 700; margin-bottom: 10px; color: #333; }
+        .action-desc { color: #777; font-size: 0.9rem; }
+        .table-card { background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.03); overflow: hidden; }
+        .status-badge { font-size: 0.85em; padding: 5px 10px; border-radius: 20px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-client py-3 mb-5">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#"><i class="fas fa-paper-plane me-2"></i>FinaConnect</a>
+            <div class="d-flex align-items-center">
+                <span class="me-3 text-secondary d-none d-md-block">
+                    <i class="fas fa-building me-1"></i> {{ client.name }}
+                </span>
+                <a href="/client/logout" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                    <i class="fas fa-sign-out-alt me-1"></i> Odjava
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h3 class="fw-bold text-dark">Kako želite poslati račun danas?</h3>
+                <p class="text-muted">Odaberite najbrži način za vašu tvrtku.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="action-card" data-bs-toggle="modal" data-bs-target="#uploadXmlModal">
+                    <i class="fas fa-file-code action-icon"></i>
+                    <h5 class="action-title">Imam gotov XML</h5>
+                    <p class="action-desc">Ako vaš trenutni ERP sustav može izvesti UBL 2.1 XML datoteku.</p>
+                    <button class="btn btn-sm btn-outline-primary rounded-pill px-4 mt-3">Odaberi XML</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="action-card" onclick="alert('Uskoro dostupno! Naš sustav će automatski pročitati vaš PDF.')">
+                    <i class="fas fa-file-pdf action-icon text-danger opacity-75"></i>
+                    <h5 class="action-title">Imam "Pametni" PDF</h5>
+                    <p class="action-desc">Za PDF-ove koji u sebi već sadrže skrivene podatke (npr. njemački ZUGFeRD).</p>
+                    <button class="btn btn-sm btn-outline-danger rounded-pill px-4 mt-3 disabled">Uskoro</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="action-card" onclick="alert('Uskoro dostupno! Otvorit će se jednostavna forma za unos.')">
+                    <i class="fas fa-keyboard action-icon text-success opacity-75"></i>
+                    <h5 class="action-title">Ručni Unos</h5>
+                    <p class="action-desc">Nemate XML? Nema problema. Unesite podatke ručno i priložite svoj PDF.</p>
+                    <button class="btn btn-sm btn-outline-success rounded-pill px-4 mt-3 disabled">Uskoro</button>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="fw-bold mb-3 ps-2"><i class="fas fa-history me-2"></i>Nedavno Poslano</h5>
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">ID Računa</th>
+                            <th>Datum Slanja</th>
+                            <th>FINA Referenca</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-end pe-4">Akcije</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in racuni %}
+                        <tr>
+                            <td class="ps-4 fw-bold text-primary">{{ r.client_invoice_id }}</td>
+                            <td>{{ r.created_at.strftime('%d.%m.%Y. %H:%M') }}</td>
+                            <td><small class="text-muted font-monospace">{{ r.fina_message_id or '-' }}</small></td>
+                            <td class="text-center">
+                                {% if r.status == 'POSLANO_TEST' or r.status == 'ZAPRIMLJENO' %}
+                                    <span class="badge bg-success status-badge"><i class="fas fa-check-circle me-1"></i>Zaprimljeno</span>
+                                {% elif r.status == 'PRIPREMA' %}
+                                    <span class="badge bg-warning text-dark status-badge"><i class="fas fa-hourglass-half me-1"></i>U obradi</span>
+                                {% else %}
+                                    <span class="badge bg-secondary status-badge">{{ r.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-sm btn-light text-primary"><i class="fas fa-eye"></i></button>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted opacity-75">
+                                <i class="fas fa-folder-open fa-3x mb-3"></i>
+                                <p>Vaša lista poslanih računa je prazna.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="uploadXmlModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content border-0 shadow" action="/client/upload-xml" method="POST" enctype="multipart/form-data">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-file-code text-primary me-2"></i>Učitaj UBL XML</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-4">
+                    <div class="mb-4 text-center p-5 border-2 border-dashed rounded-3" style="border-color: #dee2e6; background: #f8f9fa;">
+                        <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                        <p class="mb-2">Povucite XML datoteku ovdje ili kliknite za odabir.</p>
+                        <input type="file" class="form-control" name="xml_file" accept=".xml" required style="opacity: 0; position: absolute; height: 200px; margin-top: -150px; cursor: pointer;">
+                        <button type="button" class="btn btn-outline-primary rounded-pill px-4" style="pointer-events: none;">Odaberi Datoteku</button>
+                    </div>
+                    <div class="alert alert-info d-flex align-items-center" role="alert">
+                        <i class="fas fa-info-circle me-3 fa-lg"></i>
+                        <div>Sustav će automatski provjeriti ispravnost datoteke prije slanja na FINA-u.</div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light text-secondary" data-bs-dismiss="modal">Odustani</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4">Učitaj i Pošalji 🚀</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
